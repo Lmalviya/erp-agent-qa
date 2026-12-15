@@ -171,10 +171,17 @@ def _saga(sb: Sandbox, p: dict) -> tuple[bool, Any, Any, str]:
 
 # --------------------------------------------------------------------------- evaluator
 class AssertionEngine:
-    def __init__(self, sandbox: Sandbox, page=None, http_headers_fn: Callable[[], dict] | None = None):
+    def __init__(self, sandbox: Sandbox, page=None, http_headers_fn: Callable[[], dict] | None = None, *,
+                 ui_resolver=None, contracts=None):
+        """``ui_resolver`` (M3 grounder) may relocate the element a text check reads;
+        ``contracts`` (ContractStore) may remap a renamed JSON field. Both change only
+        *where* the observed value comes from - never the comparison. ``visible``/``hidden``
+        checks are never healed: an absence must not be explained away."""
         self.sb = sandbox
         self.page = page
         self._headers = http_headers_fn or (lambda: {})
+        self.ui_resolver = ui_resolver
+        self.contracts = contracts
 
     def evaluate(self, a, variables: dict[str, Any]) -> AssertionResult:
         try:
@@ -208,18 +215,31 @@ class AssertionEngine:
         if r.status_code != a.expect_status:
             return AssertionResult(assertion_id=a.id, type="api", passed=False, expected=a.expect_status,
                                    actual=r.status_code, message="unexpected HTTP status")
+        healed = None
         try:
-            actual = json_path_get(r.json(), a.json_path)
+            if self.contracts is not None:
+                actual, healed = self.contracts.lookup(a.service, a.path, a.json_path, r.json())
+            else:
+                actual = json_path_get(r.json(), a.json_path)
         except (KeyError, IndexError) as exc:
             raise InconclusiveAssertion(f"{a.json_path} not present in response: {exc}") from exc
         expected = render(a.expected, v)
         return AssertionResult(assertion_id=a.id, type="api", passed=compare(a.op, actual, expected),
-                               expected=expected, actual=actual, message=f"{a.json_path} {a.op}")
+                               expected=expected, actual=actual, message=f"{a.json_path} {a.op}", healed=healed)
 
     def _ui(self, a: UIAssertion, v: dict) -> AssertionResult:
         if self.page is None:
             raise RuntimeError("UI assertion without a browser page")
         loc = self.page.locator(a.target.selector)
+        healed = None
+        if self.ui_resolver is not None and a.op in ("text_eq", "text_contains"):
+            try:
+                loc = self.ui_resolver.resolve(self.page, a.target, 5000, kind="read", purpose="assertion")
+            except Exception as exc:
+                raise InconclusiveAssertion(f"UI target {a.target.selector!r} ({a.target.intent}) not grounded: {exc}") from exc
+            recs = getattr(self.ui_resolver, "_records", None)
+            if recs and recs[-1].healed:
+                healed = f"ui:{recs[-1].method}:{recs[-1].chosen}"
         if a.op in ("visible", "hidden"):
             vis = loc.count() > 0 and loc.first.is_visible()
             ok = vis if a.op == "visible" else not vis
@@ -231,7 +251,7 @@ class AssertionEngine:
         text = loc.first.inner_text().strip()
         expected = render(a.expected, v)
         ok = text == expected if a.op == "text_eq" else expected in text
-        return AssertionResult(assertion_id=a.id, type="ui", passed=ok, expected=expected, actual=text)
+        return AssertionResult(assertion_id=a.id, type="ui", passed=ok, expected=expected, actual=text, healed=healed)
 
     def _invariant(self, a: InvariantAssertion, v: dict) -> AssertionResult:
         fn = INVARIANTS[a.name]

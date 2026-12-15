@@ -46,15 +46,18 @@ class StepExecutionError(RuntimeError):
 
 
 class ElementResolver(Protocol):
-    def resolve(self, page: Page, target: ElementTarget, timeout_ms: int) -> Any: ...
+    def resolve(self, page: Page, target: ElementTarget, timeout_ms: int, *, kind: str = "click",
+                purpose: str = "action") -> Any: ...
 
 
 class StaticSelectorResolver:
     """Baseline: the literal CSS selector or nothing."""
 
     name = "static"
+    heals_assertions = False
 
-    def resolve(self, page: Page, target: ElementTarget, timeout_ms: int):
+    def resolve(self, page: Page, target: ElementTarget, timeout_ms: int, *, kind: str = "click",
+                purpose: str = "action"):
         loc = page.locator(target.selector)
         try:
             loc.first.wait_for(state="attached", timeout=timeout_ms)
@@ -71,9 +74,10 @@ def new_run_id() -> str:
 
 class JourneyExecutor:
     def __init__(self, sandbox: Sandbox, *, resolver: ElementResolver | None = None,
-                 headless: bool = True, action_timeout_ms: int = 5000):
+                 headless: bool = True, action_timeout_ms: int = 5000, contracts=None):
         self.sb = sandbox
         self.resolver = resolver or StaticSelectorResolver()
+        self.contracts = contracts  # erp_qa.grounding.schema_heal.ContractStore (M3) or None
         self.headless = headless
         self.timeout_ms = action_timeout_ms
         self.tracer, self.provider = runner_tracer(sandbox.collector_url)
@@ -136,10 +140,12 @@ class JourneyExecutor:
                     aborted = sr.status == Verdict.ERROR or (
                         sr.status == Verdict.FAILED and any(a.inconclusive for a in sr.assertions))
 
+                final_grounding = []
                 if not aborted:
                     headers = propagation_headers(root, journey.journey_id, run_id, "final_assertions")
-                    engine = AssertionEngine(self.sb, page, lambda: headers)
+                    engine = self._engine(page, lambda: headers)
                     final_results = [engine.evaluate(a, variables) for a in journey.final_assertions]
+                    final_grounding = self._drain()
 
                 status = self._overall(step_results, final_results)
                 root.set_attribute("qa.status", status.value)
@@ -156,7 +162,19 @@ class JourneyExecutor:
             started_at=started, duration_ms=round((time.perf_counter() - t0) * 1000, 2),
             reset_ms=round(reset_ms, 2) if reset_ms is not None else None,
             variables=variables, steps=step_results, final_assertions=final_results,
+            final_grounding=final_grounding,
         )
+
+    def _engine(self, page: Page, headers_fn) -> AssertionEngine:
+        heal_ui = getattr(self.resolver, "heals_assertions", False)
+        return AssertionEngine(self.sb, page, headers_fn, ui_resolver=self.resolver if heal_ui else None,
+                               contracts=self.contracts)
+
+    def _drain(self) -> list:
+        recs = list(getattr(self.resolver, "drain", lambda: [])())
+        if self.contracts is not None:
+            recs += self.contracts.drain()
+        return recs
 
     @staticmethod
     def _overall(steps: list[StepResult], finals: list[AssertionResult]) -> Verdict:
@@ -189,9 +207,10 @@ class JourneyExecutor:
                 span.record_exception(exc)
                 span.set_status(Status(StatusCode.ERROR, str(exc)[:200]))
                 return StepResult(step_id=step.step_id, status=Verdict.ERROR, latency_ms=round(latency, 2),
-                                  trace_id=trace_id, span_id=span_id, error=f"{type(exc).__name__}: {exc}"[:1000])
+                                  trace_id=trace_id, span_id=span_id, error=f"{type(exc).__name__}: {exc}"[:1000],
+                                  grounding=self._drain())
             latency = (time.perf_counter() - t0) * 1000
-            engine = AssertionEngine(self.sb, page, lambda: headers)
+            engine = self._engine(page, lambda: headers)
             results = [engine.evaluate(a, variables) for a in step.assertions]
             if all(r.passed for r in results):
                 status = Verdict.PASSED
@@ -203,7 +222,7 @@ class JourneyExecutor:
                 span.set_status(Status(StatusCode.ERROR, "assertion failed"))
             span.set_attribute("qa.step_latency_ms", round(latency, 2))
             return StepResult(step_id=step.step_id, status=status, latency_ms=round(latency, 2),
-                              trace_id=trace_id, span_id=span_id, assertions=results)
+                              trace_id=trace_id, span_id=span_id, assertions=results, grounding=self._drain())
 
     def _ui(self, page: Page, a: UIAction, variables: dict) -> None:
         if a.kind == "navigate":
@@ -211,7 +230,8 @@ class JourneyExecutor:
             if resp is None or resp.status >= 400:
                 raise StepExecutionError(f"navigate {a.path} -> HTTP {resp.status if resp else 'n/a'}")
             return
-        loc = self.resolver.resolve(page, a.target, self.timeout_ms)
+        loc = self.resolver.resolve(page, a.target, self.timeout_ms,
+                                    kind="read" if a.kind == "capture_text" else a.kind, purpose="action")
         if a.kind == "click":
             if a.expect_navigation:
                 with page.expect_navigation(wait_until="load", timeout=self.timeout_ms * 2):
@@ -239,4 +259,7 @@ class JourneyExecutor:
         if a.captures:
             body = r.json()
             for var, path in a.captures.items():
-                variables[var] = json_path_get(body, path)
+                if self.contracts is not None:
+                    variables[var], _ = self.contracts.lookup(a.service, a.path, path, body)
+                else:
+                    variables[var] = json_path_get(body, path)

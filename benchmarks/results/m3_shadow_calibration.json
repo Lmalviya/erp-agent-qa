@@ -1,0 +1,252 @@
+{
+  "journeys": 31,
+  "journey_status": {
+    "o2c-api-016": "passed",
+    "o2c-api-017": "passed",
+    "o2c-api-018": "passed",
+    "o2c-api-019": "passed",
+    "o2c-api-020": "passed",
+    "o2c-api-021": "passed",
+    "o2c-api-022": "passed",
+    "o2c-api-edge-023": "passed",
+    "o2c-api-edge-024": "passed",
+    "o2c-api-edge-025": "passed",
+    "o2c-api-edge-026": "passed",
+    "o2c-api-edge-027": "passed",
+    "o2c-api-edge-028": "passed",
+    "o2c-happy-001": "passed",
+    "o2c-mixed-029": "passed",
+    "o2c-ui-002": "passed",
+    "o2c-ui-003": "passed",
+    "o2c-ui-004": "passed",
+    "o2c-ui-005": "passed",
+    "o2c-ui-006": "passed",
+    "o2c-ui-007": "passed",
+    "o2c-ui-008": "passed",
+    "o2c-ui-009": "passed",
+    "o2c-ui-010": "passed",
+    "o2c-ui-011": "passed",
+    "o2c-ui-012": "passed",
+    "o2c-ui-030": "passed",
+    "o2c-ui-031": "passed",
+    "o2c-ui-edge-013": "passed",
+    "o2c-ui-edge-014": "passed",
+    "o2c-ui-edge-015": "passed"
+  },
+  "decisions": 180,
+  "unique_targets": 11,
+  "top1_accuracy": 0.9889,
+  "unique_top1_accuracy": 0.9091,
+  "threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "accepted": 161,
+      "accepted_wrong": 0,
+      "routed_below": 19
+    },
+    {
+      "threshold": 0.35,
+      "accepted": 161,
+      "accepted_wrong": 0,
+      "routed_below": 19
+    },
+    {
+      "threshold": 0.4,
+      "accepted": 161,
+      "accepted_wrong": 0,
+      "routed_below": 19
+    },
+    {
+      "threshold": 0.45,
+      "accepted": 161,
+      "accepted_wrong": 0,
+      "routed_below": 19
+    },
+    {
+      "threshold": 0.5,
+      "accepted": 161,
+      "accepted_wrong": 0,
+      "routed_below": 19
+    },
+    {
+      "threshold": 0.55,
+      "accepted": 161,
+      "accepted_wrong": 0,
+      "routed_below": 19
+    },
+    {
+      "threshold": 0.6,
+      "accepted": 144,
+      "accepted_wrong": 0,
+      "routed_below": 36
+    },
+    {
+      "threshold": 0.65,
+      "accepted": 144,
+      "accepted_wrong": 0,
+      "routed_below": 36
+    },
+    {
+      "threshold": 0.7,
+      "accepted": 144,
+      "accepted_wrong": 0,
+      "routed_below": 36
+    }
+  ],
+  "unique_targets_detail": [
+    {
+      "journey": "o2c-mixed-029",
+      "purpose": "assertion",
+      "kind": "read",
+      "intent": "Sales orders table",
+      "selector": "#orders-table",
+      "candidates": 5,
+      "top1_correct": false,
+      "truth_rank": null,
+      "confidence": 0.0,
+      "margin": 0.0,
+      "top": "h1 #page-title role=heading name='Sales Orders'",
+      "top_score": 0.0
+    },
+    {
+      "journey": "o2c-happy-001",
+      "purpose": "action",
+      "kind": "read",
+      "intent": "Order number in heading",
+      "selector": "#order-id",
+      "candidates": 17,
+      "top1_correct": true,
+      "truth_rank": 1,
+      "confidence": 0.2876,
+      "margin": 0.0929,
+      "top": "span #order-id name='1'",
+      "top_score": 0.4643
+    },
+    {
+      "journey": "o2c-happy-001",
+      "purpose": "assertion",
+      "kind": "read",
+      "intent": "Page heading",
+      "selector": "#page-title",
+      "candidates": 1,
+      "top1_correct": true,
+      "truth_rank": 1,
+      "confidence": 0.55,
+      "margin": 0.55,
+      "top": "h1 #page-title role=heading name='New Sales Order'",
+      "top_score": 0.55
+    },
+    {
+      "journey": "o2c-happy-001",
+      "purpose": "assertion",
+      "kind": "read",
+      "intent": "Tax amount",
+      "selector": "#order-tax",
+      "candidates": 17,
+      "top1_correct": true,
+      "truth_rank": 1,
+      "confidence": 0.7429,
+      "margin": 0.1572,
+      "top": "span #order-tax name='6.75' ctx='Tax'",
+      "top_score": 0.7429
+    },
+    {
+      "journey": "o2c-happy-001",
+      "purpose": "assertion",
+      "kind": "read",
+      "intent": "Order status",
+      "selector": "#order-status",
+      "candidates": 17,
+      "top1_correct": true,
+      "truth_rank": 1,
+      "confidence": 0.8571,
+      "margin": 0.4285,
+      "top": "span #order-status name='DRAFT' ctx='Status'",
+      "top_score": 0.8571
+    },
+    {
+      "journey": "o2c-ui-002",
+      "purpose": "assertion",
+      "kind": "read",
+      "intent": "Order total",
+      "selector": "#order-total",
+      "candidates": 17,
+      "top1_correct": true,
+      "truth_rank": 1,
+      "confidence": 0.8571,
+      "margin": 0.4285,
+      "top": "span #order-total name='113.28' ctx='Total'",
+      "top_score": 0.8571
+    },
+    {
+      "journey": "o2c-happy-001",
+      "purpose": "action",
+      "kind": "select",
+      "intent": "Customer dropdown",
+      "selector": "#customer-select",
+      "candidates": 2,
+      "top1_correct": true,
+      "truth_rank": 1,
+      "confidence": 0.875,
+      "margin": 0.45,
+      "top": "select #customer-select role=combobox name='Customer'",
+      "top_score": 0.875
+    },
+    {
+      "journey": "o2c-happy-001",
+      "purpose": "action",
+      "kind": "select",
+      "intent": "Product dropdown",
+      "selector": "#sku-select",
+      "candidates": 2,
+      "top1_correct": true,
+      "truth_rank": 1,
+      "confidence": 0.925,
+      "margin": 0.525,
+      "top": "select #sku-select role=combobox name='Product'",
+      "top_score": 0.925
+    },
+    {
+      "journey": "o2c-happy-001",
+      "purpose": "action",
+      "kind": "fill",
+      "intent": "Quantity input",
+      "selector": "#qty-input",
+      "candidates": 1,
+      "top1_correct": true,
+      "truth_rank": 1,
+      "confidence": 0.95,
+      "margin": 0.95,
+      "top": "input #qty-input role=spinbutton name='Quantity'",
+      "top_score": 0.95
+    },
+    {
+      "journey": "o2c-happy-001",
+      "purpose": "action",
+      "kind": "click",
+      "intent": "Create order button",
+      "selector": "#create-order-btn",
+      "candidates": 3,
+      "top1_correct": true,
+      "truth_rank": 1,
+      "confidence": 0.97,
+      "margin": 0.71,
+      "top": "button #create-order-btn role=button name='Create Order'",
+      "top_score": 0.97
+    },
+    {
+      "journey": "o2c-happy-001",
+      "purpose": "action",
+      "kind": "click",
+      "intent": "Confirm order button",
+      "selector": "#confirm-order-btn",
+      "candidates": 3,
+      "top1_correct": true,
+      "truth_rank": 1,
+      "confidence": 0.97,
+      "margin": 0.71,
+      "top": "button #confirm-order-btn role=button name='Confirm Order'",
+      "top_score": 0.97
+    }
+  ]
+}

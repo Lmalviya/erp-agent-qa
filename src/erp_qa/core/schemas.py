@@ -180,6 +180,37 @@ class AssertionResult(_Strict):
         default=False,
         description="The check could not be evaluated (target element / JSON key absent). Never a pass; "
                     "the journey is reported as ERROR, not FAILED, unless a conclusive check failed.")
+    healed: str | None = Field(
+        default=None,
+        description="Set when the *location* of the observed value was healed (UI element re-grounded or API "
+                    "field remapped). The comparison itself is always the strict deterministic one.")
+
+
+class GroundingRecord(_Strict):
+    """One grounding decision (M3). Produced by the grounder, never by assertions.
+
+    ``tier`` 1 = deterministic selector / DOM+accessibility matching; 2 = VLM/LLM
+    fallback over the same candidate set. ``healed`` means the literal selector
+    (or JSON path) would not have worked as-is.
+    """
+
+    purpose: Literal["action", "assertion", "api_field"]
+    intent: str
+    selector: str
+    tier: Literal[1, 2] | None = Field(description="None = unresolved")
+    method: str = Field(description="exact | exact+reveal | semantic | semantic+reveal | vlm | field_remap | unresolved")
+    healed: bool = False
+    confidence: float | None = None
+    margin: float | None = None
+    candidates: int = 0
+    chosen: str | None = Field(default=None, description="Short descriptor of the element/field actually used")
+    tier2: Literal["not_needed", "disabled", "unavailable", "no_candidates", "ok", "rejected", "error"] = "not_needed"
+    tier2_detail: str | None = None
+    latency_ms: float = 0.0
+    tier1_latency_ms: float = 0.0
+    tier2_latency_ms: float = 0.0
+    tokens_in: int = 0
+    tokens_out: int = 0
 
 
 class StepResult(_Strict):
@@ -190,6 +221,7 @@ class StepResult(_Strict):
     span_id: str | None = None
     error: str | None = None
     assertions: list[AssertionResult] = Field(default_factory=list)
+    grounding: list[GroundingRecord] = Field(default_factory=list)
 
 
 class JourneyRunResult(_Strict):
@@ -203,6 +235,7 @@ class JourneyRunResult(_Strict):
     variables: dict[str, Any] = Field(default_factory=dict)
     steps: list[StepResult]
     final_assertions: list[AssertionResult] = Field(default_factory=list)
+    final_grounding: list[GroundingRecord] = Field(default_factory=list)
 
     @property
     def failed_assertions(self) -> list[AssertionResult]:

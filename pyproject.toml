@@ -26,6 +26,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+vlm = ["anthropic>=2.21"]  # optional Tier-2 grounding (M3); without it Tier 2 reports "unavailable"
 
 [project.scripts]
 erp-qa = "erp_qa.cli:main"
