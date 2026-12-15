@@ -62,11 +62,28 @@ def cmd_run(args) -> int:
         res = ex.run(journey, reset=not args.no_reset)
         _print_run(res)
         results.append(res)
+        if args.rca and res.status != Verdict.PASSED:
+            _print_rca(sb, res, journey)
     if args.learn_contracts:
         ex.contracts.save()
     if args.json_out:
         Path(args.json_out).write_text(json.dumps([r.model_dump(mode="json") for r in results], indent=2))
     return 0 if all(r.status == Verdict.PASSED for r in results) else 1
+
+
+def _print_rca(sb: Sandbox, res, journey) -> None:
+    """Explain a non-passing run (M4). Runs before any reset, so the probe sees the faulty state."""
+    from erp_qa.rca.evidence import invalid_evidence
+    from erp_qa.rca.rca_agent import RCAAgent
+    from erp_qa.rca.refdata import ReferenceDataProbe
+    from erp_qa.telemetry.otel_client import OtelClient
+    v, ctx = RCAAgent(ReferenceDataProbe(sb)).analyse(res, OtelClient(sb).index(res.run_id), journey)
+    print(f"  RCA  {v.fault_category} in {v.suspected_service}  (ranked {v.ranked_services}, confidence {v.confidence})")
+    print(f"       {v.summary}")
+    for e in v.evidence:
+        print(f"       [{e.kind}] {e.ref}  {e.quote[:110]}")
+    bad = invalid_evidence(v, ctx)
+    print(f"       evidence check: {'all pointers resolve' if not bad else bad}")
 
 
 def cmd_trace_check(args) -> int:
@@ -138,6 +155,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--threshold", type=float, default=0.5, help="Tier-1 confidence below which Tier 2 is used")
     p.add_argument("--contracts", help="API contract store (JSON) for schema-drift healing")
     p.add_argument("--learn-contracts", action="store_true", help="record API contracts from this (clean) run")
+    p.add_argument("--rca", action="store_true", help="explain non-passing runs with the M4 RCA agent")
     p.set_defaults(fn=cmd_run)
     p = sub.add_parser("trace-check"); p.add_argument("run_id"); p.add_argument("--tree", action="store_true")
     p.set_defaults(fn=cmd_trace_check)

@@ -12,7 +12,7 @@ from traces and logs.
 look). **Only deterministic code produces an `AssertionResult`.** The type system enforces this layering: `AssertionResult` is
 built only inside `erp_qa.verification.assertions.AssertionEngine`.
 
-## 2. Components (status at end of M3)
+## 2. Components (status at end of M4)
 
 | Layer | Module | Status | Contract |
 |---|---|---|---|
@@ -31,7 +31,10 @@ built only inside `erp_qa.verification.assertions.AssertionEngine`.
 | API drift healing | `erp_qa.grounding.schema_heal` | ✅ M3 | `ContractStore.lookup(service, url, json_path, body) -> (value, healed)` |
 | Runner configs | `erp_qa.execution.runner`, `erp-qa run --config` | ✅ M3 | `static` / `dom_only` / `hybrid` |
 | Impact agent | `erp_qa.impact.{impact_agent,static_map,coverage,process_graph,manifest}` | ✅ M3 | `ImpactAgent.rank(ChangeManifest) -> [Impact]`; `select()` = non-zero score |
-| RCA agent | `otel_client.py`, `rca_agent.py` | ⏳ M4 | Emits `RCAVerdict`; evidence validated against real span ids |
+| RCA trace index | `erp_qa.telemetry.otel_client` | ✅ M4 | `OtelClient.index(run_id) -> TraceIndex` (spans + JSONL logs joined by span id; `log:<svc>:<line>` refs; origin error spans) |
+| RCA agent | `erp_qa.rca.{rca_agent,refdata,evidence}` | ✅ M4 | `RCAAgent.analyse(result, index, journey) -> (RCAVerdict, RCAContext)`; `invalid_evidence(verdict, ctx)` resolves every pointer |
+| RCA baselines | `erp_qa.rca.{baselines,llm}` | ✅ M4 (LLM baseline not run: no credentials) | first error span / most error logs / assertion owner; raw-log LLM via structured output |
+| RCAEval localisers | `erp_qa.rca.localise` | ✅ M4 | trace (callee-attributed), log (template novelty), metric (robust z); tie-aware AC@k |
 | Benchmarks | `benchmarks/run_eval.py`, `report.py` | ⏳ M5 | — |
 
 ## 3. Mock O2C ERP topology
@@ -118,15 +121,36 @@ AssertionEngine (unchanged comparisons) ◄── may *locate* UI text / remap J
 * The impact agent maps a `ChangeManifest` (code hunks, template diff, migration rows) onto journeys. Signals: static call graph ∩
   runtime routes from clean traces, changed element ids ∩ selectors, changed row keys ∩ referenced keys, plus OCEL DFG propagation.
 
-## 8. Decision index
+## 8. Root-cause analysis (M4)
+
+```
+failed run ──► OtelClient.index(run_id): spans (collector) + log lines (JSONL, same span ids)
+               ReferenceDataProbe.diffs(): master rows vs. baseline snapshot (read-only)
+RCAAgent signals (service, weight, category, evidence):
+   origin error span 5xx/exception ─► infra_error @ that service             (3)
+   origin error span 4xx           ─► data_fault  @ rejecting service        (3)
+        + master row deleted/changed to the key in the error ─► its owner    (4)
+   failing step input names a changed master row ─► data_fault @ owner       (4)
+   "missing/unknown input" warning in a 2xx request ─► logic_bug @ caller    (2.5)
+   conclusive failed check ─► logic_bug @ data owner (1); data_fault if owner lost/gained master rows (4)
+   inconclusive check / unresolved grounding ─► ui_drift @ contract owner    (2)
+   checks after an unexpected origin error count x0.25 (consequences)
+verdict = services ranked by summed weight; category = strongest evidence kind (infra > data > logic > drift)
+every pointer re-resolved by erp_qa.rca.evidence (span id + trace id, log line + quote, assertion, diff, grounding)
+```
+
+* RCA runs only on non-passing runs, after the run and before the next reset. It never changes a verdict (rule 2): it explains one.
+* On RCAEval the same surface-vs-root idea becomes callee attribution of client error spans (`erp_qa.rca.localise`).
+
+## 9. Decision index
 
 | ADR | Title | Status |
 |---|---|---|
 | [ADR-001](decisions/ADR-001_mock_erp_and_state_reset.md) | Mock ERP topology, telemetry wiring and state reset | Accepted (M1) |
 | [ADR-002](decisions/ADR-002_hybrid_grounding_routing.md) | Hybrid grounding: routing, healing scope, false-pass bounding | Accepted (M3) |
-| ADR-003 | RCA trace indexing | To be written in M4 |
+| [ADR-003](decisions/ADR-003_rca_trace_indexing.md) | RCA trace indexing, evidence-first verdicts and the reference-data probe | Accepted (M4) |
 | [ADR-004](decisions/ADR-004_fault_injection_and_ground_truth.md) | Fault injection design and evaluation ground truth | Accepted (M2) |
 
 See also: [trade-off matrix](trade_offs/trade_off_matrix.md) · [failure catalog](failures_and_postmortems/failure_catalog.md) ·
 [M1 report](milestones/M1_foundation_report.md) · [M2 report](milestones/M2_mutations_and_datasets_report.md) ·
-[M3 report](milestones/M3_impact_and_self_healing_report.md) · [deferred work](04_deferred_and_future_work.md)
+[M3 report](milestones/M3_impact_and_self_healing_report.md) · [M4 report](milestones/M4_rca_report.md) · [deferred work](04_deferred_and_future_work.md)

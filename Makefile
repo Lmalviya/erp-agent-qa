@@ -29,7 +29,7 @@ test:               ## unit + e2e (e2e boots its own isolated stack on ports 181
 gate-m1:            ## Milestone-1 exit criteria against a running stack (make up-detach first)
 	$(PY) -m erp_qa.cli gate m1 --runs 5 --tree
 
-.PHONY: journeys fetch-data baseline-m2 calibrate-m3 eval-m3 impact-m3
+.PHONY: journeys fetch-data baseline-m2 calibrate-m3 eval-m3 impact-m3 rca-m4 rcaeval-m4
 journeys:           ## regenerate the generated golden journeys
 	$(PY) journeys/generate_golden.py
 
@@ -47,3 +47,9 @@ eval-m3:            ## static vs dom_only vs hybrid on clean + every mutation (s
 
 impact-m3:          ## impact agent vs keyword vs random (stack must be up; ~1 min)
 	$(PY) -m benchmarks.run_impact_eval
+
+rca-m4:             ## RCA agent vs baselines on every non-passing fault run (stack must be up; ~14 min)
+	$(PY) -m benchmarks.run_rca_eval
+
+rcaeval-m4:         ## RCAEval RE1-OB / RE3-OB / RE3-SS service localisation (~3 min)
+	$(PY) -m benchmarks.run_rcaeval_eval

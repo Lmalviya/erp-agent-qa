@@ -98,3 +98,32 @@ Revisit when M3 measures step latencies: the overhead is constant across compare
 | OCEL directly-follows propagation | Real OCEL 2.0 order-management log | One-time DFG build | Kept as an ablation: measured separately (`impact` vs `impact_no_process`) |
 | Keyword overlap manifest ↔ journey text | — | — | Baseline only |
 | Coverage from code instrumentation (line coverage per journey) | coverage.py in every service | Restart services under coverage; slower runs | Deferred: route-level traces were enough for this SUT |
+
+## 12. RCA decision procedure (M4)
+
+| Option | Explainability | Hallucination risk | Outcome |
+|---|---|---|---|
+| **Deterministic signals with weights (origin error, master-data probe, silent input loss, check ownership, drift), each carrying its evidence pointers** | **Every rank traces back to listed pointers** | **None by construction; still measured (0 invalid pointers)** | Chosen |
+| LLM reads spans + logs and writes the verdict | Free-text reasoning | Can cite ids that do not exist; must be validated | Kept as the *baseline* (raw-log LLM; not run without credentials) |
+| Learned classifier over span/log features | Opaque | Low | Rejected: 19 faults is far too few to train on, and a classifier is easy to overfit to them |
+| Graph-centrality RCA (PageRank / random walk on the call graph) | Medium | None | Not implemented for the mock ERP: with 5 services in a near-linear call graph, the structure alone separates little (reasoning, not measured). The callee-attribution idea is used for RCAEval |
+
+## 13. Separating error surface from root cause (M4)
+
+| Option | What it resolves | Cost | Outcome |
+|---|---|---|---|
+| **Origin error span (an error span with no erroring descendant)** | **crm 502 → fulfillment crash; crm 422 → inventory 404** | **Free (span tree)** | Chosen |
+| **Reference-data diff against the baseline snapshot, used only when it mentions a key the failure is about** | **Wrong CRM region vs. missing billing rate (identical traces)** | **~2 ms per run (read-only SQLite)** | Chosen; reported as an ablation (`agent_no_probe`) because production would need an audit log or CDC instead |
+| **Missing-input warning in a *successful* request → blame the caller** | **CRM dropping the email (fulfillment only warns)** | Free | Chosen |
+| Capture request/response payloads in spans and diff them against contracts | Pinpoints the bad field at each hop | Payload capture in every service, plus PII concerns | Deferred |
+| **Callee named in a client span's operation (RCAEval)** | **A crashed callee that emits no spans** | Free | Chosen for RCAEval (`traces_no_callee` ablation: AC@1 0.58 → 0.00) |
+
+## 14. RCAEval localisation (M4)
+
+| Option | Data needed | Outcome |
+|---|---|---|
+| **Trace errors (callee-attributed) + latency shift, fused with log novelty / mentions / volume drop** | **traces.csv + logs.csv (RE3-OB)** | Chosen (primary for RE3-OB) |
+| **Log novelty / mentions / volume drop only** | **logs.csv (RE3-SS)** | Chosen (primary for RE3-SS) |
+| **BARO-style robust z over metrics** | **metrics only (RE1-OB)** | Chosen as the only option for RE1-OB; weak at AC@1 (see M4 report) |
+| Full BARO (Bayesian online change-point detection plus robust scoring), RCD, CIRCA | Metrics | Deferred: the M4 exit criterion targets trace/log RCA. Metric-only RCA is reported as a reference point, not optimised |
+| Tune weights on RCAEval labels | — | Rejected: no separate tuning split would remain; formulas fixed a priori and dev cases reported separately |
