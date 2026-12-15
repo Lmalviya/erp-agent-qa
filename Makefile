@@ -29,7 +29,7 @@ test:               ## unit + e2e (e2e boots its own isolated stack on ports 181
 gate-m1:            ## Milestone-1 exit criteria against a running stack (make up-detach first)
 	$(PY) -m erp_qa.cli gate m1 --runs 5 --tree
 
-.PHONY: journeys fetch-data baseline-m2 calibrate-m3 eval-m3 impact-m3 rca-m4 rcaeval-m4
+.PHONY: journeys fetch-data baseline-m2 calibrate-m3 eval-m3 impact-m3 rca-m4 rcaeval-m4 rca-llm-local-m4
 journeys:           ## regenerate the generated golden journeys
 	$(PY) journeys/generate_golden.py
 
@@ -53,3 +53,7 @@ rca-m4:             ## RCA agent vs baselines on every non-passing fault run (st
 
 rcaeval-m4:         ## RCAEval RE1-OB / RE3-OB / RE3-SS service localisation (~3 min)
 	$(PY) -m benchmarks.run_rcaeval_eval
+
+OLLAMA_MODEL ?= huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M
+rca-llm-local-m4:   ## Raw-log LLM baseline on a local Ollama model, replaying m4_rca_v2 runs (needs `ollama serve`; ~1.7 h on 4 CPU cores)
+	$(PY) -m benchmarks.run_rca_llm_eval --model $(OLLAMA_MODEL)

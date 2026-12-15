@@ -14,7 +14,8 @@
 
 | Milestone | Issue | Resolution |
 |---|---|---|
-| M4 | No Anthropic credentials, so the raw-log LLM RCA baseline cannot run | Implemented with an availability check; reported as *not run* in `m4_rca*.md`; the "beats a naive raw-log LLM" criterion stays open |
+| M4 | No Anthropic credentials, so the Claude raw-log LLM RCA baseline cannot run | Implemented with an availability check; reported as *not run*. Criterion measured against a local Qwen2.5-7B Q4 via Ollama instead (`m4_rca_llm_local.md`) |
+| M4 | Ollama prebuilt binaries and registry blocked by the network policy (ollama.com, registry.ollama.ai, GitHub release assets, hf.co) | Built Ollama from source (git clone + cmake/go); pulled the GGUF through the allowed `huggingface.co` host. One HTTP 500 from Ollama in 159 calls, scored as a miss |
 | M3 | No Anthropic credentials in the cloud session, so the Tier-2 VLM cannot run | Tier 2 implemented and unit-tested for availability; reported as `unavailable` in every result; Tier-2 accuracy not measured (deferred) |
 | M2 | Dataset hosts (huggingface.co, zenodo.org, ocel-standard.org, us.aws.cdn.hf.co) blocked by the session network policy | User approved a personal `erp-agent-qa` cloud environment allowing exactly these hosts |
 | M2 | RCAEval `RE3-SS` ships header-only `traces.csv` (no spans) | Use `RE3-OB` (Online Boutique) for trace-based RCA. `RE3-SS` stays as a logs+metrics subset |

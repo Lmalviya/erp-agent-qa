@@ -1,13 +1,14 @@
 # M4 · Root-Cause Analysis Agent Report
 
-* **Status:** Done, with one exit criterion **not measured**: "beats a naive raw-log LLM baseline". The baseline is implemented, but
-  no Anthropic credentials exist in this environment. It is reported as *not run* everywhere and no number is claimed for it.
+* **Status:** Done. The criterion "beats a naive raw-log LLM baseline" is measured against a **local open-weights model**
+  (Qwen2.5-7B-Instruct, Q4_K_M, CPU via Ollama; §2.3). The Claude variant of the baseline still has **not run** (no Anthropic
+  credentials), and beating a 7B quantised model is a weaker claim than beating a frontier model.
 * **Code:**
   * `954fa1a`: agent v1, index, baselines, eval harnesses.
   * `c29db6c`: agent v2 (the [FAIL-004](../failures_and_postmortems/FAIL-004_data_fault_without_error_misclassified.md) fix) and
     the RCAEval runner fix.
 * **Results:** `benchmarks/results/m4_rca.{md,json}` (v1 @ `954fa1a`), `m4_rca_v2.{md,json}` (v2 @ `c29db6c`),
-  `m4_rcaeval.{md,json}` (@ `c29db6c`).
+  `m4_rcaeval.{md,json}` (@ `c29db6c`), `m4_rca_llm_local.{md,json}` (local LLM baseline @ `897f9ba`).
 * **Decisions:** [ADR-003](../decisions/ADR-003_rca_trace_indexing.md) · trade-offs §12–14 · deferred-log rows marked M4.
 
 ## 1. What was built
@@ -55,7 +56,8 @@ The other 139 runs are `heldout`.
 | baseline: first error span | 0.013 (2/159) | 0.201 | 0.000 | 0.000 | 0 / 45 |
 | baseline: most error logs | 0.025 (4/159) | 0.138 | 0.000 | 0.000 | 0 / 57 |
 | baseline: failed assertion's owner | 0.409 (65/159) | 0.522 | 0.277 (44/159) | 0.288 | 0 / 123 |
-| baseline: raw-log LLM | **not run**: no Anthropic credentials | | | | |
+| baseline: raw-log LLM, local Qwen2.5-7B Q4 (§2.3) | 0.057 (9/159) | 0.214 | 0.050 (8/159) | 0.043 (6/139) | 2 / 76 |
+| baseline: raw-log LLM, Claude | **not run**: no Anthropic credentials | | | | |
 
 **Paired test.** Exact McNemar on top-1 localisation (cells: runs only the agent got right / runs only the baseline got right):
 
@@ -134,15 +136,37 @@ Reading these:
 * No category accuracy is claimed on RCAEval: its fault types (cpu/mem/disk/delay/loss; code-level f1–f5) do not map onto the QA
   categories without an invented mapping.
 
-### 2.3 Beats a naive raw-log LLM baseline ❌ NOT MEASURED
+### 2.3 Beats a naive raw-log LLM baseline ✅ (local 7B model only; Claude variant not run)
 
-* `RawLogLLMBaseline` (`erp_qa/rca/llm.py`) is implemented:
-  * the raw JSONL log lines of the run, each with its ref;
-  * `claude-opus-5-5` with structured output and the server-side refusal fallback;
-  * its pointers go through the same validator.
-* Without credentials, `available()` is False and both mock-ERP result files print `NOT RUN - no Anthropic credentials`.
-* The agent **does** beat the three naive deterministic baselines (§2.1, p < 1e-27). That is a different claim from the criterion,
-  and the criterion stays open until the LLM baseline is run. Logged in the deferred-work log.
+* **Setup** (`benchmarks/run_rca_llm_eval.py`, `erp_qa.rca.llm.OllamaRawLogBaseline`):
+  * Ollama built from source (prebuilt downloads are blocked in this environment); model
+    `huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M` on 4 CPU cores.
+  * Same prompt and closed answer schema as the Claude variant (Ollama `format` = JSON schema); temperature 0, seed 0,
+    `num_ctx` 8192.
+  * Input: only the run's raw JSONL log lines with their refs. Offline paired replay of the 159 runs in `m4_rca_v2.json`
+    (identical runs, agent verdicts @ `c29db6c`); pointers go through the same validator.
+* **Result** (`m4_rca_llm_local.md`):
+
+| Method | Loc. top-1 | Category | Joint | Held-out joint | "unknown" answers | Invalid pointers |
+|---|---|---|---|---|---|---|
+| agent v2 | 1.000 | 1.000 | 1.000 (159/159) | 1.000 | 0.000 | 0 / 486 |
+| agent without probe | 0.956 | 0.849 | 0.824 (131/159) | 0.813 | 0.019 | 0 / 452 |
+| raw-log LLM (local 7B) | 0.057 (9/159) | 0.214 | 0.050 (8/159) | 0.043 (6/139) | 0.585 | 2 / 76 |
+
+* Exact McNemar, agent v2 vs LLM: top-1 150/0, p = 1.4e-45; joint 151/0, p = 7.0e-46. Agent without probe vs LLM: joint 126/3,
+  p = 1.1e-33.
+* **Where the LLM was right:** all 5 `data.billing_missing_tax_rate` runs and 3 of 28 `data.inventory_missing_sku` runs: faults
+  whose root service logs an explicit error. Elsewhere it says `unknown` (ui_drift, logic bugs: the logs show nothing wrong) or blames
+  the service that logged the error rather than the one that caused it (`infra.fulfillment_event_500` → inventory 19/22;
+  `logic.crm_drops_customer_email` → fulfillment 22/22; `data.crm_invalid_tax_region` → billing 4/4).
+* **Cost:** p50 42 s, p95 54 s per run on CPU (1.7 h total); p50 tokens 1083 in / 86 out. Agent: 0.21 ms.
+* **Status counts:** 158 ok, 1 `error` (Ollama HTTP 500 on one run; scored as a miss, not retried). 2 pointers quoted text that is
+  not in the cited log line.
+* **Limits of this claim:**
+  * A 7B 4-bit model is far weaker than the frontier model the baseline was written for. The criterion is met against *this*
+    baseline only; the Claude variant stays deferred.
+  * Raw logs alone do not contain the signal for ui_drift and logic faults (no error is logged); part of the gap is the input, not
+    the model. That is the point of the "naive raw-log" baseline, but it bounds what any model could score on it.
 
 ### 2.4 Output follows `RCAVerdict`; no hallucinated span ids ✅
 
@@ -190,15 +214,17 @@ Reading these:
 | Downstream checks outvoted the origin on a UI journey (smoke set) | 1/20 dev runs wrong before the first commit | Checks after an unexpected origin error count ×0.25 (ADR-003 §2) |
 | RCAEval: silent callee not a candidate (AdService emits no spans) | RE3-OB trace AC@1 = 0 on the dev cases | Resolve callee names against services in spans or logs |
 | RE3-SS header-only `traces.csv` crashed the summary | No results lost | Trace methods only with spans; per-method n |
-| No Anthropic credentials | LLM baseline not run | Reported as not run; deferred |
+| No Anthropic credentials | Claude LLM baseline not run | Local open-weights baseline run instead (§2.3); Claude variant deferred |
+| Ollama / model downloads blocked (ollama.com, GitHub releases, hf.co) | No prebuilt binary | Built Ollama from source; pulled the GGUF via the allowed `huggingface.co` host |
+| One Ollama HTTP 500 | 1/159 LLM answers missing | Scored as a miss; reported |
 
 ## 5. Not done / deferred (in [04_deferred](../04_deferred_and_future_work.md))
 
-* Running the raw-log LLM baseline (needs credentials). An LLM narrator over validated evidence.
+* Running the Claude raw-log LLM baseline (needs credentials); larger local models. An LLM narrator over validated evidence.
 * RCA notices for runs that passed only thanks to healing. Payload capture for hop-by-hop data loss.
 * A production replacement for the snapshot probe (audit log / CDC). Full metric RCA (BARO/RCD/CIRCA) and RCAEval RE2.
 
 ## 6. Next: Milestone 5
 
 `benchmarks/run_eval.py` and `report.py`: a multi-seed comparison of static vs. DOM-only vs. hybrid+RCA over the same fault suite,
-and the final README with only measured results. Hybrid and the LLM baseline stay "not run" unless credentials are configured.
+and the final README with only measured results. Tier-2 VLM and the Claude LLM baseline stay "not run" unless credentials are configured.

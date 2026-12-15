@@ -1,0 +1,5227 @@
+{
+ "summary": {
+  "source_results": "m4_rca_v2.json",
+  "source_git_rev": "c29db6c",
+  "git_rev": "897f9ba",
+  "generated_at": "2026-12-15T15:07:17+0000",
+  "python": "3.13.18",
+  "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+  "backend": "ollama (CPU)",
+  "decoding": {
+   "temperature": 0,
+   "seed": 0,
+   "num_ctx": 8192,
+   "num_predict": 768
+  },
+  "runs": 159,
+  "wall_clock_s_this_invocation": 6030.1,
+  "overall": {
+   "agent": {
+    "loc_top1": {
+     "k": 159,
+     "n": 159,
+     "rate": 1.0,
+     "ci95": [
+      0.9764,
+      1.0
+     ]
+    },
+    "loc_top3": {
+     "k": 159,
+     "n": 159,
+     "rate": 1.0,
+     "ci95": [
+      0.9764,
+      1.0
+     ]
+    },
+    "category": {
+     "k": 159,
+     "n": 159,
+     "rate": 1.0,
+     "ci95": [
+      0.9764,
+      1.0
+     ]
+    },
+    "joint": {
+     "k": 159,
+     "n": 159,
+     "rate": 1.0,
+     "ci95": [
+      0.9764,
+      1.0
+     ]
+    },
+    "unknown_rate": 0.0,
+    "evidence_pointers": 486,
+    "invalid_pointers": 0,
+    "verdicts_with_invalid_pointer": 0,
+    "classified_without_evidence": 0
+   },
+   "agent_no_probe": {
+    "loc_top1": {
+     "k": 152,
+     "n": 159,
+     "rate": 0.956,
+     "ci95": [
+      0.9119,
+      0.9785
+     ]
+    },
+    "loc_top3": {
+     "k": 156,
+     "n": 159,
+     "rate": 0.9811,
+     "ci95": [
+      0.946,
+      0.9936
+     ]
+    },
+    "category": {
+     "k": 135,
+     "n": 159,
+     "rate": 0.8491,
+     "ci95": [
+      0.7852,
+      0.8964
+     ]
+    },
+    "joint": {
+     "k": 131,
+     "n": 159,
+     "rate": 0.8239,
+     "ci95": [
+      0.7573,
+      0.8753
+     ]
+    },
+    "unknown_rate": 0.0189,
+    "evidence_pointers": 452,
+    "invalid_pointers": 0,
+    "verdicts_with_invalid_pointer": 0,
+    "classified_without_evidence": 0
+   },
+   "baseline:assertion_owner": {
+    "loc_top1": {
+     "k": 65,
+     "n": 159,
+     "rate": 0.4088,
+     "ci95": [
+      0.3354,
+      0.4865
+     ]
+    },
+    "loc_top3": {
+     "k": 65,
+     "n": 159,
+     "rate": 0.4088,
+     "ci95": [
+      0.3354,
+      0.4865
+     ]
+    },
+    "category": {
+     "k": 83,
+     "n": 159,
+     "rate": 0.522,
+     "ci95": [
+      0.4448,
+      0.5982
+     ]
+    },
+    "joint": {
+     "k": 44,
+     "n": 159,
+     "rate": 0.2767,
+     "ci95": [
+      0.2131,
+      0.3509
+     ]
+    },
+    "unknown_rate": 0.2264,
+    "evidence_pointers": 123,
+    "invalid_pointers": 0,
+    "verdicts_with_invalid_pointer": 0,
+    "classified_without_evidence": 0
+   },
+   "baseline:raw_log_llm_local": {
+    "loc_top1": {
+     "k": 9,
+     "n": 159,
+     "rate": 0.0566,
+     "ci95": [
+      0.0301,
+      0.1041
+     ]
+    },
+    "loc_top3": {
+     "k": 9,
+     "n": 159,
+     "rate": 0.0566,
+     "ci95": [
+      0.0301,
+      0.1041
+     ]
+    },
+    "category": {
+     "k": 34,
+     "n": 159,
+     "rate": 0.2138,
+     "ci95": [
+      0.1573,
+      0.2839
+     ]
+    },
+    "joint": {
+     "k": 8,
+     "n": 159,
+     "rate": 0.0503,
+     "ci95": [
+      0.0257,
+      0.0961
+     ]
+    },
+    "unknown_rate": 0.5849,
+    "evidence_pointers": 76,
+    "invalid_pointers": 2,
+    "verdicts_with_invalid_pointer": 2,
+    "classified_without_evidence": 0
+   }
+  },
+  "heldout_split": {
+   "agent": {
+    "loc_top1": {
+     "k": 139,
+     "n": 139,
+     "rate": 1.0,
+     "ci95": [
+      0.9731,
+      1.0
+     ]
+    },
+    "loc_top3": {
+     "k": 139,
+     "n": 139,
+     "rate": 1.0,
+     "ci95": [
+      0.9731,
+      1.0
+     ]
+    },
+    "category": {
+     "k": 139,
+     "n": 139,
+     "rate": 1.0,
+     "ci95": [
+      0.9731,
+      1.0
+     ]
+    },
+    "joint": {
+     "k": 139,
+     "n": 139,
+     "rate": 1.0,
+     "ci95": [
+      0.9731,
+      1.0
+     ]
+    },
+    "unknown_rate": 0.0,
+    "evidence_pointers": 429,
+    "invalid_pointers": 0,
+    "verdicts_with_invalid_pointer": 0,
+    "classified_without_evidence": 0
+   },
+   "agent_no_probe": {
+    "loc_top1": {
+     "k": 134,
+     "n": 139,
+     "rate": 0.964,
+     "ci95": [
+      0.9186,
+      0.9845
+     ]
+    },
+    "loc_top3": {
+     "k": 136,
+     "n": 139,
+     "rate": 0.9784,
+     "ci95": [
+      0.9385,
+      0.9926
+     ]
+    },
+    "category": {
+     "k": 115,
+     "n": 139,
+     "rate": 0.8273,
+     "ci95": [
+      0.7559,
+      0.8811
+     ]
+    },
+    "joint": {
+     "k": 113,
+     "n": 139,
+     "rate": 0.8129,
+     "ci95": [
+      0.74,
+      0.869
+     ]
+    },
+    "unknown_rate": 0.0216,
+    "evidence_pointers": 400,
+    "invalid_pointers": 0,
+    "verdicts_with_invalid_pointer": 0,
+    "classified_without_evidence": 0
+   },
+   "baseline:raw_log_llm_local": {
+    "loc_top1": {
+     "k": 7,
+     "n": 139,
+     "rate": 0.0504,
+     "ci95": [
+      0.0246,
+      0.1003
+     ]
+    },
+    "loc_top3": {
+     "k": 7,
+     "n": 139,
+     "rate": 0.0504,
+     "ci95": [
+      0.0246,
+      0.1003
+     ]
+    },
+    "category": {
+     "k": 28,
+     "n": 139,
+     "rate": 0.2014,
+     "ci95": [
+      0.1432,
+      0.2757
+     ]
+    },
+    "joint": {
+     "k": 6,
+     "n": 139,
+     "rate": 0.0432,
+     "ci95": [
+      0.0199,
+      0.091
+     ]
+    },
+    "unknown_rate": 0.5971,
+    "evidence_pointers": 65,
+    "invalid_pointers": 2,
+    "verdicts_with_invalid_pointer": 2,
+    "classified_without_evidence": 0
+   }
+  },
+  "mcnemar_vs_llm": {
+   "agent:loc_top1": {
+    "agent_only": 150,
+    "llm_only": 0,
+    "p": 1.401298464324817e-45
+   },
+   "agent:joint": {
+    "agent_only": 151,
+    "llm_only": 0,
+    "p": 7.006492321624085e-46
+   },
+   "agent_no_probe:loc_top1": {
+    "agent_only": 143,
+    "llm_only": 0,
+    "p": 1.793662034335766e-43
+   },
+   "agent_no_probe:joint": {
+    "agent_only": 126,
+    "llm_only": 3,
+    "p": 1.0517441830394712e-33
+   }
+  },
+  "llm_status": {
+   "error": 1,
+   "ok": 158
+  },
+  "llm_latency_s": {
+   "p50": 41.98,
+   "p95": 54.37,
+   "total": 6029.4
+  },
+  "llm_tokens": {
+   "in_p50": 1083,
+   "out_p50": 86
+  },
+  "per_mutation": {
+   "api.billing_tax_field_renamed": {
+    "label": "ui_drift",
+    "root": "billing",
+    "n": 22,
+    "agent_joint": 22,
+    "llm_joint": 0,
+    "llm_loc": 1,
+    "llm_answers": {
+     "fulfillment/infra_error": 2,
+     "unknown/unknown": 19,
+     "billing/unknown": 1
+    }
+   },
+   "ui.customer_select_relabelled": {
+    "label": "ui_drift",
+    "root": "ui",
+    "n": 17,
+    "agent_joint": 17,
+    "llm_joint": 0,
+    "llm_loc": 0,
+    "llm_answers": {
+     "unknown/unknown": 17
+    }
+   },
+   "logic.billing_wrong_gst_rate": {
+    "label": "logic_bug",
+    "root": "billing",
+    "n": 10,
+    "agent_joint": 10,
+    "llm_joint": 0,
+    "llm_loc": 0,
+    "llm_answers": {
+     "unknown/unknown": 10
+    }
+   },
+   "logic.billing_tax_truncation": {
+    "label": "logic_bug",
+    "root": "billing",
+    "n": 7,
+    "agent_joint": 7,
+    "llm_joint": 0,
+    "llm_loc": 0,
+    "llm_answers": {
+     "unknown/unknown": 7
+    }
+   },
+   "logic.crm_drops_customer_email": {
+    "label": "logic_bug",
+    "root": "crm",
+    "n": 22,
+    "agent_joint": 22,
+    "llm_joint": 0,
+    "llm_loc": 0,
+    "llm_answers": {
+     "fulfillment/infra_error": 13,
+     "fulfillment/unknown": 9
+    }
+   },
+   "logic.inventory_stock_not_decremented": {
+    "label": "logic_bug",
+    "root": "inventory",
+    "n": 22,
+    "agent_joint": 22,
+    "llm_joint": 0,
+    "llm_loc": 0,
+    "llm_answers": {
+     "fulfillment/infra_error": 2,
+     "unknown/unknown": 18,
+     "fulfillment/unknown": 1,
+     "billing/unknown": 1
+    }
+   },
+   "infra.fulfillment_event_500": {
+    "label": "infra_error",
+    "root": "fulfillment",
+    "n": 22,
+    "agent_joint": 22,
+    "llm_joint": 0,
+    "llm_loc": 0,
+    "llm_answers": {
+     "inventory/infra_error": 19,
+     "crm/infra_error": 3
+    }
+   },
+   "data.crm_invalid_tax_region": {
+    "label": "data_fault",
+    "root": "crm",
+    "n": 4,
+    "agent_joint": 4,
+    "llm_joint": 0,
+    "llm_loc": 0,
+    "llm_answers": {
+     "billing/data_fault": 4
+    }
+   },
+   "data.inventory_missing_sku": {
+    "label": "data_fault",
+    "root": "inventory",
+    "n": 28,
+    "agent_joint": 28,
+    "llm_joint": 3,
+    "llm_loc": 3,
+    "llm_answers": {
+     "unknown/unknown": 22,
+     "inventory/data_fault": 3,
+     "fulfillment/unknown": 2,
+     "ui/unknown": 1
+    }
+   },
+   "data.billing_missing_tax_rate": {
+    "label": "data_fault",
+    "root": "billing",
+    "n": 5,
+    "agent_joint": 5,
+    "llm_joint": 5,
+    "llm_loc": 5,
+    "llm_answers": {
+     "billing/data_fault": 5
+    }
+   }
+  }
+ },
+ "runs": [
+  {
+   "run_id": "run-20261215T120530-43a27c01",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-api-016",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 28884.253381999995,
+     "tokens_in": 1088,
+     "tokens_out": 107,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"shipment created log indicates the service completed its task, but no subsequent logs from other services indicate issues that would surface in the UI or business logic, and the test run did not report further errors, suggesting the fulfillment service may have crashed or had an outage.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:fulfillment:810\", \"quote\": \"shipment created\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120530-61629dba",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-api-017",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 14067.833756000027,
+     "tokens_in": 1091,
+     "tokens_out": 55,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"unknown\", \"fault_category\": \"unknown\", \"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services reported successful actions without any errors or faults.\",\"evidence\": []}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120531-eebb62be",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-api-018",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 25887.705159000005,
+     "tokens_in": 1068,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120532-bccbd08b",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-api-019",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 34363.18147199995,
+     "tokens_in": 1081,
+     "tokens_out": 55,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful actions without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120532-3348e3cb",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-api-020",
+   "n_logs": 5,
+   "n_spans": 21,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 46834.38737100005,
+     "tokens_in": 1097,
+     "tokens_out": 101,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no log that indicates a failure or an error that would point to a specific service as the root cause.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120533-091c70e6",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-api-021",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 34983.83687799992,
+     "tokens_in": 1098,
+     "tokens_out": 64,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"unknown\", \"fault_category\": \"unknown\", \"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors.\",\"evidence\": []}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120533-ad149405",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-api-022",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 42242.94429599991,
+     "tokens_in": 1081,
+     "tokens_out": 103,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors based on the given logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120535-400c45c7",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-api-edge-025",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 40815.714325000044,
+     "tokens_in": 1096,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120536-5061504a",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-happy-001",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 32393.57679900013,
+     "tokens_in": 1099,
+     "tokens_out": 60,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any errors or exceptions.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120537-8329160e",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-mixed-029",
+   "n_logs": 5,
+   "n_spans": 25,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 38030.61634000005,
+     "tokens_in": 1074,
+     "tokens_out": 67,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\":\"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120538-6f545256",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-ui-002",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 32250.467065000066,
+     "tokens_in": 1080,
+     "tokens_out": 58,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"unknown\", \"fault_category\": \"unknown\", \"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": []}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120539-04aa6b8e",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-ui-003",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 44614.221274999865,
+     "tokens_in": 1067,
+     "tokens_out": 97,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no log that indicates a failure or an error that would point to a root cause.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120540-f817df5f",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-ui-004",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 39749.169350999866,
+     "tokens_in": 1057,
+     "tokens_out": 59,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120542-c025169b",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-ui-005",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "billing",
+    "category": "unknown",
+    "ranked": [
+     "billing"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": true,
+    "loc_top3": true,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 38186.599541999836,
+     "tokens_in": 1083,
+     "tokens_out": 63,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"billing\", \"fault_category\": \"data_fault\", \"summary\": \"The invoice issued by the billing service has zero tax and rate values, which is likely due to bad or missing master data.\",\n\"evidence\": [ \n \t\t\t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120543-6d4dc914",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-ui-006",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 52150.17708300002,
+     "tokens_in": 1097,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120544-783e3f17",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-ui-007",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 37968.263906999935,
+     "tokens_in": 1083,
+     "tokens_out": 57,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"unknown\", \"fault_category\": \"unknown\", \"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services reported successful completion of their respective tasks without any errors.\",\"evidence\": []}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120545-cd5a5378",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-ui-008",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 40314.737757000104,
+     "tokens_in": 1083,
+     "tokens_out": 61,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120547-f8bdd3bb",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-ui-009",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 48047.823251999944,
+     "tokens_in": 1078,
+     "tokens_out": 126,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The 'fulfillment' service reported an 'shipment created' log, indicating that the service attempted to create a shipment, but likely failed to do so, leading to the test failure. However, the log does not provide enough information to determine if the failure was due to a crash, outage, or other infrastructure issue.\",\n\n\"evidence\": [\n    {\"kind\": \"log\", \"ref\": \"log:fulfillment:827\", \"quote\": \"shipment created\"}\n]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120548-6b9234b9",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-ui-010",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 42797.71121499994,
+     "tokens_in": 1085,
+     "tokens_out": 94,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no log that indicates a crash, outage, or any other failure.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120549-760a299f",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-ui-011",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 39025.074639999955,
+     "tokens_in": 1074,
+     "tokens_out": 59,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120550-10f4a209",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-ui-012",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 48340.26200000016,
+     "tokens_in": 1094,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully confirmed, with an invoice issued and a shipment created. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120553-03447fb2",
+   "mutation": "api.billing_tax_field_renamed",
+   "journey_id": "o2c-ui-031",
+   "n_logs": 5,
+   "n_spans": 41,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 38097.570880000145,
+     "tokens_in": 1085,
+     "tokens_out": 61,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120627-ede95d97",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-happy-001",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10788.17994200017,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120633-68f03eb0",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-002",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10393.219001999569,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120639-d5133c88",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-003",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 9918.173342000046,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120644-c45d8c28",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-004",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10169.433125000069,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120650-b9a8b555",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-005",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10402.964941999926,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120655-80eb328e",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-006",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10380.724093000026,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120701-44809266",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-007",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10637.687821000327,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120706-7b3216bb",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-008",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10227.661737999824,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120712-a06a2568",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-009",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10329.256046999944,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120717-e0d8054b",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-010",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10261.070250000103,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120723-79c9d9f5",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-011",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10157.08424200011,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120729-4723a121",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-012",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10279.484641000181,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120734-1182ff16",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-030",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10224.00631399978,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120740-eca5a5e4",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-031",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10149.7680020002,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120745-1256408a",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-edge-013",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10593.056855000214,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120751-f2aa33bf",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-edge-014",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10372.352528000192,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120756-d9274b57",
+   "mutation": "ui.customer_select_relabelled",
+   "journey_id": "o2c-ui-edge-015",
+   "n_logs": 0,
+   "n_spans": 8,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 9239.118662000237,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120949-35405778",
+   "mutation": "logic.billing_wrong_gst_rate",
+   "journey_id": "o2c-api-016",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 34564.89455600013,
+     "tokens_in": 1063,
+     "tokens_out": 58,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any errors.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120951-dc6750d0",
+   "mutation": "logic.billing_wrong_gst_rate",
+   "journey_id": "o2c-api-020",
+   "n_logs": 5,
+   "n_spans": 21,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 34957.530227999996,
+     "tokens_in": 1077,
+     "tokens_out": 68,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without any errors or warnings.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120952-e2c30f8a",
+   "mutation": "logic.billing_wrong_gst_rate",
+   "journey_id": "o2c-api-022",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 43605.848115999834,
+     "tokens_in": 1105,
+     "tokens_out": 97,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without any error messages. The order was created, confirmed, stock was reserved, an invoice was issued, and a shipment was created, indicating a successful flow through the system.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120953-68e18f3f",
+   "mutation": "logic.billing_wrong_gst_rate",
+   "journey_id": "o2c-api-edge-025",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 45208.93495200016,
+     "tokens_in": 1099,
+     "tokens_out": 92,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without any error messages. The order was created, confirmed, the stock was reserved, the invoice was issued, and the shipment was created as expected.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120954-43b8ad5b",
+   "mutation": "logic.billing_wrong_gst_rate",
+   "journey_id": "o2c-happy-001",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 35662.81759100002,
+     "tokens_in": 1087,
+     "tokens_out": 60,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services reported successful completion of their respective tasks without any errors or faults.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T120956-3406ca3c",
+   "mutation": "logic.billing_wrong_gst_rate",
+   "journey_id": "o2c-ui-002",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 38957.95367799974,
+     "tokens_in": 1075,
+     "tokens_out": 72,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully confirmed and processed.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121000-eb182d6d",
+   "mutation": "logic.billing_wrong_gst_rate",
+   "journey_id": "o2c-ui-006",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 50526.043950999796,
+     "tokens_in": 1071,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121003-c13453be",
+   "mutation": "logic.billing_wrong_gst_rate",
+   "journey_id": "o2c-ui-009",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 38943.86575399994,
+     "tokens_in": 1075,
+     "tokens_out": 59,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121005-60cc097b",
+   "mutation": "logic.billing_wrong_gst_rate",
+   "journey_id": "o2c-ui-010",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 42250.22272499973,
+     "tokens_in": 1087,
+     "tokens_out": 61,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121008-77594fe8",
+   "mutation": "logic.billing_wrong_gst_rate",
+   "journey_id": "o2c-ui-031",
+   "n_logs": 5,
+   "n_spans": 41,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 53302.296914999715,
+     "tokens_in": 1092,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121014-bd5db2fb",
+   "mutation": "logic.billing_tax_truncation",
+   "journey_id": "o2c-api-020",
+   "n_logs": 5,
+   "n_spans": 21,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 51285.97588699995,
+     "tokens_in": 1076,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121015-d09c4ae2",
+   "mutation": "logic.billing_tax_truncation",
+   "journey_id": "o2c-api-021",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 42451.91424699988,
+     "tokens_in": 1087,
+     "tokens_out": 93,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, and fulfillment) completed their respective tasks without any error messages. The order was created, confirmed, the stock was reserved, the invoice was issued, and the shipment was created as expected.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121019-94faa2ed",
+   "mutation": "logic.billing_tax_truncation",
+   "journey_id": "o2c-mixed-029",
+   "n_logs": 5,
+   "n_spans": 25,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 36766.17334399998,
+     "tokens_in": 1071,
+     "tokens_out": 60,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any errors or warnings.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121020-57141203",
+   "mutation": "logic.billing_tax_truncation",
+   "journey_id": "o2c-ui-003",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 49868.029679000305,
+     "tokens_in": 1085,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121022-8bdf8acb",
+   "mutation": "logic.billing_tax_truncation",
+   "journey_id": "o2c-ui-004",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 38972.23837699994,
+     "tokens_in": 1071,
+     "tokens_out": 59,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121025-904a4077",
+   "mutation": "logic.billing_tax_truncation",
+   "journey_id": "o2c-ui-007",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 38615.63279700022,
+     "tokens_in": 1085,
+     "tokens_out": 64,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121029-8dea7423",
+   "mutation": "logic.billing_tax_truncation",
+   "journey_id": "o2c-ui-011",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 40484.012220000295,
+     "tokens_in": 1074,
+     "tokens_out": 60,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services reported successful completion of their respective tasks without any errors or warnings.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121035-3393c301",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-api-016",
+   "n_logs": 6,
+   "n_spans": 19,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 57328.92376599966,
+     "tokens_in": 1256,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The warning log indicates that a notification was sent without a recipient, which suggests a potential crash or outage in the fulfillment service that led to the omission of necessary data.\",\"evidence\": [ { \"kind\": \"log\", \"ref\": \"log:fulfillment:973\", \"quote\": \"notification sent without recipient\" } ] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121036-c8b026fb",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-api-017",
+   "n_logs": 6,
+   "n_spans": 19,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 55864.839818999826,
+     "tokens_in": 1272,
+     "tokens_out": 92,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The 'notification sent without recipient' warning indicates a crash or outage in the fulfillment service, as it failed to include a recipient for the notification.\",\"evidence\": [ {\"kind\": \"log\", \"ref\": \"log:fulfillment:975\", \"quote\": \"notification sent without recipient\"} ] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121037-786a0d49",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-api-018",
+   "n_logs": 6,
+   "n_spans": 19,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 63599.401151000166,
+     "tokens_in": 1281,
+     "tokens_out": 107,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The 'notification sent without recipient' warning in the fulfillment service log suggests that there was an issue with the infrastructure or the service itself, rather than a contract change, business logic error, or bad data.\",\"evidence\": [ { \"kind\": \"log\", \"ref\": \"log:fulfillment:977\", \"quote\": \"notification sent without recipient\" } ] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121037-8bb30477",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-api-019",
+   "n_logs": 6,
+   "n_spans": 17,
+   "row": {
+    "service": "fulfillment",
+    "category": "unknown",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 57402.22080900003,
+     "tokens_in": 1258,
+     "tokens_out": 97,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The warning log indicates that a notification was sent without a recipient, which likely caused the test to fail as the fulfillment service attempted to create a shipment without the necessary information. This suggests an infrastructure or service error rather than a UI/API contract change, business logic issue, or bad data.\",\n\"evidence\": [ \n \t\t\t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121038-255e4a95",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-api-020",
+   "n_logs": 6,
+   "n_spans": 21,
+   "row": {
+    "service": "fulfillment",
+    "category": "unknown",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 54248.08327899973,
+     "tokens_in": 1295,
+     "tokens_out": 88,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The warning log indicates that a notification was sent without a recipient, which likely caused the test to fail. This suggests an issue with the infrastructure or service logic, rather than a UI/API contract change, data fault, or business logic error.\",\n\"evidence\": [ \n \t\t\t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121039-7324b9d5",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-api-021",
+   "n_logs": 6,
+   "n_spans": 17,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 54681.002244999945,
+     "tokens_in": 1251,
+     "tokens_out": 94,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The warning log indicates that a notification was sent without a recipient, which likely caused the test to fail as the fulfillment service attempted to create a shipment without proper information.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:fulfillment:983\", \"quote\": \"notification sent without recipient\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121039-9765f08b",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-api-022",
+   "n_logs": 6,
+   "n_spans": 17,
+   "row": {
+    "service": "fulfillment",
+    "category": "unknown",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 49466.78824999981,
+     "tokens_in": 1270,
+     "tokens_out": 88,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The warning log indicates that a notification was sent without a recipient, which likely caused the fulfillment service to fail to complete the shipment creation. This suggests an infrastructure or service error rather than a contract change, business logic issue, or bad data.\",\n\"evidence\": [ \n \t\t\t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121040-815538e8",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-api-edge-025",
+   "n_logs": 6,
+   "n_spans": 19,
+   "row": {
+    "service": "fulfillment",
+    "category": "unknown",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 49468.694293000226,
+     "tokens_in": 1283,
+     "tokens_out": 86,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The 'notification sent without recipient' warning suggests that the fulfillment service attempted to send a notification but failed due to missing recipient information, which is an infrastructure or configuration issue rather than a logic bug, UI drift, or data fault.\",\n\"evidence\": [ \n \t\t\t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121042-b547a20c",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-happy-001",
+   "n_logs": 6,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "unknown",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 47587.38448399981,
+     "tokens_in": 1276,
+     "tokens_out": 76,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The fulfillment service logged a warning about a notification being sent without a recipient, which likely caused the test to fail as the subsequent shipment creation step was not able to proceed correctly.\",\n\"evidence\": [ \n \t\t\t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121043-af125152",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-mixed-029",
+   "n_logs": 6,
+   "n_spans": 25,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 55084.47947100012,
+     "tokens_in": 1260,
+     "tokens_out": 93,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The warning log indicates that a notification was sent without a recipient, which likely caused the test to fail as the fulfillment service attempted to create a shipment without proper information.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:fulfillment:991\", \"quote\": \"notification sent without recipient\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121043-e44ac71f",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-ui-002",
+   "n_logs": 6,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 54370.20015899998,
+     "tokens_in": 1227,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The fulfillment service logged a warning about sending a notification without a recipient, which likely caused the test to fail as the notification was expected to be sent to the customer.\",\"evidence\": [ { \"kind\": \"log\", \"ref\": \"log:fulfillment:993\", \"quote\": \"notification sent without recipient\" } ] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121045-cfe137b1",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-ui-003",
+   "n_logs": 6,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 53064.671748000364,
+     "tokens_in": 1260,
+     "tokens_out": 104,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The fulfillment service logged a warning about sending a notification without a recipient, which likely caused the test to fail as the subsequent shipment creation step was not able to proceed without the necessary information.\",\"evidence\": [ { \"kind\": \"log\", \"ref\": \"log:fulfillment:995\", \"quote\": \"notification sent without recipient\" } ] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121046-041b4daf",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-ui-004",
+   "n_logs": 6,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "unknown",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 45286.43192300024,
+     "tokens_in": 1260,
+     "tokens_out": 71,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The 'notification sent without recipient' warning suggests a crash or outage in the fulfillment service, as it was unable to send a notification due to missing recipient information.\",\n\"evidence\": [ \n \t\t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121047-2b0b678d",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-ui-005",
+   "n_logs": 6,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "unknown",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 44010.1715400001,
+     "tokens_in": 1254,
+     "tokens_out": 84,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The warning log indicates that a notification was sent without a recipient, which likely caused the subsequent failure in the test. This suggests an infrastructure or service error rather than a UI drift, logic bug, or data fault.\",\n\"evidence\": [ \n \t\t\t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121048-58825450",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-ui-006",
+   "n_logs": 6,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "unknown",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 52141.57677899994,
+     "tokens_in": 1285,
+     "tokens_out": 88,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The warning log indicates that a notification was sent without a recipient, and the subsequent shipment creation log suggests that the fulfillment service continued processing despite the error, indicating an infrastructure or processing error rather than a contract, logic, or data issue.\",\n\"evidence\": [ \n \t\t\t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121049-ff23470a",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-ui-007",
+   "n_logs": 6,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "unknown",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 47592.691107000064,
+     "tokens_in": 1270,
+     "tokens_out": 80,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The 'notification sent without recipient' warning suggests that the fulfillment service attempted to send a notification but failed due to missing recipient data, indicating an infrastructure or data fault rather than a logic or UI issue.\",\n\"evidence\": [ \n \t\t\t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121050-1ab6acc3",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-ui-008",
+   "n_logs": 6,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 46793.091983000064,
+     "tokens_in": 1270,
+     "tokens_out": 94,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The warning log indicates that a notification was sent without a recipient, which likely caused the subsequent services to fail to process the order correctly.\",\"evidence\": [ { \"kind\": \"log\", \"ref\": \"log:fulfillment:1005\", \"quote\": \"notification sent without recipient\" } ] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121051-5ccddeb3",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-ui-009",
+   "n_logs": 6,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 46088.616052999896,
+     "tokens_in": 1243,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The log shows a WARNING indicating that a notification was sent without a recipient, which likely caused the test to fail as the fulfillment service attempted to send a shipment without proper information.\",\"evidence\": [ { \"kind\": \"log\", \"ref\": \"log:fulfillment:1007\", \"quote\": \"notification sent without recipient\" } ] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121052-ad9cc9cd",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-ui-010",
+   "n_logs": 6,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 48159.23597500023,
+     "tokens_in": 1238,
+     "tokens_out": 103,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The log shows a WARNING indicating that a notification was sent without a recipient, which likely caused the test to fail as the fulfillment service attempted to send a shipment without proper information.\",\"evidence\": [ { \"kind\": \"log\", \"ref\": \"log:fulfillment:1009\", \"quote\": \"notification sent without recipient\" } ] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121054-4732124b",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-ui-011",
+   "n_logs": 6,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 46990.83862400039,
+     "tokens_in": 1275,
+     "tokens_out": 98,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The warning log indicates that a notification was sent without a recipient, which suggests a potential crash or outage in the fulfillment service that led to the missing recipient information.\",\"evidence\": [ { \"kind\": \"log\", \"ref\": \"log:fulfillment:1011\", \"quote\": \"notification sent without recipient\" } ] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121055-11f7145a",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-ui-012",
+   "n_logs": 6,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 53262.7702320001,
+     "tokens_in": 1248,
+     "tokens_out": 103,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The 'notification sent without recipient' warning indicates that the fulfillment service attempted to send a notification but failed due to missing recipient information, suggesting a crash or outage in the fulfillment service.\",\"evidence\": [ { \"kind\": \"log\", \"ref\": \"log:fulfillment:1013\", \"quote\": \"notification sent without recipient\" } ] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121056-16bbb6b7",
+   "mutation": "logic.crm_drops_customer_email",
+   "journey_id": "o2c-ui-031",
+   "n_logs": 6,
+   "n_spans": 41,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 47186.66581800017,
+     "tokens_in": 1260,
+     "tokens_out": 100,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The warning log indicates that a notification was sent without a recipient, which likely caused the test to fail as the fulfillment service attempted to create a shipment without proper information.\",\"evidence\": [ { \"kind\": \"log\", \"ref\": \"log:fulfillment:1015\", \"quote\": \"notification sent without recipient\" } ] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121100-120bb695",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-api-016",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 42625.302439000734,
+     "tokens_in": 1082,
+     "tokens_out": 91,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The fulfillment service reported a shipment created, indicating that the process did not fail until this stage. Therefore, the root cause must have occurred in a previous service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:fulfillment:1017\", \"quote\": \"shipment created\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121100-193a9578",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-api-017",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 45065.07180099925,
+     "tokens_in": 1101,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121101-2e6a2499",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-api-018",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 35692.641068999365,
+     "tokens_in": 1092,
+     "tokens_out": 60,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"unknown\", \"fault_category\": \"unknown\", \"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": []}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121102-31ed384b",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-api-019",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 42083.73754399963,
+     "tokens_in": 1076,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121102-aff6b51c",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-api-020",
+   "n_logs": 5,
+   "n_spans": 21,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 46989.7737780002,
+     "tokens_in": 1088,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121103-3dda1fc3",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-api-021",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 33633.92676300009,
+     "tokens_in": 1076,
+     "tokens_out": 63,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121103-4785bbc2",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-api-022",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 43407.60854900054,
+     "tokens_in": 1078,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121105-8a5763b0",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-api-edge-025",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 42193.73801199981,
+     "tokens_in": 1102,
+     "tokens_out": 92,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without any error messages. The order was created, confirmed, stock was reserved, an invoice was issued, and a shipment was created, indicating a successful flow.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121106-b6643365",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-happy-001",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 38428.804408999895,
+     "tokens_in": 1089,
+     "tokens_out": 63,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121107-b5841d2b",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-mixed-029",
+   "n_logs": 5,
+   "n_spans": 25,
+   "row": {
+    "service": "fulfillment",
+    "category": "infra_error",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 53017.61486399937,
+     "tokens_in": 1104,
+     "tokens_out": 146,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The 'fulfillment' service logged an 'shipment created' message after the 'invoice issued' message, which suggests a potential race condition or an issue with the order confirmation process, possibly indicating an infrastructure error.\",\n\"evidence\": [\n    {\n        \"kind\": \"log\",\n        \"ref\": \"log:fulfillment:1026\",\n        \"quote\": \"shipment created\"\n    },\n    {\n        \"kind\": \"log\",\n        \"ref\": \"log:billing:1247\",\n        \"quote\": \"invoice issued\"\n    }\n] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121108-bc414434",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-ui-002",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 33929.907619000005,
+     "tokens_in": 1070,
+     "tokens_out": 59,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121109-8a2630c0",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-ui-003",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 41984.09506400003,
+     "tokens_in": 1091,
+     "tokens_out": 72,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully confirmed and processed.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121110-e3863f9c",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-ui-004",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "unknown",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 49339.86402900064,
+     "tokens_in": 1080,
+     "tokens_out": 93,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The 'fulfillment' service logged an 'shipment created' message, indicating that the process reached this stage without issues. However, since the test failed, it suggests that the fulfillment service might have experienced a crash or outage after this point, as no further logs from other services are present.\",\n\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121112-566058da",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-ui-005",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "billing",
+    "category": "unknown",
+    "ranked": [
+     "billing"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 40603.62058999999,
+     "tokens_in": 1092,
+     "tokens_out": 61,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"billing\", \"fault_category\": \"data_fault\", \"summary\": \"The invoice issued by the billing service has zero tax and rate, which is likely due to bad or missing master data.\",\n\"evidence\": [ \n \t\t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121113-44f3ae1b",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-ui-006",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 32659.048539999276,
+     "tokens_in": 1096,
+     "tokens_out": 59,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121114-00b381aa",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-ui-007",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 35282.01744600028,
+     "tokens_in": 1080,
+     "tokens_out": 61,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121115-a32ce2bb",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-ui-008",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 34799.605791999966,
+     "tokens_in": 1063,
+     "tokens_out": 60,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\":\"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\":[ ]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121116-c34e0ea7",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-ui-009",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 36251.95277399962,
+     "tokens_in": 1087,
+     "tokens_out": 59,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121117-8c94b8e4",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-ui-010",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 41979.75574099928,
+     "tokens_in": 1088,
+     "tokens_out": 84,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order-to-cash process appears to have been successfully completed based on the log messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121118-2bd3b7fe",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-ui-011",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 39957.306474999314,
+     "tokens_in": 1067,
+     "tokens_out": 63,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121119-0db71f54",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-ui-012",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 38247.9580170002,
+     "tokens_in": 1083,
+     "tokens_out": 56,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful actions without any errors or exceptions.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121120-a470c58c",
+   "mutation": "logic.inventory_stock_not_decremented",
+   "journey_id": "o2c-ui-031",
+   "n_logs": 5,
+   "n_spans": 41,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 39216.90447399942,
+     "tokens_in": 1098,
+     "tokens_out": 59,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or faults that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121124-34c54382",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-api-016",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 51330.65616900058,
+     "tokens_in": 1114,
+     "tokens_out": 103,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"reservation was released before the order confirmation could complete, indicated by the order confirmation failing with a fulfillment error due to the order_confirmed consumer crashing.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:crm:2366\", \"quote\": \"fulfillment:500:RuntimeError: order_confirmed consumer crashed: notification template store unavailable\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121125-bed75600",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-api-017",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 50490.816566999456,
+     "tokens_in": 1079,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially reserved but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1285\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1286\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121125-cb376a96",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-api-018",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 48260.411658999146,
+     "tokens_in": 1119,
+     "tokens_out": 103,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially made but then released, indicating a potential crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1287\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1288\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121126-246d49ec",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-api-019",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 48406.43824900053,
+     "tokens_in": 1082,
+     "tokens_out": 113,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The inventory service experienced a crash during the confirmation of the order, as indicated by the reservation release log entry following the order confirmation failure in the CRM service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:crm:2372\", \"quote\": \"order confirmation failed\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1290\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121127-34970665",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-api-020",
+   "n_logs": 5,
+   "n_spans": 21,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 48848.59651900024,
+     "tokens_in": 1092,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially created but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1291\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1292\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121127-8168361f",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-api-021",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 46326.12518299993,
+     "tokens_in": 1109,
+     "tokens_out": 100,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially reserved but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1293\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1294\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121128-5cdb1595",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-api-022",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "crm",
+    "category": "infra_error",
+    "ranked": [
+     "crm"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 43542.70339899995,
+     "tokens_in": 1102,
+     "tokens_out": 103,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"crm\", \"fault_category\": \"infra_error\", \"summary\": \"The error message indicates that the order confirmation failed due to a consumer crash in the notification template store, which is part of the CRM service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:crm:2378\", \"quote\": \"fulfillment:500:RuntimeError: order_confirmed consumer crashed: notification template store unavailable\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121129-326892bd",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-api-edge-025",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 47041.520205999404,
+     "tokens_in": 1083,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially reserved but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1297\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1298\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121131-18dc6875",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-happy-001",
+   "n_logs": 5,
+   "n_spans": 39,
+   "row": {
+    "service": "crm",
+    "category": "infra_error",
+    "ranked": [
+     "crm"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 55080.59489799962,
+     "tokens_in": 1078,
+     "tokens_out": 130,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"crm\", \"fault_category\": \"infra_error\", \"summary\": \"The error message indicates that the order confirmation failed due to a crash in the order_confirmed consumer, which is part of the inventory service. However, the error occurred during the CRM service's confirm_order step, suggesting the root cause is an infrastructure error in the CRM service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:crm:2384\", \"quote\": \"fulfillment:500:RuntimeError: order_confirmed consumer crashed: notification template store unavailable\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121132-835c8a26",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-mixed-029",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 49773.65642799941,
+     "tokens_in": 1104,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially reserved but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1302\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1303\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121133-746c278b",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-ui-002",
+   "n_logs": 5,
+   "n_spans": 39,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 50755.56116699954,
+     "tokens_in": 1083,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially reserved but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1304\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1305\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121134-e95dc2bd",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-ui-003",
+   "n_logs": 5,
+   "n_spans": 39,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 48337.857962999806,
+     "tokens_in": 1072,
+     "tokens_out": 100,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially reserved but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1306\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1307\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121135-0666c1f1",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-ui-004",
+   "n_logs": 5,
+   "n_spans": 39,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 47807.433871000285,
+     "tokens_in": 1104,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially reserved but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1308\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1309\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121136-ec2dd93a",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-ui-005",
+   "n_logs": 5,
+   "n_spans": 39,
+   "row": {
+    "service": "crm",
+    "category": "infra_error",
+    "ranked": [
+     "crm"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 49503.05954800024,
+     "tokens_in": 1078,
+     "tokens_out": 110,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"crm\", \"fault_category\": \"infra_error\", \"summary\": \"The error message in the crm log indicates that the order confirmation failed due to a fulfillment issue, which further details a consumer crash related to a notification template store unavailability.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:crm:2394\", \"quote\": \"fulfillment:500:RuntimeError: order_confirmed consumer crashed: notification template store unavailable\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121137-2648a878",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-ui-006",
+   "n_logs": 5,
+   "n_spans": 39,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 46515.22812799976,
+     "tokens_in": 1100,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially reserved but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1312\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1313\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121138-7d5787e5",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-ui-007",
+   "n_logs": 5,
+   "n_spans": 39,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 48900.491705000604,
+     "tokens_in": 1102,
+     "tokens_out": 100,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially reserved but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1314\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1315\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121139-f550d80b",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-ui-008",
+   "n_logs": 5,
+   "n_spans": 39,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 49476.959077000174,
+     "tokens_in": 1089,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially reserved but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1316\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1317\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121140-ec991f6f",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-ui-009",
+   "n_logs": 5,
+   "n_spans": 39,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 45690.635678000035,
+     "tokens_in": 1107,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially created but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1318\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1319\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121141-ebe39031",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-ui-010",
+   "n_logs": 5,
+   "n_spans": 39,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 47808.90856099995,
+     "tokens_in": 1074,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially made but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1320\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1321\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121143-69017faa",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-ui-011",
+   "n_logs": 5,
+   "n_spans": 39,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 44809.54220700005,
+     "tokens_in": 1092,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially reserved but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1322\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1323\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121144-ec1934e8",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-ui-012",
+   "n_logs": 5,
+   "n_spans": 39,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 42586.31369500017,
+     "tokens_in": 1100,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially reserved but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1324\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1325\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121145-164522a2",
+   "mutation": "infra.fulfillment_event_500",
+   "journey_id": "o2c-ui-031",
+   "n_logs": 5,
+   "n_spans": 43,
+   "row": {
+    "service": "inventory",
+    "category": "infra_error",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 2,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 41695.83875300032,
+     "tokens_in": 1105,
+     "tokens_out": 102,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"infra_error\", \"summary\": \"The reservation was initially created but then released, indicating a crash or outage in the inventory service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1326\", \"quote\": \"stock reserved\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1327\", \"quote\": \"reservation released\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121151-6f395e47",
+   "mutation": "data.crm_invalid_tax_region",
+   "journey_id": "o2c-api-020",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "billing",
+    "category": "data_fault",
+    "ranked": [
+     "billing"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 36589.83972199985,
+     "tokens_in": 1049,
+     "tokens_out": 86,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"billing\", \"fault_category\": \"data_fault\", \"summary\": \"The billing service rejected the invoice due to an unknown tax region, indicated by the log entry: invoice rejected: unknown tax region.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:billing:1286\", \"quote\": \"invoice rejected: unknown tax region\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121156-96483d28",
+   "mutation": "data.crm_invalid_tax_region",
+   "journey_id": "o2c-ui-002",
+   "n_logs": 5,
+   "n_spans": 35,
+   "row": {
+    "service": "billing",
+    "category": "data_fault",
+    "ranked": [
+     "billing"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 37160.0544769999,
+     "tokens_in": 1060,
+     "tokens_out": 79,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"billing\", \"fault_category\": \"data_fault\", \"summary\": \"The billing service encountered an issue with an unknown tax region, indicated by the warning log entry.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:billing:1292\", \"quote\": \"invoice rejected: unknown tax region\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121203-0f4f910a",
+   "mutation": "data.crm_invalid_tax_region",
+   "journey_id": "o2c-ui-009",
+   "n_logs": 5,
+   "n_spans": 35,
+   "row": {
+    "service": "billing",
+    "category": "data_fault",
+    "ranked": [
+     "billing"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 40241.37909399997,
+     "tokens_in": 1069,
+     "tokens_out": 97,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"billing\", \"fault_category\": \"data_fault\", \"summary\": \"The billing service rejected the invoice due to an unknown tax region, indicated by the log entry with span_id 75bbb87b7e764088.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:billing:1299\", \"quote\": \"invoice rejected: unknown tax region\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121207-ae6360ca",
+   "mutation": "data.crm_invalid_tax_region",
+   "journey_id": "o2c-ui-031",
+   "n_logs": 5,
+   "n_spans": 39,
+   "row": {
+    "service": "billing",
+    "category": "data_fault",
+    "ranked": [
+     "billing"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": true,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 40194.148739999946,
+     "tokens_in": 1037,
+     "tokens_out": 97,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"billing\", \"fault_category\": \"data_fault\", \"summary\": \"The billing service rejected the invoice due to an unknown tax region, indicated by the log entry with span_id 66e8581ccea55200.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:billing:1303\", \"quote\": \"invoice rejected: unknown tax region\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121211-01019117",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-api-016",
+   "n_logs": 0,
+   "n_spans": 7,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 9812.48042399966,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121211-818965df",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-api-017",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 33328.295966999576,
+     "tokens_in": 1082,
+     "tokens_out": 61,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121212-eacf27a6",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-api-018",
+   "n_logs": 0,
+   "n_spans": 5,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 9327.217373000167,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121212-323dbe90",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-api-019",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 31991.115578000063,
+     "tokens_in": 1071,
+     "tokens_out": 59,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121213-0961a7e0",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-api-020",
+   "n_logs": 0,
+   "n_spans": 7,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 9568.160974999955,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121213-410b3abc",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-api-021",
+   "n_logs": 5,
+   "n_spans": 17,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 43222.62306999983,
+     "tokens_in": 1084,
+     "tokens_out": 105,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without any error messages. The order was created, confirmed, the stock was reserved, an invoice was issued, and a shipment was created. Therefore, based on the provided logs, the root cause cannot be determined.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121214-8992d7c8",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-api-022",
+   "n_logs": 0,
+   "n_spans": 5,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 9603.964202999123,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121214-f5442058",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-api-edge-023",
+   "n_logs": 0,
+   "n_spans": 5,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 9779.740041999503,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121215-05987313",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-api-edge-025",
+   "n_logs": 5,
+   "n_spans": 19,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 43274.85928999977,
+     "tokens_in": 1086,
+     "tokens_out": 105,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without any error messages. The order was created, confirmed, the stock was reserved, an invoice was issued, and a shipment was created. Therefore, based on the given logs, the root cause cannot be determined.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121216-77a7ce48",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-api-edge-027",
+   "n_logs": 3,
+   "n_spans": 11,
+   "row": {
+    "service": "inventory",
+    "category": "data_fault",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 3,
+    "invalid_evidence": [
+     "log:log:inventory:1377 (quote not in line)"
+    ],
+    "loc_top1": true,
+    "loc_top3": true,
+    "cat_ok": true,
+    "joint": true,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 45275.87244899951,
+     "tokens_in": 723,
+     "tokens_out": 155,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"data_fault\", \"summary\": \"The inventory service reported insufficient stock for SKU-1005, which led to the order confirmation failing in the CRM service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1377\", \"quote\": \"reservation rejected: insufficient stock\"}, {\"kind\": \"log\", \"ref\": \"log:crm:2511\", \"quote\": \"order confirmation failed\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1377\", \"quote\": \"sku: SKU-1005, requested: 1, available: 0\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121216-d3a1de62",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-happy-001",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 30996.22487400029,
+     "tokens_in": 1094,
+     "tokens_out": 59,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121218-2ca763e3",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-mixed-029",
+   "n_logs": 5,
+   "n_spans": 25,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 41781.42810600002,
+     "tokens_in": 1101,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121218-93fff530",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-002",
+   "n_logs": 0,
+   "n_spans": 9,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 8875.012571000298,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121224-ff4f4bec",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-003",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "unknown",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 35078.680302000066,
+     "tokens_in": 1077,
+     "tokens_out": 72,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The 'fulfillment' service reported a shipment created after the invoice was issued, indicating a potential crash or outage that caused it to process out of order.\",\n\"evidence\": [ \n \t\t\t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121225-b9b859cc",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-004",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "fulfillment",
+    "category": "unknown",
+    "ranked": [
+     "fulfillment"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 44431.83131399928,
+     "tokens_in": 1068,
+     "tokens_out": 104,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"fulfillment\", \"fault_category\": \"infra_error\", \"summary\": \"The 'fulfillment' service reported a 'shipment created' event, indicating that the service did not encounter an error during the test run. However, the absence of a shipment creation event in the logs suggests that the fulfillment service might have failed or crashed, leading to the test failure. This is classified as an infrastructure error.\",\n\"evidence\": [ \n \t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121226-1f3ed30b",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-005",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 34145.241977000296,
+     "tokens_in": 1090,
+     "tokens_out": 61,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121227-2d482dba",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-006",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 35184.55233300028,
+     "tokens_in": 1066,
+     "tokens_out": 63,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121228-68cf5039",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-007",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 38666.17434899945,
+     "tokens_in": 1071,
+     "tokens_out": 59,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks without any error messages.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121229-d732685f",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-008",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 42938.981981000325,
+     "tokens_in": 1098,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or issues that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121230-c56c7882",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-009",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 32713.426889000402,
+     "tokens_in": 1091,
+     "tokens_out": 54,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"unknown\", \"fault_category\": \"unknown\", \"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services reported successful completion of their respective tasks.\",\"evidence\": []}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121231-0bc542d3",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-010",
+   "n_logs": 0,
+   "n_spans": 9,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 9336.515119999603,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121237-d621e2da",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-011",
+   "n_logs": 5,
+   "n_spans": 37,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 36248.42183200053,
+     "tokens_in": 1097,
+     "tokens_out": 63,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121238-11991830",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-012",
+   "n_logs": 0,
+   "n_spans": 9,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 10759.231298000486,
+     "tokens_in": 159,
+     "tokens_out": 40,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"No log lines provided to perform root-cause analysis.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121244-b96568f8",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-030",
+   "n_logs": 1,
+   "n_spans": 20,
+   "row": {
+    "service": "ui",
+    "category": "unknown",
+    "ranked": [
+     "ui"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 26606.913684000574,
+     "tokens_in": 333,
+     "tokens_out": 95,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"ui\", \"fault_category\": \"ui_drift\", \"summary\": \"The order creation process, which is initiated by the UI, results in an order being created in CRM. This suggests that the UI did not pass the correct data or the data format changed, leading to the order creation in CRM. This indicates a potential UI/API contract change.\",\n\"evidence\": [ \n \t\t] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121244-d023056a",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-031",
+   "n_logs": 5,
+   "n_spans": 41,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 44074.625494999964,
+     "tokens_in": 1093,
+     "tokens_out": 99,
+     "done_reason": "stop",
+     "raw": "{ \"suspected_service\": \"unknown\", \"fault_category\": \"unknown\",\"summary\": \"The logs provided do not indicate any errors or failures that would suggest a root cause. All services (crm, inventory, billing, fulfillment) completed their respective tasks without errors, and the order was successfully created, confirmed, and the invoice was issued. There is no evidence of UI drift, logic bugs, data faults, or infrastructure errors in the logs.\",\"evidence\": [] }",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121245-7ef39141",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-edge-013",
+   "n_logs": 3,
+   "n_spans": 29,
+   "row": {
+    "service": "inventory",
+    "category": "data_fault",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 3,
+    "invalid_evidence": [
+     "log:log:inventory:1406 (quote not in line)"
+    ],
+    "loc_top1": true,
+    "loc_top3": true,
+    "cat_ok": true,
+    "joint": true,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 50353.042595999796,
+     "tokens_in": 719,
+     "tokens_out": 157,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"data_fault\", \"summary\": \"The inventory service reported insufficient stock for SKU-1005, which led to the order confirmation failing in the CRM service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1406\", \"quote\": \"reservation rejected: insufficient stock\"}, {\"kind\": \"log\", \"ref\": \"log:crm:2536\", \"quote\": \"order confirmation failed\"}, {\"kind\": \"log\", \"ref\": \"log:inventory:1406\", \"quote\": \"sku: SKU-1005, requested: 1, available: 0\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121246-4d696031",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-edge-014",
+   "n_logs": 3,
+   "n_spans": 29,
+   "row": {
+    "service": "inventory",
+    "category": "data_fault",
+    "ranked": [
+     "inventory"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 3,
+    "invalid_evidence": [],
+    "loc_top1": true,
+    "loc_top3": true,
+    "cat_ok": true,
+    "joint": true,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 52870.2632200002,
+     "tokens_in": 732,
+     "tokens_out": 154,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"inventory\", \"fault_category\": \"data_fault\", \"summary\": \"The inventory service reported insufficient stock for SKU-1004, which led to the order confirmation failing in the CRM service.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:inventory:1408\", \"quote\": \"reservation rejected: insufficient stock\"}, {\"kind\": \"log\", \"ref\": \"log:crm:2538\", \"quote\": \"order confirmation failed\"}, {\"kind\": \"log\", \"ref\": \"log:crm:2538\", \"quote\": \"inventory:409:insufficient stock for SKU-1004\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121248-c3ee7b8a",
+   "mutation": "data.inventory_missing_sku",
+   "journey_id": "o2c-ui-edge-015",
+   "n_logs": 3,
+   "n_spans": 29,
+   "row": {
+    "service": "unknown",
+    "category": "unknown",
+    "ranked": [],
+    "confidence": 0.0,
+    "n_evidence": 0,
+    "invalid_evidence": [],
+    "loc_top1": false,
+    "loc_top3": false,
+    "cat_ok": false,
+    "joint": false,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "status": "error",
+     "detail": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+     "latency_ms": 1050.3053140000702
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121249-14694607",
+   "mutation": "data.billing_missing_tax_rate",
+   "journey_id": "o2c-api-017",
+   "n_logs": 5,
+   "n_spans": 15,
+   "row": {
+    "service": "billing",
+    "category": "data_fault",
+    "ranked": [
+     "billing"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": true,
+    "loc_top3": true,
+    "cat_ok": true,
+    "joint": true,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 72228.54199700031,
+     "tokens_in": 1045,
+     "tokens_out": 86,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"billing\", \"fault_category\": \"data_fault\", \"summary\": \"The billing service rejected the invoice due to an unknown tax region, indicated by the log entry: invoice rejected: unknown tax region.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:billing:1322\", \"quote\": \"invoice rejected: unknown tax region\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121251-a571f3ae",
+   "mutation": "data.billing_missing_tax_rate",
+   "journey_id": "o2c-api-021",
+   "n_logs": 5,
+   "n_spans": 13,
+   "row": {
+    "service": "billing",
+    "category": "data_fault",
+    "ranked": [
+     "billing"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": true,
+    "loc_top3": true,
+    "cat_ok": true,
+    "joint": true,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 41121.22797200027,
+     "tokens_in": 1040,
+     "tokens_out": 86,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"billing\", \"fault_category\": \"data_fault\", \"summary\": \"The billing service rejected the invoice due to an unknown tax region, indicated by the log entry: invoice rejected: unknown tax region.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:billing:1330\", \"quote\": \"invoice rejected: unknown tax region\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121257-dcd098ab",
+   "mutation": "data.billing_missing_tax_rate",
+   "journey_id": "o2c-ui-004",
+   "n_logs": 5,
+   "n_spans": 35,
+   "row": {
+    "service": "billing",
+    "category": "data_fault",
+    "ranked": [
+     "billing"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": true,
+    "loc_top3": true,
+    "cat_ok": true,
+    "joint": true,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 45623.734919000526,
+     "tokens_in": 1050,
+     "tokens_out": 79,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"billing\", \"fault_category\": \"data_fault\", \"summary\": \"The billing service encountered an issue with an unknown tax region, which led to the invoice rejection.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:billing:1349\", \"quote\": \"invoice rejected: unknown tax region\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121300-bc9afe34",
+   "mutation": "data.billing_missing_tax_rate",
+   "journey_id": "o2c-ui-007",
+   "n_logs": 5,
+   "n_spans": 35,
+   "row": {
+    "service": "billing",
+    "category": "data_fault",
+    "ranked": [
+     "billing"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": true,
+    "loc_top3": true,
+    "cat_ok": true,
+    "joint": true,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 46975.08572100014,
+     "tokens_in": 1059,
+     "tokens_out": 79,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"billing\", \"fault_category\": \"data_fault\", \"summary\": \"The billing service encountered an issue with an unknown tax region, indicated by the warning log entry.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:billing:1355\", \"quote\": \"invoice rejected: unknown tax region\"}]}",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "run_id": "run-20261215T121304-eaa75d01",
+   "mutation": "data.billing_missing_tax_rate",
+   "journey_id": "o2c-ui-011",
+   "n_logs": 5,
+   "n_spans": 35,
+   "row": {
+    "service": "billing",
+    "category": "data_fault",
+    "ranked": [
+     "billing"
+    ],
+    "confidence": 1.0,
+    "n_evidence": 1,
+    "invalid_evidence": [],
+    "loc_top1": true,
+    "loc_top3": true,
+    "cat_ok": true,
+    "joint": true,
+    "llm": {
+     "model": "huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M",
+     "backend": "ollama",
+     "latency_ms": 46943.817289000435,
+     "tokens_in": 1045,
+     "tokens_out": 98,
+     "done_reason": "stop",
+     "raw": "{\"suspected_service\": \"billing\", \"fault_category\": \"data_fault\", \"summary\": \"The billing service rejected the invoice due to an unknown tax region, indicated by the log entry with span_id 8c15360396fd9c10.\",\"evidence\": [{\"kind\": \"log\", \"ref\": \"log:billing:1363\", \"quote\": \"invoice rejected: unknown tax region\"}]}",
+     "status": "ok"
+    }
+   }
+  }
+ ]
+}

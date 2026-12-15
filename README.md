@@ -6,8 +6,9 @@ A **self-healing QA and root-cause-analysis (RCA) agent** for multi-service ERP 
 
 > **Project status: Milestone 4 of 5 complete.** The mock ERP, telemetry, 19 fault injectors, dataset adapters, a 31-journey golden
 > suite, the static baseline, the **Tier-1 self-healing grounder**, the **impact agent** and the **deterministic RCA agent** exist and
-> are measured. Two LLM parts are **implemented but have never run**, because no API credentials were available: the Tier-2 VLM
-> fallback and the raw-log LLM RCA baseline. No number exists for either. The full benchmark suite (M5) does not exist yet.
+> are measured. Two Claude-based parts are **implemented but have never run**, because no API credentials were available: the Tier-2 VLM
+> fallback and the Claude raw-log LLM RCA baseline. No number exists for either. The raw-log baseline *was* run with a local
+> open-weights model (Qwen2.5-7B-Instruct Q4 on CPU via Ollama). The full benchmark suite (M5) does not exist yet.
 
 ## What exists today (M1–M4)
 
@@ -28,7 +29,7 @@ A **self-healing QA and root-cause-analysis (RCA) agent** for multi-service ERP 
 | Impact agent (M3) | `src/erp_qa/impact/` | Static call graph + clean-trace coverage + data keys + OCEL DFG → ranked/selected journeys |
 | M3 evaluations | `benchmarks/run_m3_eval.py`, `run_impact_eval.py`, `grounding_calibration.py` | static vs dom_only vs hybrid; impact vs keyword vs random |
 | RCA trace index (M4) | `src/erp_qa/telemetry/otel_client.py` | Spans + JSONL logs per run, joined by span id; origin error spans |
-| RCA agent (M4) | `src/erp_qa/rca/` | Evidence-first `RCAVerdict` (root service + ui_drift/logic_bug/data_fault/infra_error); every pointer re-resolved; baselines incl. raw-log LLM (not run) |
+| RCA agent (M4) | `src/erp_qa/rca/` | Evidence-first `RCAVerdict` (root service + ui_drift/logic_bug/data_fault/infra_error); every pointer re-resolved; baselines incl. raw-log LLM (local 7B run; Claude not run) |
 | M4 evaluations | `benchmarks/run_rca_eval.py`, `run_rcaeval_eval.py` | Mock-ERP faults; RCAEval RE1-OB / RE3-OB / RE3-SS |
 
 ## Quickstart
@@ -125,7 +126,8 @@ More detail: [`docs/engineering_notes/00_system_overview_and_architecture.md`](d
 | v1 without the master-data probe (ablation) | 0.956 | 0.849 | 0.824 | 0 / 452 |
 | First failed assertion's owner | 0.409 | 0.522 | 0.277 | 0 |
 | First error span / most error logs | 0.013 / 0.025 | 0.201 / 0.138 | 0.000 / 0.000 | 0 |
-| Raw-log LLM baseline | not run (no credentials) | | | |
+| Raw-log LLM, local Qwen2.5-7B Q4 on CPU ([`m4_rca_llm_local.md`](benchmarks/results/m4_rca_llm_local.md); p50 42 s/run) | 0.057 | 0.214 | 0.050 | 2 / 76 |
+| Raw-log LLM, Claude | not run (no credentials) | | | |
 
 **RCAEval (M4)**: service localisation, expected AC@1 with random tie-breaking; [`m4_rcaeval.md`](benchmarks/results/m4_rcaeval.md).
 
@@ -142,4 +144,4 @@ here only once M5 has produced them. M1 gate details:
 ## Roadmap
 
 M1 foundation ✅ · M2 fault injectors, dataset adapters, 30+ journeys, static baseline ✅ · M3 impact analysis and hybrid
-self-healing ✅ (Tier 2 unmeasured) · M4 trace/log RCA agent ✅ (LLM baseline unmeasured) · M5 benchmark suite, ablations, final docs.
+self-healing ✅ (Tier 2 unmeasured) · M4 trace/log RCA agent ✅ (LLM baseline measured with a local 7B model only) · M5 benchmark suite, ablations, final docs.
