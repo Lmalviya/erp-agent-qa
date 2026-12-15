@@ -106,8 +106,8 @@ def run_case(a: RCAEvalArchive, c) -> dict:
         out["methods"]["logs"] = _score(lr, c.root_cause_service)
         out["methods"]["most_error_logs"] = _score(naive_log(logs, inj_ns), c.root_cause_service)
         universe = set(lr.scores)
-        if c.has_traces:
-            spans = list(a.traces(c))
+        spans = list(a.traces(c)) if c.has_traces else []
+        if spans:                                   # some RE3-SS cases ship a header-only traces.csv
             valid["span"] = {s.span_id for s in spans}
             inj_us = c.inject_time * 1_000_000
             known = {lg.service for lg in logs}
@@ -135,10 +135,10 @@ def run_case(a: RCAEvalArchive, c) -> dict:
 
 
 def summarise(cases: list[dict]) -> dict:
-    meths = list(cases[0]["methods"]) if cases else []
+    meths = list(dict.fromkeys(m for c in cases for m in c["methods"]))
     s = {}
     for m in meths:
-        rs = [c["methods"][m] for c in cases]
+        rs = [c["methods"][m] for c in cases if m in c["methods"]]
         s[m] = {"n": len(rs), "ac1": round(statistics.mean(r["ac1"] for r in rs), 4),
                 "ac3": round(statistics.mean(r["ac3"] for r in rs), 4),
                 "avg5": round(statistics.mean(r["avg5"] for r in rs), 4),
@@ -147,7 +147,8 @@ def summarise(cases: list[dict]) -> dict:
     by_fault = {}
     for f in sorted({c["fault"] for c in cases}):
         cs = [c for c in cases if c["fault"] == f]
-        by_fault[f] = {m: round(statistics.mean(c["methods"][m]["ac1"] for c in cs), 3) for m in meths}
+        by_fault[f] = {m: round(statistics.mean(c["methods"][m]["ac1"] for c in cs if m in c["methods"]), 3)
+                       for m in meths if all(m in c["methods"] for c in cs)}
         by_fault[f]["n"] = len(cs)
     return {"methods": s, "ac1_by_fault": by_fault,
             "truth_not_in_candidates": [f"{c['case']}/{c['instance']}" for c in cases if not c["truth_in_candidates"]]}
@@ -157,15 +158,15 @@ def render_md(res: dict) -> str:
     L = [f"# M4 RCA on RCAEval @ `{res['git_rev']}`", "", f"Generated {res['generated_at']}, wall clock "
          f"{res['wall_clock_s']} s. Service localisation only; expected AC@k with random tie-breaking. Random = all candidates tied.", ""]
     for ds, d in res["datasets"].items():
-        L += [f"## {ds} ({d['n_cases']} cases)", "", "| method | AC@1 | AC@3 | Avg@5 | evidence refs | invalid |",
-              "|---|---|---|---|---|---|"]
+        L += [f"## {ds} ({d['n_cases']} cases)", "",
+              "| method | n | AC@1 | AC@3 | Avg@5 | evidence refs | invalid |", "|---|---|---|---|---|---|---|"]
         for m, v in d["summary"]["methods"].items():
-            L.append(f"| {m} | {v['ac1']:.3f} | {v['ac3']:.3f} | {v['avg5']:.3f} | {v['evidence_refs']} | "
+            L.append(f"| {m} | {v['n']} | {v['ac1']:.3f} | {v['ac3']:.3f} | {v['avg5']:.3f} | {v['evidence_refs']} | "
                      f"{v['invalid_refs']} |")
         L += ["", f"Excluding the {DEV_CASES} cases inspected during development:", "",
-              "| method | AC@1 | AC@3 | Avg@5 |", "|---|---|---|---|"]
+              "| method | n | AC@1 | AC@3 | Avg@5 |", "|---|---|---|---|---|"]
         for m, v in d["summary_heldout"]["methods"].items():
-            L.append(f"| {m} | {v['ac1']:.3f} | {v['ac3']:.3f} | {v['avg5']:.3f} |")
+            L.append(f"| {m} | {v['n']} | {v['ac1']:.3f} | {v['ac3']:.3f} | {v['avg5']:.3f} |")
         L += ["", "AC@1 by fault type:", "", "```", json.dumps(d["summary"]["ac1_by_fault"], indent=1), "```"]
         if d["summary"]["truth_not_in_candidates"]:
             L.append(f"Truth service absent from the candidate set: {d['summary']['truth_not_in_candidates']}")

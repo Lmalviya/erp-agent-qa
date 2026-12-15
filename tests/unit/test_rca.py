@@ -280,3 +280,32 @@ def test_probe_reports_deleted_changed_and_ignores_transactional_tables(tmp_path
     ("changed", "C002", "IN-XX", "IN-XX", True), ("changed", "C002", "IN-XX", "C002", False)])
 def test_rowdiff_mentions(kind, key, after, value, hit):
     assert RowDiff("s", "t", key, kind, "c" if kind == "changed" else None, None, after).mentions(value) is hit
+
+
+# ------------------------------------------------------------------ FAIL-004
+def test_failed_check_over_deleted_reference_row_is_a_data_fault():
+    j = Journey.model_validate({**JOURNEY.model_dump(), "final_assertions": [
+        {"type": "invariant", "id": "ledger", "name": "stock_ledger_consistent"}]})
+    fails = [AssertionResult(assertion_id="ledger", type="invariant", passed=False)]
+    d = RowDiff("inventory", "products", "SKU-1002", "deleted")
+    stock = RowDiff("inventory", "products", "SKU-1001", "changed", "stock_on_hand", 50, 48)
+    res = result(step_status=Verdict.PASSED, assertions=fails, status=Verdict.FAILED)
+    v, ctx = RCAAgent().analyse(res, TraceIndex("r1", []), j, diffs=[d, stock])
+    assert (v.suspected_service, v.fault_category) == ("inventory", "data_fault")
+    assert invalid_evidence(v, ctx) == []
+    v2, _ = RCAAgent().analyse(res, TraceIndex("r1", []), j, diffs=[stock])   # cell changes alone: still logic
+    assert v2.fault_category == "logic_bug"
+
+
+def test_step_input_naming_deleted_master_row_is_a_data_fault():
+    j = Journey.model_validate({
+        "journey_id": "j1", "title": "t", "services": ["ui"], "steps": [{
+            "step_id": "s1", "description": "d", "action": {
+                "type": "ui", "kind": "select", "value": "SKU-1002",
+                "target": {"selector": "#sku-select", "intent": "Product dropdown"}}}]})
+    root = span("erp-qa-runner", "qa.step s1", kind="INTERNAL", status="ERROR", exc="TimeoutError")
+    res = result(error="TimeoutError: Locator.select_option: Timeout 5000ms exceeded.")
+    v, ctx = RCAAgent().analyse(res, TraceIndex("r1", [root]), j,
+                                diffs=[RowDiff("inventory", "products", "SKU-1002", "deleted")])
+    assert (v.suspected_service, v.fault_category) == ("inventory", "data_fault")
+    assert invalid_evidence(v, ctx) == []

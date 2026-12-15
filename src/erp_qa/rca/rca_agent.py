@@ -26,6 +26,11 @@ How it decides (each rule adds weighted *signals*; a signal = service + weight
    origin error exists, failed checks are treated as its consequences and
    weigh only ``CONSEQUENCE`` (x0.25): a rejected confirm explains the missing
    invoice, it is not separate evidence against billing.
+4. **Master data behind a failure without an error** (added after FAIL-004).
+   A failing step whose own input (dropdown value, request field) names a
+   master-data row that was deleted/changed, or a failed check on a service
+   whose reference rows were deleted/inserted, is a ``data_fault`` of the
+   row's owner.
 
 Category = the strongest kind of evidence present, in the order origin error
 > failed conclusive check > drift. Nothing here calls a model; the optional LLM
@@ -132,7 +137,7 @@ def _log_ev(lg) -> EvidencePointer:
 
 
 class RCAAgent:
-    name = "rca-deterministic-v1"
+    name = "rca-deterministic-v2"
 
     def __init__(self, probe: ReferenceDataProbe | None = None):
         self.probe = probe
@@ -145,7 +150,10 @@ class RCAAgent:
         ctx = RCAContext(index=index, result=result, diffs=diffs)
         owners = self._assertion_owners(journey)
         origin = self._origin_errors(index, result, diffs)
-        checks = self._failed_checks(result, owners, index)
+        used = {e.ref for sig in origin for e in sig.evidence if e.kind == "db_diff"}
+        origin += [sig for sig in self._step_input_refdata(result, journey, index, diffs)
+                   if not any(e.ref in used for e in sig.evidence if e.kind == "db_diff")]
+        checks = self._failed_checks(result, owners, index) + self._refdata_behind_checks(result, owners, diffs)
         if origin:
             for s in checks:
                 s.weight *= CONSEQUENCE
@@ -228,10 +236,62 @@ class RCAAgent:
                                   f"{a.type} check '{a.assertion_id}' on {svc} data failed"))
         return out
 
+    def _step_input_refdata(self, res: JourneyRunResult, journey: Journey | None, idx: TraceIndex,
+                            diffs: list[RowDiff]) -> list[Signal]:
+        """FAIL-004 (a): a step that failed while *its own input* names master data
+        that was deleted/changed (a dropdown option for a deleted SKU times out
+        without saying which value it wanted)."""
+        if journey is None or not diffs:
+            return []
+        actions = {st.step_id: st.action for st in journey.steps}
+        runner_steps = _runner_step_spans(idx)
+        out: list[Signal] = []
+        for sr in res.steps:
+            if sr.status.value not in ("error", "failed") or not sr.error or sr.step_id not in actions:
+                continue
+            keys = _action_values(actions[sr.step_id])
+            for d in diffs:
+                hit = next((k for k in sorted(keys) if d.mentions(k)), None)
+                if hit is None:
+                    continue
+                ev = [EvidencePointer(kind="db_diff", ref=d.ref, quote=d.quote)]
+                if sr.step_id in runner_steps:
+                    sp = runner_steps[sr.step_id]
+                    ev.append(_span_ev(sp, _span_quote(sp)))
+                out.append(Signal(d.service, W_REFDATA, "data_fault", ev,
+                                  f"step '{sr.step_id}' failed on input {hit!r}, which {d.service}.{d.table} "
+                                  f"no longer holds as at baseline"))
+        return out
+
+    def _refdata_behind_checks(self, res: JourneyRunResult, owners: dict[str, str],
+                               diffs: list[RowDiff]) -> list[Signal]:
+        """FAIL-004 (b): a data fault that surfaces as a failed check, with no error
+        at all (a global stock-ledger invariant over a catalogue that lost a row).
+        Only row-level diffs (deleted/inserted reference rows) count: normal O2C
+        flows never add or remove master rows, while they do change cells (stock)."""
+        rowlevel = [d for d in diffs if d.kind in ("deleted", "inserted")]
+        if not rowlevel:
+            return []
+        out: list[Signal] = []
+        seen: set[str] = set()
+        for a in res.failed_assertions:
+            svc = owners.get(a.assertion_id)
+            if a.inconclusive or not svc or svc in seen:
+                continue
+            mine = [d for d in rowlevel if d.service == svc]
+            if not mine:
+                continue
+            seen.add(svc)
+            ev = [EvidencePointer(kind="db_diff", ref=d.ref, quote=d.quote) for d in mine[:2]]
+            ev.append(EvidencePointer(kind="assertion", ref=a.assertion_id, quote=_assertion_quote(a)))
+            out.append(Signal(svc, W_REFDATA, "data_fault", ev,
+                              f"check '{a.assertion_id}' failed on {svc} data whose reference rows changed "
+                              f"({', '.join(d.quote for d in mine[:2])})"))
+        return out
+
     def _grounding_failures(self, res: JourneyRunResult, idx: TraceIndex) -> list[Signal]:
         out: list[Signal] = []
-        runner_steps = {s.attributes.get("qa.step_id") or s.step_id: s for s in idx.spans
-                        if service_of(s) == RUNNER and s.name.startswith("qa.step")}
+        runner_steps = _runner_step_spans(idx)
         for step in res.steps:
             for g in step.grounding:
                 if g.tier is not None:
@@ -295,6 +355,30 @@ class RCAAgent:
         return RCAVerdict(run_id=res.run_id, journey_id=res.journey_id, suspected_service=top,
                           ranked_services=ranked, fault_category=category, confidence=conf,
                           summary=f"{category} in {top}: {why}.", evidence=evidence, produced_by=self.name)
+
+
+def _runner_step_spans(idx: TraceIndex) -> dict:
+    return {s.attributes.get("qa.step_id") or s.step_id: s for s in idx.spans
+            if service_of(s) == RUNNER and s.name.startswith("qa.step")}
+
+
+def _action_values(action) -> set[str]:
+    """String inputs a step supplies: a UI value, or strings in an API request body."""
+    out: set[str] = set()
+    if getattr(action, "value", None) is not None:
+        out.add(str(action.value))
+
+    def walk(x):
+        if isinstance(x, str):
+            out.add(x)
+        elif isinstance(x, dict):
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(getattr(action, "json_body", None))
+    return {v for v in out if v and "{" not in v}
 
 
 def _assertion_quote(a: AssertionResult) -> str:
