@@ -7,7 +7,8 @@ fault category and cite log refs / span ids. Its verdict is put through the
 same evidence validator as the agent's, so hallucinated ids are counted.
 
 Without credentials ``available()`` is False and the evaluation reports the
-baseline as *not run*; no numbers are produced for it.
+baseline as *not run*; no numbers are produced for it. ``OllamaRawLogBaseline``
+runs the identical baseline on a local open-weights model via Ollama.
 """
 from __future__ import annotations
 
@@ -68,7 +69,7 @@ class RawLogLLMBaseline:
 
         if self._client is None:
             self._client = anthropic.Anthropic()
-        body = "\n".join(f"{lg.ref} {lg.raw}" for lg in idx.logs) or "(no log lines)"
+        body = _log_body(idx)
         t0 = time.perf_counter()
         meta: dict = {"model": self.model}
         try:
@@ -89,13 +90,76 @@ class RawLogLLMBaseline:
             meta["status"] = "error"
             return _unknown(res, self.name, f"stop_reason={resp.stop_reason}"), meta
         meta["status"] = "ok"
-        ev = [EvidencePointer(kind=e.kind, ref=e.ref, quote=e.quote[:2000]) for e in out.evidence]
-        svc = out.suspected_service
-        cat = out.fault_category if ev else "unknown"
-        return RCAVerdict(run_id=res.run_id, journey_id=res.journey_id, suspected_service=svc,
-                          ranked_services=[svc] if svc in SERVICES else [], fault_category=cat,
-                          confidence=1.0 if svc != "unknown" else 0.0, summary=out.summary[:2000], evidence=ev,
-                          produced_by=f"{self.name}:{self.model}"), meta
+        return _to_verdict(res, out, f"{self.name}:{self.model}"), meta
+
+
+class OllamaRawLogBaseline:
+    """The same naive raw-log baseline, served by a local Ollama model (CPU is fine).
+
+    Same prompt, same closed answer schema (enforced by Ollama's ``format`` JSON
+    schema), same evidence validation; only the model differs. Greedy decoding
+    (temperature 0, fixed seed) so a rerun gives the same answers.
+    """
+
+    name = "baseline:raw_log_llm_local"
+
+    def __init__(self, model: str, host: str = "http://127.0.0.1:11434", num_ctx: int = 8192,
+                 num_predict: int = 768, timeout_s: float = 900.0):
+        self.model, self.host = model, host.rstrip("/")
+        self.num_ctx, self.num_predict, self.timeout_s = num_ctx, num_predict, timeout_s
+
+    def available(self) -> tuple[bool, str]:
+        import httpx
+        try:
+            tags = httpx.get(f"{self.host}/api/tags", timeout=5).json()
+        except Exception as exc:  # noqa: BLE001 - any failure means "not reachable"
+            return False, f"Ollama not reachable at {self.host}: {exc}"[:200]
+        names = {m.get("name") for m in tags.get("models", [])} | {m.get("model") for m in tags.get("models", [])}
+        if self.model not in names:
+            return False, f"model {self.model!r} not pulled in Ollama"
+        return True, "ok"
+
+    def __call__(self, res: JourneyRunResult, idx: TraceIndex, journey=None) -> tuple[RCAVerdict, dict]:
+        import httpx
+        body = {
+            "model": self.model, "stream": False, "format": _LLMVerdict.model_json_schema(),
+            "messages": [{"role": "user", "content": PROMPT + _log_body(idx)}],
+            "options": {"temperature": 0, "seed": 0, "num_ctx": self.num_ctx, "num_predict": self.num_predict},
+        }
+        t0 = time.perf_counter()
+        meta: dict = {"model": self.model, "backend": "ollama"}
+        try:
+            r = httpx.post(f"{self.host}/api/chat", json=body, timeout=self.timeout_s)
+            r.raise_for_status()
+            d = r.json()
+        except Exception as exc:  # noqa: BLE001
+            meta.update(status="error", detail=str(exc)[:300], latency_ms=(time.perf_counter() - t0) * 1e3)
+            return _unknown(res, self.name, "LLM call failed"), meta
+        meta.update(latency_ms=(time.perf_counter() - t0) * 1e3, tokens_in=d.get("prompt_eval_count"),
+                    tokens_out=d.get("eval_count"), done_reason=d.get("done_reason"))
+        text = (d.get("message") or {}).get("content", "")
+        meta["raw"] = text[:4000]
+        try:
+            out = _LLMVerdict.model_validate_json(text)
+        except ValueError as exc:
+            meta.update(status="unparseable", detail=str(exc)[:300])
+            return _unknown(res, self.name, "unparseable answer"), meta
+        meta["status"] = "ok"
+        return _to_verdict(res, out, f"{self.name}:{self.model}"), meta
+
+
+def _log_body(idx: TraceIndex) -> str:
+    return "\n".join(f"{lg.ref} {lg.raw}" for lg in idx.logs) or "(no log lines)"
+
+
+def _to_verdict(res: JourneyRunResult, out: _LLMVerdict, produced_by: str) -> RCAVerdict:
+    ev = [EvidencePointer(kind=e.kind, ref=e.ref, quote=e.quote[:2000]) for e in out.evidence]
+    svc = out.suspected_service
+    cat = out.fault_category if ev else "unknown"
+    return RCAVerdict(run_id=res.run_id, journey_id=res.journey_id, suspected_service=svc,
+                      ranked_services=[svc] if svc in SERVICES else [], fault_category=cat,
+                      confidence=1.0 if svc != "unknown" else 0.0, summary=out.summary[:2000], evidence=ev,
+                      produced_by=produced_by)
 
 
 def _unknown(res: JourneyRunResult, name: str, why: str) -> RCAVerdict:

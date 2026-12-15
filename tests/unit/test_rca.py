@@ -309,3 +309,47 @@ def test_step_input_naming_deleted_master_row_is_a_data_fault():
                                 diffs=[RowDiff("inventory", "products", "SKU-1002", "deleted")])
     assert (v.suspected_service, v.fault_category) == ("inventory", "data_fault")
     assert invalid_evidence(v, ctx) == []
+
+
+# ------------------------------------------------------------------ local LLM backend (Ollama)
+def test_ollama_baseline_parses_answer_and_its_pointers_are_validated(monkeypatch):
+    import httpx
+
+    from erp_qa.rca.llm import OllamaRawLogBaseline
+    idx, res = _tax_region_run()
+    real = idx.logs[0]
+    answer = json.dumps({"suspected_service": "billing", "fault_category": "data_fault", "summary": "s",
+                         "evidence": [{"kind": "log", "ref": real.ref, "quote": real.message},
+                                      {"kind": "span", "ref": "f" * 16, "quote": "invented"}]})
+
+    class R:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"message": {"content": answer}, "prompt_eval_count": 10, "eval_count": 5, "done_reason": "stop"}
+    sent = {}
+    monkeypatch.setattr(httpx, "post", lambda url, json, timeout: sent.update(json) or R())
+    v, meta = OllamaRawLogBaseline("m")(res, idx)
+    assert meta["status"] == "ok" and sent["options"]["temperature"] == 0 and "format" in sent
+    assert real.ref in sent["messages"][0]["content"]
+    assert (v.suspected_service, v.fault_category) == ("billing", "data_fault")
+    bad = invalid_evidence(v, RCAContext(index=idx, result=res, diffs=[]))
+    assert bad == [f"span:{'f' * 16} (no such span in run)"]
+
+
+def test_ollama_baseline_unparseable_answer_is_unknown(monkeypatch):
+    import httpx
+
+    from erp_qa.rca.llm import OllamaRawLogBaseline
+    idx, res = _tax_region_run()
+
+    class R:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"message": {"content": "not json"}}
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: R())
+    v, meta = OllamaRawLogBaseline("m")(res, idx)
+    assert meta["status"] == "unparseable" and v.suspected_service == "unknown"
