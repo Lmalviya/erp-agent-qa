@@ -271,7 +271,7 @@ FaultCategory = Literal["ui_drift", "logic_bug", "data_fault", "infra_error", "u
 
 
 class EvidencePointer(_Strict):
-    kind: Literal["span", "log", "db_diff", "ui_diff", "assertion"]
+    kind: Literal["span", "log", "db_diff", "ui_diff", "assertion", "metric"]
     ref: str = Field(description="span_id, 'log:<service>:<line_no>', assertion id, ...")
     trace_id: str | None = None
     quote: str = Field(description="Verbatim excerpt supporting the claim", max_length=2000)
