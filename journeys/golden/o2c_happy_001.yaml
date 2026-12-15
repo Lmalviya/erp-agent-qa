@@ -1,0 +1,149 @@
+# Golden happy path: domestic B2B customer (GST region IN-KA, 18%),
+# single line SKU-1001 x 3 @ 12.50 -> subtotal 37.50, GST 6.75, total 44.25.
+# Every expected value below is hand-derived from seed data (mock_erp/seed/data.py),
+# NOT copied from system output, so a pricing/tax bug cannot become the oracle.
+journey_id: o2c-happy-001
+title: Create and confirm a single-line order for an 18% GST customer via the console
+tags: [happy_path, ui, gst, single_line]
+services: [ui, crm, inventory, billing, fulfillment]
+steps:
+  - step_id: open_new_order
+    description: Open the New Sales Order form
+    action: {type: ui, kind: navigate, path: /orders/new}
+    assertions:
+      - type: ui
+        id: new_order_heading
+        target: {intent: "Page heading", selector: "#page-title", role: heading}
+        op: text_eq
+        expected: New Sales Order
+
+  - step_id: select_customer
+    description: Choose customer C001 (Acme Retail, IN-KA)
+    action:
+      type: ui
+      kind: select
+      target: {intent: "Customer dropdown", selector: "#customer-select", role: combobox, name: Customer}
+      value: C001
+
+  - step_id: select_product
+    description: Choose product SKU-1001
+    action:
+      type: ui
+      kind: select
+      target: {intent: "Product dropdown", selector: "#sku-select", role: combobox, name: Product}
+      value: SKU-1001
+
+  - step_id: enter_quantity
+    description: Enter quantity 3
+    action:
+      type: ui
+      kind: fill
+      target: {intent: "Quantity input", selector: "#qty-input", role: spinbutton, name: Quantity}
+      value: "3"
+
+  - step_id: create_order
+    description: Submit the form to create a DRAFT order
+    action:
+      type: ui
+      kind: click
+      expect_navigation: true
+      target: {intent: "Create order button", selector: "#create-order-btn", role: button, name: Create Order, text: Create Order}
+    assertions:
+      - type: ui
+        id: draft_status_shown
+        target: {intent: "Order status", selector: "#order-status"}
+        op: text_eq
+        expected: DRAFT
+
+  - step_id: capture_order_id
+    description: Capture the new order id from the page header
+    action:
+      type: ui
+      kind: capture_text
+      capture_as: order_id
+      capture_regex: "(\\d+)"
+      target: {intent: "Order number in heading", selector: "#order-id"}
+    assertions:
+      - type: db
+        id: draft_order_persisted
+        service: crm
+        sql: "SELECT status, customer_id FROM orders WHERE id = :order_id"
+        params: {order_id: "{order_id}"}
+        expect_rows: [{status: DRAFT, customer_id: C001}]
+
+  - step_id: confirm_order
+    description: Confirm the order (runs reserve -> invoice -> ship saga)
+    action:
+      type: ui
+      kind: click
+      expect_navigation: true
+      target: {intent: "Confirm order button", selector: "#confirm-order-btn", role: button, name: Confirm Order, text: Confirm Order}
+    assertions:
+      - type: ui
+        id: confirmed_status_shown
+        target: {intent: "Order status", selector: "#order-status"}
+        op: text_eq
+        expected: CONFIRMED
+      - type: ui
+        id: tax_shown
+        target: {intent: "Tax amount", selector: "#order-tax"}
+        op: text_eq
+        expected: "6.75"
+
+final_assertions:
+  - type: db
+    id: crm_order_final_state
+    service: crm
+    sql: "SELECT status, subtotal_cents, tax_cents, total_cents, failure_reason FROM orders WHERE id = :order_id"
+    params: {order_id: "{order_id}"}
+    expect_rows: [{status: CONFIRMED, subtotal_cents: 3750, tax_cents: 675, total_cents: 4425, failure_reason: null}]
+  - type: db
+    id: crm_order_lines
+    service: crm
+    sql: "SELECT sku, qty, unit_price_cents FROM order_lines WHERE order_id = :order_id"
+    params: {order_id: "{order_id}"}
+    expect_rows: [{sku: SKU-1001, qty: 3, unit_price_cents: 1250}]
+  - type: db
+    id: deterministic_ids_after_reset
+    service: crm
+    sql: "SELECT id, invoice_id, reservation_id, shipment_id FROM orders"
+    expect_rows: [{id: 1, invoice_id: 1, reservation_id: 1, shipment_id: 1}]
+  - type: db
+    id: inventory_stock_decremented
+    service: inventory
+    sql: "SELECT stock_on_hand FROM products WHERE sku = 'SKU-1001'"
+    expect_rows: [{stock_on_hand: 97}]
+  - type: db
+    id: billing_invoice
+    service: billing
+    sql: "SELECT region, subtotal_cents, tax_amt_cents, total_cents, status FROM invoices WHERE order_id = :order_id"
+    params: {order_id: "{order_id}"}
+    expect_rows: [{region: IN-KA, subtotal_cents: 3750, tax_amt_cents: 675, total_cents: 4425, status: ISSUED}]
+  - type: db
+    id: fulfillment_shipment
+    service: fulfillment
+    sql: "SELECT status FROM shipments WHERE order_id = :order_id"
+    params: {order_id: "{order_id}"}
+    expect_rows: [{status: READY_TO_SHIP}]
+  - type: db
+    id: fulfillment_notification
+    service: fulfillment
+    sql: "SELECT channel, template, recipient, status FROM notifications WHERE order_id = :order_id"
+    params: {order_id: "{order_id}"}
+    expect_rows: [{channel: email, template: order_confirmed, recipient: ap@acme.example, status: SENT}]
+  - type: api
+    id: billing_api_tax_amt
+    service: billing
+    path: "/invoices?order_id={order_id}"
+    json_path: "0.tax_amt"
+    expected: 675
+  - type: api
+    id: crm_api_status
+    service: crm
+    path: "/orders/{order_id}"
+    json_path: status
+    expected: CONFIRMED
+  - {type: invariant, id: inv_tax_oracle, name: tax_matches_rate_table, params: {order_id: "{order_id}"}}
+  - {type: invariant, id: inv_totals, name: order_invoice_totals_consistent, params: {order_id: "{order_id}"}}
+  - {type: invariant, id: inv_stock_ledger, name: stock_ledger_consistent, params: {skus: [SKU-1001, SKU-1002, SKU-1003, SKU-1004, SKU-1005]}}
+  - {type: invariant, id: inv_saga, name: o2c_saga_complete, params: {order_id: "{order_id}"}}

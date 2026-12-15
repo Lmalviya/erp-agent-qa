@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Orders{% endblock %}
+{% block content %}
+<h1 id="page-title">Sales Orders</h1>
+<div class="card">
+  <table id="orders-table" data-testid="orders-table" aria-label="Sales orders">
+    <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th></tr></thead>
+    <tbody>
+    {% for o in orders %}
+      <tr><td><a href="/orders/{{ o.id }}">#{{ o.id }}</a></td><td>{{ o.customer_id }}</td><td>{{ o.status }}</td><td>{{ o.total_cents | money }}</td></tr>
+    {% else %}
+      <tr><td colspan="4">No orders yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}O2C Console{% endblock %} · Mock ERP</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; color: #1d2433; background: #f6f7f9; }
+    header { background: #1d2433; color: #fff; padding: 12px 24px; display: flex; gap: 24px; align-items: center; }
+    header a { color: #cfd6e4; text-decoration: none; }
+    main { padding: 24px; max-width: 880px; }
+    .card { background: #fff; border: 1px solid #dde1e8; border-radius: 6px; padding: 16px 20px; margin-bottom: 16px; }
+    label { display: block; margin: 12px 0 4px; font-weight: 600; }
+    select, input { padding: 6px 8px; min-width: 260px; }
+    button { margin-top: 16px; padding: 8px 16px; background: #2457d6; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eef0f4; }
+    .error { background: #fdecec; border: 1px solid #f3b4b4; padding: 8px 12px; border-radius: 4px; }
+    .status { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Mock ERP · Order-to-Cash</strong>
+    <nav><a id="nav-dashboard" href="/">Orders</a> · <a id="nav-new-order" data-testid="nav-new-order" href="/orders/new">New Sales Order</a></nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

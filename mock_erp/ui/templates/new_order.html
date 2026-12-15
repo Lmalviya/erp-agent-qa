@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}New Sales Order{% endblock %}
+{% block content %}
+<h1 id="page-title">New Sales Order</h1>
+{% if error %}<p id="form-error" class="error" role="alert">{{ error }}</p>{% endif %}
+<form id="new-order-form" class="card" method="post" action="/orders">
+  <label for="customer-select">Customer</label>
+  <select id="customer-select" name="customer_id" data-testid="customer-select">
+    {% for c in customers %}<option value="{{ c.id }}">{{ c.id }} · {{ c.name }} ({{ c.tax_region }})</option>{% endfor %}
+  </select>
+
+  <label for="sku-select">Product</label>
+  <select id="sku-select" name="sku" data-testid="sku-select">
+    {% for p in products %}<option value="{{ p.sku }}">{{ p.sku }} · {{ p.name }} — {{ p.unit_price_cents | money }} ({{ p.stock_on_hand }} in stock)</option>{% endfor %}
+  </select>
+
+  <label for="qty-input">Quantity</label>
+  <input id="qty-input" name="qty" type="number" min="1" value="1" data-testid="qty-input">
+
+  <div><button id="create-order-btn" type="submit" data-testid="create-order-btn" aria-label="Create Order">Create Order</button></div>
+</form>
+{% endblock %}

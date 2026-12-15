@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block content %}
+<h1 id="page-title">Sales Order <span id="order-id" data-testid="order-id">{{ order.id }}</span></h1>
+{% if error %}<p id="action-error" class="error" role="alert">{{ error }}</p>{% endif %}
+<div class="card">
+  <table aria-label="Order summary">
+    <tr><th scope="row">Status</th><td><span id="order-status" class="status" data-testid="order-status" data-field="status">{{ order.status }}</span></td></tr>
+    <tr><th scope="row">Customer</th><td><span id="order-customer" data-field="customer_id">{{ order.customer.id }} · {{ order.customer.name }}</span></td></tr>
+    <tr><th scope="row">Tax region</th><td><span id="order-region" data-field="tax_region">{{ order.customer.tax_region }}</span></td></tr>
+    <tr><th scope="row">Subtotal</th><td><span id="order-subtotal" data-testid="order-subtotal" data-field="subtotal">{{ order.subtotal_cents | money }}</span></td></tr>
+    <tr><th scope="row">Tax</th><td><span id="order-tax" data-testid="order-tax" data-field="tax_amt">{{ order.tax_cents | money }}</span></td></tr>
+    <tr><th scope="row">Total</th><td><span id="order-total" data-testid="order-total" data-field="total">{{ order.total_cents | money }}</span></td></tr>
+    {% if order.failure_reason %}<tr><th scope="row">Failure</th><td><span id="order-failure" data-field="failure_reason">{{ order.failure_reason }}</span></td></tr>{% endif %}
+  </table>
+</div>
+<div class="card">
+  <table id="order-lines" aria-label="Order lines">
+    <thead><tr><th>SKU</th><th>Qty</th><th>Unit price</th></tr></thead>
+    <tbody>{% for l in order.lines %}<tr><td>{{ l.sku }}</td><td>{{ l.qty }}</td><td>{{ l.unit_price_cents | money }}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% if order.status == "DRAFT" %}
+<form id="confirm-form" method="post" action="/orders/{{ order.id }}/confirm">
+  <button id="confirm-order-btn" type="submit" data-testid="confirm-order-btn" aria-label="Confirm Order">Confirm Order</button>
+</form>
+{% endif %}
+{% endblock %}
