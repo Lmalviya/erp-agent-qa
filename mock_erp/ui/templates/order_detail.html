@@ -7,7 +7,7 @@
 {% if error %}<p id="action-error" class="error" role="alert">{{ error }}</p>{% endif %}
 <div class="card">
   <table aria-label="Order summary">
-    <tr><th scope="row">Status</th><td><span id="order-status" class="status" data-testid="order-status" data-field="status">{{ order.status }}</span></td></tr>
+    <tr><th scope="row">Status</th><td>{% if fault("ui.status_badge_restyled") %}<mark class="status badge" data-testid="status-pill">{{ order.status }}</mark>{% else %}<span id="order-status" class="status" data-testid="order-status" data-field="status">{{ order.status }}</span>{% endif %}</td></tr>
     <tr><th scope="row">Customer</th><td><span id="order-customer" data-field="customer_id">{{ order.customer.id }} · {{ order.customer.name }}</span></td></tr>
     <tr><th scope="row">Tax region</th><td><span id="order-region" data-field="tax_region">{{ order.customer.tax_region }}</span></td></tr>
     <tr><th scope="row">Subtotal</th><td><span id="order-subtotal" data-testid="order-subtotal" data-field="subtotal">{{ order.subtotal_cents | money }}</span></td></tr>
@@ -27,7 +27,11 @@
 <details id="more-actions" class="card"><summary id="more-actions-tab" data-testid="more-actions">More actions</summary>
 {% endif %}
 <form id="confirm-form" method="post" action="/orders/{{ order.id }}/confirm">
+  {% if fault("ui.confirm_icon_button") %}
+  <button id="btn-approve" type="submit" aria-label="Approve order" title="Approve order">&#10004;</button>
+  {% else %}
   <button id="confirm-order-btn" type="submit" data-testid="confirm-order-btn" aria-label="Confirm Order">Confirm Order</button>
+  {% endif %}
 </form>
 {% if fault("ui.confirm_moved_to_tab") %}</details>{% endif %}
 {% endif %}

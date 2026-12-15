@@ -33,6 +33,7 @@ class Mutation:
     description: str
     apply_sql: tuple[str, ...] = field(default=())
     revert_sql: tuple[str, ...] = field(default=())
+    heldout: bool = False  # written AFTER the M3 grounder was frozen (commit f9f9d85); reported separately
 
     @property
     def is_data(self) -> bool:
@@ -55,6 +56,17 @@ CATALOG: tuple[Mutation, ...] = (
              "Billing invoice JSON key tax_amt -> gst_total (CRM, the internal consumer, ships in lockstep; test contracts drift)."),
     Mutation("api.billing_currency_field_added", "ui_schema_drift", "ui_drift", "billing", True,
              "Billing invoice JSON gains an optional 'currency' key (non-breaking drift)."),
+    # ------------------------------------------------------------------ held-out UI drift (M3 overfitting guard)
+    Mutation("ui.customer_select_relabelled", "ui_schema_drift", "ui_drift", "ui", True,
+             "Customer dropdown relabelled 'Sold-to party' with id client-picker, no test id (form field name unchanged).",
+             heldout=True),
+    Mutation("ui.confirm_icon_button", "ui_schema_drift", "ui_drift", "ui", True,
+             "Confirm button becomes an icon-only button (#btn-approve, aria-label 'Approve order').", heldout=True),
+    Mutation("ui.status_badge_restyled", "ui_schema_drift", "ui_drift", "ui", True,
+             "Order status rendered as a <mark> badge with no id (data-testid status-pill).", heldout=True),
+    Mutation("ui.form_split_into_tabs", "ui_schema_drift", "ui_drift", "ui", True,
+             "New-order form split into 'Details' and 'Review & submit' tabs; the create button sits in the hidden tab.",
+             heldout=True),
     # ------------------------------------------------------------------ backend & business logic bugs
     Mutation("logic.billing_wrong_gst_rate", "backend_logic", "logic_bug", "billing", False,
              "Billing applies a hard-coded 12% to GST regions instead of the rate table (18%)."),

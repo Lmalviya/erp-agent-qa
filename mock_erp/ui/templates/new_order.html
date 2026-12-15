@@ -4,8 +4,21 @@
 <h1 id="page-title">New Sales Order</h1>
 {% if error %}<p id="form-error" class="error" role="alert">{{ error }}</p>{% endif %}
 <form id="new-order-form" class="card" method="post" action="/orders">
+  {% set tabs = fault("ui.form_split_into_tabs") %}
+  {% if tabs %}
+  <div role="tablist" aria-label="Order steps">
+    <button type="button" role="tab" id="tab-details" aria-controls="panel-details" aria-selected="true">1. Details</button>
+    <button type="button" role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false">2. Review &amp; submit</button>
+  </div>
+  <div role="tabpanel" id="panel-details" aria-labelledby="tab-details">
+  {% endif %}
+  {% if fault("ui.customer_select_relabelled") %}
+  <label for="client-picker">Sold-to party</label>
+  <select id="client-picker" name="customer_id">
+  {% else %}
   <label for="customer-select">Customer</label>
   <select id="customer-select" name="customer_id" data-testid="customer-select">
+  {% endif %}
     {% for c in customers %}<option value="{{ c.id }}">{{ c.id }} · {{ c.name }} ({{ c.tax_region }})</option>{% endfor %}
   </select>
 
@@ -27,10 +40,27 @@
   <input id="qty-input" name="qty" type="number" min="1" value="1" data-testid="qty-input">
   {% endif %}
 
+  {% if tabs %}
+  </div>
+  <div role="tabpanel" id="panel-review" aria-labelledby="tab-review" hidden>
+  {% endif %}
   {% if fault("ui.create_button_renamed") %}
   <div><button id="submit-order-btn" type="submit" data-testid="submit-order">Place Sales Order</button></div>
   {% else %}
   <div><button id="create-order-btn" type="submit" data-testid="create-order-btn" aria-label="Create Order">Create Order</button></div>
+  {% endif %}
+  {% if tabs %}
+  </div>
+  <script>
+    document.querySelectorAll('[role=tab]').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('[role=tab]').forEach(function (t) {
+          var on = t === tab; t.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+      });
+    });
+  </script>
   {% endif %}
 </form>
 {% endblock %}

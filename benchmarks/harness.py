@@ -52,17 +52,23 @@ class JourneyFacts:
     reads_order_detail_ui: bool
     asserts_billing_tax_api: bool
     checks_global_stock_ledger: bool
+    uses_ui_customer_select: bool = False
+    reads_ui_status: bool = False
 
 
 def journey_facts(j: Journey) -> JourneyFacts:
     customer, lines, ui_sku = None, [], None
-    uses_ui_create = uses_ui_confirm = reads_detail = attempts_confirm = False
+    uses_ui_create = uses_ui_confirm = reads_detail = attempts_confirm = uses_cust_sel = reads_status = False
     for step in j.steps:
+        for x in step.assertions:
+            if x.type == "ui" and x.target.selector == "#order-status":
+                reads_status = True
         a = step.action
         if isinstance(a, UIAction):
             sel = a.target.selector if a.target else None
             if sel == "#customer-select":
                 customer = a.value
+                uses_cust_sel = True
             elif sel == "#sku-select":
                 ui_sku = a.value
             elif sel == "#qty-input":
@@ -86,6 +92,7 @@ def journey_facts(j: Journey) -> JourneyFacts:
         uses_ui_create=uses_ui_create, uses_ui_confirm=uses_ui_confirm, reads_order_detail_ui=reads_detail,
         asserts_billing_tax_api="billing_api_tax_amt" in final_ids,
         checks_global_stock_ledger="inv_stock_ledger" in final_ids,
+        uses_ui_customer_select=uses_cust_sel, reads_ui_status=reads_status,
     )
 
 
@@ -113,6 +120,14 @@ def exposed(m: Mutation, f: JourneyFacts) -> bool:
             return f.uses_ui_confirm
         case "ui.order_render_delay":
             return f.reads_order_detail_ui
+        case "ui.customer_select_relabelled":
+            return f.uses_ui_customer_select
+        case "ui.confirm_icon_button":
+            return f.uses_ui_confirm
+        case "ui.status_badge_restyled":
+            return f.reads_ui_status
+        case "ui.form_split_into_tabs":
+            return f.uses_ui_create
         case "api.billing_tax_field_renamed" | "api.billing_currency_field_added":
             return f.asserts_billing_tax_api
         case "logic.billing_wrong_gst_rate":
