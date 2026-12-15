@@ -54,13 +54,21 @@ def main(argv=None) -> int:
     ap.add_argument("--journeys", default=str(REPO / "journeys" / "golden"))
     ap.add_argument("--seeds", type=int, default=1000)
     args = ap.parse_args(argv)
-    t0 = time.time()
+    out = evaluate(Sandbox.load(args.manifest), args.journeys, seeds=args.seeds)
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    (RESULTS / "m3_impact.json").write_text(json.dumps(out, indent=1))
+    (RESULTS / "m3_impact.md").write_text(render_md(out))
+    print(json.dumps(out["summary"]["aggregate"], indent=1))
+    return 0
 
-    sb = Sandbox.load(args.manifest)
-    journeys = load_journeys(args.journeys)
+
+def evaluate(sb: Sandbox, journeys_dir: str, *, seeds: int = 1000, rng_seed: int = 0) -> dict:
+    """Coverage from one clean run, then score every change manifest (used by M3 and the M5 suite)."""
+    t0 = time.time()
+    journeys = load_journeys(journeys_dir)
     facts = {j.journey_id: journey_facts(j) for j in journeys}
     texts = {yaml.safe_load(p.read_text())["journey_id"]: p.read_text()
-             for p in sorted(Path(args.journeys).glob("*.yaml"))}
+             for p in sorted(Path(journeys_dir).glob("*.yaml"))}
 
     # ---- 1. runtime coverage from a clean run
     cc = CollectorClient(sb.collector_url)
@@ -95,7 +103,7 @@ def main(argv=None) -> int:
                   "skipped_ratio": round(1 - len(sel) / n, 4), "missed": sorted(rel - sel)}
             entry["methods"][name] = d
         # random: Recall@K by simulation; selection of the same size as the impact agent
-        rnd = {f"recall@{k}": round(random_recall_at_k(n, len(rel), k, seeds=args.seeds)[0], 4) for k in KS}
+        rnd = {f"recall@{k}": round(random_recall_at_k(n, len(rel), k, seeds=seeds, rng_seed=rng_seed)[0], 4) for k in KS}
         rnd |= {f"precision@{k}": round(rnd[f"recall@{k}"] * len(rel) / k, 4) for k in KS}
         m_sel = entry["methods"]["impact"]["selected"]
         rnd |= {"selected": m_sel, "selection_recall": round(m_sel / n, 4), "skipped_ratio": round(1 - m_sel / n, 4),
@@ -114,17 +122,13 @@ def main(argv=None) -> int:
         agg[name]["mutations_with_full_selection_recall"] = sum(x["selection_recall"] == 1.0 for x in ms)
 
     out = {"summary": {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "git_rev": _git_rev(),
-                       "journeys": n, "mutations": len(per_mut), "seeds": args.seeds,
+                       "journeys": n, "mutations": len(per_mut), "seeds": seeds, "rng_seed": rng_seed,
                        "clean_coverage_runs": clean_status, "process_graph": bool(process),
                        "wall_clock_s": round(time.time() - t0, 1), "aggregate": agg},
            "per_mutation": per_mut,
            "coverage": {j: {"routes": sorted(c.routes), "row_keys": sorted(c.row_keys),
                             "selector_ids": sorted(c.selector_ids)} for j, c in coverage.items()}}
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / "m3_impact.json").write_text(json.dumps(out, indent=1))
-    (RESULTS / "m3_impact.md").write_text(render_md(out))
-    print(json.dumps(agg, indent=1))
-    return 0
+    return out
 
 
 def render_md(out: dict) -> str:

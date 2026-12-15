@@ -106,3 +106,49 @@ def test_ambiguous_or_untyped_drift_stays_inconclusive(body):
 def test_no_contract_no_heal():
     with pytest.raises(KeyError):
         ContractStore().lookup("billing", "/invoices", "0.tax_amt", [{"gst_total": 1}])
+
+
+# ------------------------------------------------------------------ local Tier-2 backend (Ollama)
+def _ollama_reply(monkeypatch, content: str, sent: dict):
+    import httpx
+
+    class R:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"message": {"content": content}, "prompt_eval_count": 1200, "eval_count": 40}
+    monkeypatch.setattr(httpx, "post", lambda url, json, timeout: sent.update(json) or R())
+
+
+def test_ollama_tier2_accepts_only_offered_candidates(monkeypatch):
+    import json
+
+    from erp_qa.grounding.tier2 import OllamaTier2
+    cands = [dict(cand(3, tag="select", role="combobox", id="client-picker"), _desc="select #client-picker"),
+             dict(cand(7, tag="select", role="combobox", id="sku"), _desc="select #sku")]
+    t = ElementTarget(intent="Customer dropdown", selector="#customer-select")
+    sent: dict = {}
+    _ollama_reply(monkeypatch, json.dumps({"found": True, "index": 3, "reason": "picks customers"}), sent)
+    c = OllamaTier2("m").choose(screenshot_png=b"png", target=t, kind="select", candidates=cands)
+    assert (c.status, c.index, c.tokens_in, c.tokens_out) == ("ok", 3, 1200, 40)
+    assert sent["options"]["temperature"] == 0 and sent["messages"][0]["images"] and "format" in sent
+    assert "[3] select #client-picker" in sent["messages"][0]["content"]
+    # an index that was never offered, "not found" and garbage are all rejected, never guessed
+    for content in (json.dumps({"found": True, "index": 9, "reason": "x"}),
+                    json.dumps({"found": False, "index": -1, "reason": "none fits"}), "not json"):
+        _ollama_reply(monkeypatch, content, {})
+        c = OllamaTier2("m").choose(screenshot_png=b"png", target=t, kind="select", candidates=cands)
+        assert c.status == "rejected" and c.index is None
+
+
+def test_ollama_tier2_unavailable_when_server_down(monkeypatch):
+    import httpx
+
+    from erp_qa.grounding.tier2 import OllamaTier2
+
+    def boom(*a, **k):
+        raise httpx.ConnectError("refused")
+    monkeypatch.setattr(httpx, "get", boom)
+    ok, why = OllamaTier2("m", host="http://127.0.0.1:1").available()
+    assert not ok and "not reachable" in why

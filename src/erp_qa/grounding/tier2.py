@@ -24,6 +24,7 @@ from pydantic import BaseModel, Field
 from erp_qa.core.schemas import ElementTarget
 
 DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_OLLAMA_MODEL = "huggingface.co/ggml-org/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M"
 
 
 @dataclass
@@ -72,6 +73,30 @@ def _has_credentials() -> bool:
     return cfg.is_dir() and any(cfg.iterdir())
 
 
+def grounding_prompt(target: ElementTarget, kind: str, candidates: list[dict]) -> str:
+    """The set-of-marks question, shared by every Tier-2 backend."""
+    listing = "\n".join(f"[{c['idx']}] {c['_desc']}" for c in candidates)
+    want = {"click": "click", "fill": "type into", "select": "choose an option in", "read": "read the value of"}[kind]
+    return (
+        "You are grounding one step of an automated UI test against a web page screenshot. "
+        "Red numbered boxes mark the only elements you may choose from; their descriptions are listed below.\n\n"
+        f"The test wants to {want}: {target.intent!r}"
+        + (f" (originally labelled {target.name or target.text!r})" if (target.name or target.text) else "")
+        + (f", expected role {target.role!r}" if target.role else "")
+        + ".\nThe page may have been redesigned since the test was written, so labels and ids can differ. "
+        "Choose the element that serves the same purpose. If none does, answer found=false; "
+        "a wrong choice is worse than no choice.\n\nCandidates:\n" + listing
+    )
+
+
+def _checked(ans: _GroundingAnswer | None, candidates: list[dict], **kw) -> Tier2Choice:
+    """Closed-set validation: only an offered candidate number is accepted."""
+    valid = {c["idx"] for c in candidates}
+    if ans is None or not ans.found or ans.index not in valid:
+        return Tier2Choice(status="rejected", detail=(ans.reason if ans else "unparseable")[:300], **kw)
+    return Tier2Choice(status="ok", index=ans.index, detail=ans.reason[:300], **kw)
+
+
 class ClaudeTier2:
     """Claude vision grounding over set-of-marks screenshots (Anthropic SDK)."""
 
@@ -102,18 +127,7 @@ class ClaudeTier2:
                candidates: list[dict]) -> Tier2Choice:
         import anthropic
 
-        listing = "\n".join(f"[{c['idx']}] {c['_desc']}" for c in candidates)
-        want = {"click": "click", "fill": "type into", "select": "choose an option in", "read": "read the value of"}[kind]
-        prompt = (
-            "You are grounding one step of an automated UI test against a web page screenshot. "
-            "Red numbered boxes mark the only elements you may choose from; their descriptions are listed below.\n\n"
-            f"The test wants to {want}: {target.intent!r}"
-            + (f" (originally labelled {target.name or target.text!r})" if (target.name or target.text) else "")
-            + (f", expected role {target.role!r}" if target.role else "")
-            + ".\nThe page may have been redesigned since the test was written, so labels and ids can differ. "
-            "Choose the element that serves the same purpose. If none does, answer found=false; "
-            "a wrong choice is worse than no choice.\n\nCandidates:\n" + listing
-        )
+        prompt = grounding_prompt(target, kind, candidates)
         t0 = time.perf_counter()
         try:
             resp = self._get_client().beta.messages.parse(
@@ -139,13 +153,58 @@ class ClaudeTier2:
         if resp.stop_reason in ("refusal", "max_tokens"):
             return Tier2Choice(status="error", detail=f"stop_reason={resp.stop_reason}", latency_ms=_ms(t0),
                                tokens_in=tin, tokens_out=tout)
-        ans = resp.parsed_output
-        valid = {c["idx"] for c in candidates}
-        if ans is None or not ans.found or ans.index not in valid:
-            return Tier2Choice(status="rejected", detail=(ans.reason if ans else "unparseable")[:300],
-                               latency_ms=_ms(t0), tokens_in=tin, tokens_out=tout)
-        return Tier2Choice(status="ok", index=ans.index, detail=ans.reason[:300], latency_ms=_ms(t0),
-                           tokens_in=tin, tokens_out=tout)
+        return _checked(resp.parsed_output, candidates, latency_ms=_ms(t0), tokens_in=tin, tokens_out=tout)
+
+
+class OllamaTier2:
+    """The same set-of-marks grounding, served by a local vision model through Ollama (CPU is fine).
+
+    Same prompt, same closed answer schema (Ollama ``format`` = JSON schema),
+    same closed-set validation; greedy decoding with a fixed seed.
+    """
+
+    name = "ollama"
+
+    def __init__(self, model: str | None = None, host: str | None = None, num_ctx: int = 8192,
+                 num_predict: int = 256, timeout_s: float = 600.0):
+        self.model = model or os.environ.get("ERP_QA_TIER2_OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL)
+        self.host = (host or os.environ.get("OLLAMA_HOST_URL", "http://127.0.0.1:11434")).rstrip("/")
+        self.num_ctx, self.num_predict, self.timeout_s = num_ctx, num_predict, timeout_s
+
+    def available(self) -> tuple[bool, str]:
+        import httpx
+        try:
+            tags = httpx.get(f"{self.host}/api/tags", timeout=5).json()
+        except Exception as exc:  # noqa: BLE001 - any failure means "not reachable"
+            return False, f"Ollama not reachable at {self.host}: {exc}"[:200]
+        names = {m.get("name") for m in tags.get("models", [])} | {m.get("model") for m in tags.get("models", [])}
+        if self.model not in names:
+            return False, f"model {self.model!r} not pulled in Ollama"
+        return True, "ok"
+
+    def choose(self, *, screenshot_png: bytes, target: ElementTarget, kind: str,
+               candidates: list[dict]) -> Tier2Choice:
+        import httpx
+        body = {
+            "model": self.model, "stream": False, "format": _GroundingAnswer.model_json_schema(),
+            "messages": [{"role": "user", "content": grounding_prompt(target, kind, candidates),
+                          "images": [base64.standard_b64encode(screenshot_png).decode()]}],
+            "options": {"temperature": 0, "seed": 0, "num_ctx": self.num_ctx, "num_predict": self.num_predict},
+        }
+        t0 = time.perf_counter()
+        try:
+            r = httpx.post(f"{self.host}/api/chat", json=body, timeout=self.timeout_s)
+            r.raise_for_status()
+            d = r.json()
+        except Exception as exc:  # noqa: BLE001
+            return Tier2Choice(status="error", detail=f"ollama: {exc}"[:300], latency_ms=_ms(t0))
+        kw = {"latency_ms": _ms(t0), "tokens_in": d.get("prompt_eval_count") or 0,
+              "tokens_out": d.get("eval_count") or 0}
+        try:
+            ans = _GroundingAnswer.model_validate_json((d.get("message") or {}).get("content", ""))
+        except ValueError:
+            ans = None
+        return _checked(ans, candidates, **kw)
 
 
 def _ms(t0: float) -> float:
