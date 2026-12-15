@@ -83,3 +83,20 @@ argument.
 * (−) Container targets (e.g. a whole `<table>` checked with `text_contains`) are not read candidates. They stay unhealed (conservative).
 * (−) Without credentials, `hybrid` behaves exactly like `dom_only` except that it logs `tier2=unavailable`. Tier-2 accuracy is **not
   measured** in M3 (see the M3 report and the deferred log).
+
+## M5 update (2026-12-15): Tier 2 measured with a local VLM
+
+* **New backend:** `OllamaTier2` serves the same prompt, schema and closed-set validation from a local model (Qwen2.5-VL-3B Q4_K_M,
+  CPU).
+* **In the end-to-end suite** (`m5_eval_report.md`), Tier 2 was reached 51 times in 5,580 runs. All 51 were the same 2-candidate
+  decision, and all were answered correctly. False passes stayed 0/297.
+* **In shadow mode** (`m5_tier2_shadow.md`), the model was right on 15/52 clean-page decisions and wrong on 34/52. 37 of its 49 answers
+  were candidate 0, so the suite's 51/51 is explained by position bias
+  ([FAIL-005](../failures_and_postmortems/FAIL-005_vlm_heal_explained_by_position_bias.md)).
+* **Consequences for this decision:**
+  1. **The routing design holds.** Tier 2 is rare (0.47 % of decisions), closed-set, and outside the verdict path. Wrong picks therefore
+     cost a failed run, never a false pass.
+  2. **The hybrid configuration should not be enabled with this model.** A Tier-2 backend must first pass the shadow ablation
+     (`benchmarks/tier2_shadow.py`). A permuted-numbering consistency gate is deferred.
+  3. **Even on the 7 decisions Tier 1 would route below τ, Tier 1's own top guess (5/7) beat the VLM (0/7).** Abstaining stays the
+     right default when no strong Tier 2 is available.

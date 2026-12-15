@@ -1,6 +1,6 @@
 # 00 · System Overview & Architecture
 
-*Living document. Last updated: end of Milestone 2 (2026-12-15).*
+*Living document. Last updated: end of Milestone 5 (2026-12-15).*
 
 ## 1. Purpose and the one hard rule
 
@@ -12,7 +12,7 @@ from traces and logs.
 look). **Only deterministic code produces an `AssertionResult`.** The type system enforces this layering: `AssertionResult` is
 built only inside `erp_qa.verification.assertions.AssertionEngine`.
 
-## 2. Components (status at end of M4)
+## 2. Components (status at end of M5)
 
 | Layer | Module | Status | Contract |
 |---|---|---|---|
@@ -27,15 +27,15 @@ built only inside `erp_qa.verification.assertions.AssertionEngine`.
 | Dataset adapters | `benchmarks.datasets.{ocel,screenspot_pro,rcaeval,fetch}` | ✅ M2 | OCEL 2.0 JSON → `OcelLog` (+ object-centric DFG); ScreenSpot-Pro → `GroundingSample`; RCAEval zip → `RCACase`/`RCASpan`/`RCALog` |
 | Golden suite | `journeys/golden/` (+ `generate_golden.py`) | ✅ M2 | 31 journeys: 15 UI, 13 API, 1 mixed, 2 UI read/draft |
 | Eval harness + baseline | `benchmarks.harness`, `benchmarks.run_baseline` | ✅ M2 | Exposure ground truth per (mutation, journey); results in `benchmarks/results/` |
-| Grounder (Tier 1 DOM/AX, Tier 2 VLM) | `erp_qa.grounding.{grounder,scoring,dom,tier2}` | ✅ M3 (Tier 2 not measured: no credentials) | `HybridGrounder` is an `ElementResolver`; emits `GroundingRecord`s |
+| Grounder (Tier 1 DOM/AX, Tier 2 VLM) | `erp_qa.grounding.{grounder,scoring,dom,tier2}` | ✅ M3; Tier 2 measured in M5 with a local VLM (`OllamaTier2`); the Claude backend is still unmeasured | `HybridGrounder` is an `ElementResolver`; emits `GroundingRecord`s |
 | API drift healing | `erp_qa.grounding.schema_heal` | ✅ M3 | `ContractStore.lookup(service, url, json_path, body) -> (value, healed)` |
 | Runner configs | `erp_qa.execution.runner`, `erp-qa run --config` | ✅ M3 | `static` / `dom_only` / `hybrid` |
 | Impact agent | `erp_qa.impact.{impact_agent,static_map,coverage,process_graph,manifest}` | ✅ M3 | `ImpactAgent.rank(ChangeManifest) -> [Impact]`; `select()` = non-zero score |
 | RCA trace index | `erp_qa.telemetry.otel_client` | ✅ M4 | `OtelClient.index(run_id) -> TraceIndex` (spans + JSONL logs joined by span id; `log:<svc>:<line>` refs; origin error spans) |
 | RCA agent | `erp_qa.rca.{rca_agent,refdata,evidence}` | ✅ M4 | `RCAAgent.analyse(result, index, journey) -> (RCAVerdict, RCAContext)`; `invalid_evidence(verdict, ctx)` resolves every pointer |
-| RCA baselines | `erp_qa.rca.{baselines,llm}` | ✅ M4 (LLM baseline not run: no credentials) | first error span / most error logs / assertion owner; raw-log LLM via structured output |
+| RCA baselines | `erp_qa.rca.{baselines,llm}` | ✅ M4 (raw-log LLM run on a local 7B model; Claude variant not run) | first error span / most error logs / assertion owner; raw-log LLM via structured output |
 | RCAEval localisers | `erp_qa.rca.localise` | ✅ M4 | trace (callee-attributed), log (template novelty), metric (robust z); tie-aware AC@k |
-| Benchmarks | `benchmarks/run_eval.py`, `report.py` | ⏳ M5 | — |
+| End-to-end benchmark | `benchmarks/run_eval.py`, `report.py`, `tier2_shadow.py` | ✅ M5 | `run_eval` → `results/m5_eval.json` (every run, resumable) → `report` → `m5_eval_report.{md,json}`; Tier-2 shadow ablation → `m5_tier2_shadow.{md,json}` |
 
 ## 3. Mock O2C ERP topology
 
@@ -142,7 +142,20 @@ every pointer re-resolved by erp_qa.rca.evidence (span id + trace id, log line +
 * RCA runs only on non-passing runs, after the run and before the next reset. It never changes a verdict (rule 2): it explains one.
 * On RCAEval the same surface-vs-root idea becomes callee attribution of client error spans (`erp_qa.rca.localise`).
 
-## 9. Decision index
+## 9. End-to-end benchmark (M5)
+
+```
+for seed in seeds:                      (seed = run order + impact random baseline; the SUT is deterministic)
+    impact evaluation (clean coverage run → rank journeys per change manifest)
+    for config in shuffle(static, dom_only, hybrid_rca):
+        for (state, journey) in shuffle(clean + 19 faults × 31 journeys):
+            reset → inject → run → record status, steps, grounding (tier, tokens, latency)
+            hybrid_rca and not passed → trace index + probe → RCAAgent + baselines → pointers re-resolved
+report: per seed → across seeds (mean [min–max]) → pooled (k/n, Wilson); paired McNemar; stability
+tier2_shadow: VLM chooses on every clean-suite decision; literal selector = truth (FAIL-005)
+```
+
+## 10. Decision index
 
 | ADR | Title | Status |
 |---|---|---|
@@ -153,4 +166,5 @@ every pointer re-resolved by erp_qa.rca.evidence (span id + trace id, log line +
 
 See also: [trade-off matrix](trade_offs/trade_off_matrix.md) · [failure catalog](failures_and_postmortems/failure_catalog.md) ·
 [M1 report](milestones/M1_foundation_report.md) · [M2 report](milestones/M2_mutations_and_datasets_report.md) ·
-[M3 report](milestones/M3_impact_and_self_healing_report.md) · [M4 report](milestones/M4_rca_report.md) · [deferred work](04_deferred_and_future_work.md)
+[M3 report](milestones/M3_impact_and_self_healing_report.md) · [M4 report](milestones/M4_rca_agent_report.md) ·
+[M5 report + retrospective](milestones/M5_final_benchmark_retrospective.md) · [deferred work](04_deferred_and_future_work.md)

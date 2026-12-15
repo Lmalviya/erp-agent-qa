@@ -41,7 +41,7 @@ data faults always surface as a rejected request. Two other paths exist:
   * `test_failed_check_over_deleted_reference_row_is_a_data_fault`, which also checks that cell changes alone still give
     `logic_bug`;
   * `test_step_input_naming_deleted_master_row_is_a_data_fault`.
-* The full evaluation was re-run at the fix commit (`m4_rca_v2`). Numbers are in the [M4 report](../milestones/M4_rca_report.md).
+* The full evaluation was re-run at the fix commit (`m4_rca_v2`). Numbers are in the [M4 report](../milestones/M4_rca_agent_report.md).
   **The v2 numbers for this fault are no longer held-out:** the fix was written after seeing these runs. The M4 report keeps v1 as the
   pre-registered result and shows v2 next to it.
 

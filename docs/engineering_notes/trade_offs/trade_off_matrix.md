@@ -127,3 +127,21 @@ Revisit when M3 measures step latencies: the overhead is constant across compare
 | **BARO-style robust z over metrics** | **metrics only (RE1-OB)** | Chosen as the only option for RE1-OB; weak at AC@1 (see M4 report) |
 | Full BARO (Bayesian online change-point detection plus robust scoring), RCD, CIRCA | Metrics | Deferred: the M4 exit criterion targets trace/log RCA. Metric-only RCA is reported as a reference point, not optimised |
 | Tune weights on RCAEval labels | — | Rejected: no separate tuning split would remain; formulas fixed a priori and dev cases reported separately |
+
+## 15. Model backend for Tier 2 and the LLM baseline (M4–M5)
+
+| Option | Accuracy / capability | Latency (measured here) | Cost | Outcome |
+|---|---|---|---|---|
+| Claude (`claude-opus-5-5`) via the Anthropic API | Frontier | Not measured | Metered per token | Implemented; **never run** (no credentials). Selected with `--tier2 claude` |
+| **Local open-weights VLM via Ollama (Qwen2.5-VL-3B Q4_K_M, CPU)** | **Shadow: 15/52 correct, 34/52 wrong; strong position bias (FAIL-005)** | ~55–60 s per new screenshot on 4 cores; ~5.6 s when Ollama's prompt cache hits (M5 p50) | No metered cost; CPU time | Used for the M5 measurements (same prompt, schema and validation as Claude). **Not fit for use as Tier 2**: it should stay off, or behind a consistency gate |
+| Local LLM for the raw-log RCA baseline (Qwen2.5-7B Q4_K_M) | Weak baseline; joint 0.050 | p50 42 s per run | CPU time | Chosen for M4's criterion. The weaker claim is stated in the M4 report |
+| Skip Tier 2 entirely (DOM-only) | Heals 0.913 of all drift | — | 0 | Kept as configuration (b). Hybrid adds +51 heals on one held-out fault |
+
+## 16. What a benchmark "seed" means (M5)
+
+| Option | What it measures | Cost | Outcome |
+|---|---|---|---|
+| **Seed = run order (configurations and (state, journey) shuffled) + impact random baseline** | Order dependence, state leakage between runs, timing flakiness | 3× runtime | **Chosen.** Result: 0/620 cells per configuration changed status |
+| Seed = randomised journey parameters (customers, SKUs, quantities) | Generalisation over inputs | Regenerating the golden oracle per seed; new ground truth per seed | Deferred: needs the oracle generator to be seed-driven and re-verified |
+| Seed = sampling temperature of the models | Model variance | Cheap | Rejected: greedy decoding (temperature 0) is the deployed setting; verdicts never depend on the model |
+| Seed = injected timing jitter in the mock ERP | Robustness to latency | Needs a proxy layer | Deferred (with M2's proxy-level faults) |

@@ -2,7 +2,7 @@
 
 * **Status:** Accepted (Milestone 4, 2026-12-15)
 * **Related:** [ADR-001](ADR-001_mock_erp_and_state_reset.md) (baseline snapshots), [ADR-004](ADR-004_fault_injection_and_ground_truth.md)
-  (ground truth), [M4 report](../milestones/M4_rca_report.md), code in `src/erp_qa/telemetry/otel_client.py` and `src/erp_qa/rca/`
+  (ground truth), [M4 report](../milestones/M4_rca_agent_report.md), code in `src/erp_qa/telemetry/otel_client.py` and `src/erp_qa/rca/`
 
 ## Context
 

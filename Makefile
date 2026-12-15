@@ -29,7 +29,7 @@ test:               ## unit + e2e (e2e boots its own isolated stack on ports 181
 gate-m1:            ## Milestone-1 exit criteria against a running stack (make up-detach first)
 	$(PY) -m erp_qa.cli gate m1 --runs 5 --tree
 
-.PHONY: journeys fetch-data baseline-m2 calibrate-m3 eval-m3 impact-m3 rca-m4 rcaeval-m4 rca-llm-local-m4 eval-m5 report-m5
+.PHONY: journeys fetch-data baseline-m2 calibrate-m3 eval-m3 impact-m3 rca-m4 rcaeval-m4 rca-llm-local-m4 eval-m5 report-m5 tier2-shadow-m5
 journeys:           ## regenerate the generated golden journeys
 	$(PY) journeys/generate_golden.py
 
@@ -63,3 +63,6 @@ eval-m5:            ## M5 suite: static vs dom_only vs hybrid+RCA, 3 seeds, + im
 
 report-m5:          ## rebuild the M5 tables from benchmarks/results/m5_eval.json (seconds)
 	$(PY) -m benchmarks.report --in m5_eval
+
+tier2-shadow-m5:    ## Tier-2 VLM accuracy on clean-suite decisions, literal selector = truth (stack + ollama up; ~30 min on CPU)
+	$(PY) -m benchmarks.tier2_shadow
