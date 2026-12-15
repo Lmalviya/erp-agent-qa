@@ -47,7 +47,8 @@ def create_reservation(req: ReservationRequest):
         cur = conn.execute("INSERT INTO reservations (order_id, status) VALUES (?, 'RESERVED')", (req.order_id,))
         reservation_id = cur.lastrowid
         for line in req.lines:
-            conn.execute("UPDATE products SET stock_on_hand = stock_on_hand - ? WHERE sku = ?", (line.qty, line.sku))
+            if not ctx.faults.active("logic.inventory_stock_not_decremented"):  # injected bug skips this
+                conn.execute("UPDATE products SET stock_on_hand = stock_on_hand - ? WHERE sku = ?", (line.qty, line.sku))
             conn.execute("INSERT INTO reservation_lines (reservation_id, sku, qty) VALUES (?, ?, ?)",
                          (reservation_id, line.sku, line.qty))
     ctx.log.info("stock reserved", extra={"fields": {"order_id": req.order_id, "reservation_id": reservation_id}})

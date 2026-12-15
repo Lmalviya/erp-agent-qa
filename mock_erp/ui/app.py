@@ -28,6 +28,8 @@ def fmt_money(cents) -> str:
 
 
 templates.env.filters["money"] = fmt_money
+templates.env.globals["fault"] = ctx.faults.active  # UI drift mutations are rendered by the templates
+RENDER_DELAY_MS = 6000
 
 
 def _crm(method: str, path: str, **kw):
@@ -62,7 +64,8 @@ def order_detail(request: Request, order_id: int, error: str | None = None):
     resp = _crm("GET", f"/orders/{order_id}")
     if resp.status_code == 404:
         return HTMLResponse("<h1>Order not found</h1>", status_code=404)
-    return templates.TemplateResponse(request, "order_detail.html", {"order": resp.json(), "error": error})
+    return templates.TemplateResponse(request, "order_detail.html",
+                                      {"order": resp.json(), "error": error, "render_delay_ms": RENDER_DELAY_MS})
 
 
 @app.post("/orders/{order_id}/confirm")

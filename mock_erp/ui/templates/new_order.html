@@ -14,9 +14,23 @@
     {% for p in products %}<option value="{{ p.sku }}">{{ p.sku }} · {{ p.name }} — {{ p.unit_price_cents | money }} ({{ p.stock_on_hand }} in stock)</option>{% endfor %}
   </select>
 
+  {% if fault("ui.optional_po_field_added") %}
+  <label for="po-ref">PO reference (optional)</label>
+  <input id="po-ref" name="po_ref" type="text" data-testid="po-ref" placeholder="e.g. PO-2026-001">
+  {% endif %}
+
+  {% if fault("ui.qty_field_renamed") %}
+  <label for="quantity-field">Order quantity</label>
+  <input id="quantity-field" name="qty" type="number" min="1" value="1" data-testid="quantity">
+  {% else %}
   <label for="qty-input">Quantity</label>
   <input id="qty-input" name="qty" type="number" min="1" value="1" data-testid="qty-input">
+  {% endif %}
 
+  {% if fault("ui.create_button_renamed") %}
+  <div><button id="submit-order-btn" type="submit" data-testid="submit-order">Place Sales Order</button></div>
+  {% else %}
   <div><button id="create-order-btn" type="submit" data-testid="create-order-btn" aria-label="Create Order">Create Order</button></div>
+  {% endif %}
 </form>
 {% endblock %}

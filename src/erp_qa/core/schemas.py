@@ -176,6 +176,10 @@ class AssertionResult(_Strict):
     expected: Any = None
     actual: Any = None
     message: str = ""
+    inconclusive: bool = Field(
+        default=False,
+        description="The check could not be evaluated (target element / JSON key absent). Never a pass; "
+                    "the journey is reported as ERROR, not FAILED, unless a conclusive check failed.")
 
 
 class StepResult(_Strict):

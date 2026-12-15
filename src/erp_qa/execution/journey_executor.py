@@ -77,13 +77,30 @@ class JourneyExecutor:
         self.headless = headless
         self.timeout_ms = action_timeout_ms
         self.tracer, self.provider = runner_tracer(sandbox.collector_url)
+        self._pw_cm = None
+        self._browser = None
+
+    # ------------------------------------------------------------------ browser lifecycle
+    def __enter__(self) -> "JourneyExecutor":
+        """Keep one browser for many runs (each run still gets a fresh context: no shared cookies/cache)."""
+        self._pw_cm = sync_playwright()
+        pw = self._pw_cm.__enter__()
+        self._browser = launch_browser(pw, headless=self.headless)
+        return self
+
+    def __exit__(self, *exc) -> None:
+        if self._browser is not None:
+            self._browser.close()
+        if self._pw_cm is not None:
+            self._pw_cm.__exit__(*exc)
+        self._browser = self._pw_cm = None
 
     # ------------------------------------------------------------------ reset
     def reset_sandbox(self) -> float:
         t0 = time.perf_counter()
+        # Every service (UI included) restores its baseline and clears injected faults.
         for name, svc in self.sb.services.items():
-            if svc.db_path:
-                httpx.post(f"{svc.url}/admin/reset", timeout=10).raise_for_status()
+            httpx.post(f"{svc.url}/admin/reset", timeout=10).raise_for_status()
         return (time.perf_counter() - t0) * 1000
 
     # ------------------------------------------------------------------ run
@@ -96,9 +113,12 @@ class JourneyExecutor:
         step_results: list[StepResult] = []
         final_results: list[AssertionResult] = []
 
-        with sync_playwright() as pw:
-            browser = launch_browser(pw, headless=self.headless)
-            page = browser.new_page()
+        owns_browser = self._browser is None
+        if owns_browser:
+            self.__enter__()
+        try:
+            context = self._browser.new_context()
+            page = context.new_page()
             page.set_default_timeout(self.timeout_ms)
             with self.tracer.start_as_current_span(
                 f"qa.journey {journey.journey_id}",
@@ -113,7 +133,8 @@ class JourneyExecutor:
                         continue
                     sr = self._run_step(page, journey, run_id, step, variables)
                     step_results.append(sr)
-                    aborted = sr.status == Verdict.ERROR
+                    aborted = sr.status == Verdict.ERROR or (
+                        sr.status == Verdict.FAILED and any(a.inconclusive for a in sr.assertions))
 
                 if not aborted:
                     headers = propagation_headers(root, journey.journey_id, run_id, "final_assertions")
@@ -124,7 +145,10 @@ class JourneyExecutor:
                 root.set_attribute("qa.status", status.value)
                 if status != Verdict.PASSED:
                     root.set_status(Status(StatusCode.ERROR, f"journey {status.value}"))
-            browser.close()
+            context.close()
+        finally:
+            if owns_browser:
+                self.__exit__(None, None, None)
         self.provider.force_flush()
 
         return JourneyRunResult(
@@ -136,10 +160,12 @@ class JourneyExecutor:
 
     @staticmethod
     def _overall(steps: list[StepResult], finals: list[AssertionResult]) -> Verdict:
-        if any(s.status == Verdict.ERROR for s in steps):
-            return Verdict.ERROR
-        if any(s.status == Verdict.FAILED for s in steps) or any(not a.passed for a in finals):
+        """A conclusive business-check failure dominates; otherwise any non-executable
+        step or inconclusive check makes the run ERROR (could not verify)."""
+        if any(s.status == Verdict.FAILED for s in steps) or any(not a.passed and not a.inconclusive for a in finals):
             return Verdict.FAILED
+        if any(s.status == Verdict.ERROR for s in steps) or any(a.inconclusive for a in finals):
+            return Verdict.ERROR
         return Verdict.PASSED
 
     # ------------------------------------------------------------------ step
@@ -167,7 +193,12 @@ class JourneyExecutor:
             latency = (time.perf_counter() - t0) * 1000
             engine = AssertionEngine(self.sb, page, lambda: headers)
             results = [engine.evaluate(a, variables) for a in step.assertions]
-            status = Verdict.PASSED if all(r.passed for r in results) else Verdict.FAILED
+            if all(r.passed for r in results):
+                status = Verdict.PASSED
+            elif any(not r.passed and not r.inconclusive for r in results):
+                status = Verdict.FAILED
+            else:  # only inconclusive checks: the page is not in an observable state -> abort like a missing element
+                status = Verdict.ERROR
             if status != Verdict.PASSED:
                 span.set_status(Status(StatusCode.ERROR, "assertion failed"))
             span.set_attribute("qa.step_latency_ms", round(latency, 2))

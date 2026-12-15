@@ -27,6 +27,10 @@ from erp_qa.core.schemas import (
 from erp_qa.core.templating import json_path_get, render
 
 
+class InconclusiveAssertion(RuntimeError):
+    """The assertion's subject could not be observed (missing element / JSON key)."""
+
+
 # --------------------------------------------------------------------------- helpers
 def ro_query(db_path: str, sql: str, params: dict | tuple = ()) -> list[dict]:
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=10)
@@ -183,6 +187,9 @@ class AssertionEngine:
             if isinstance(a, InvariantAssertion):
                 return self._invariant(a, variables)
             raise TypeError(f"unsupported assertion {type(a).__name__}")
+        except InconclusiveAssertion as exc:
+            return AssertionResult(assertion_id=a.id, type=a.type, passed=False, inconclusive=True,
+                                   message=f"inconclusive: {exc}")
         except Exception as exc:  # evaluation failure is a failed assertion, never a pass
             return AssertionResult(assertion_id=a.id, type=a.type, passed=False,
                                    message=f"assertion raised {type(exc).__name__}: {exc}")
@@ -201,7 +208,10 @@ class AssertionEngine:
         if r.status_code != a.expect_status:
             return AssertionResult(assertion_id=a.id, type="api", passed=False, expected=a.expect_status,
                                    actual=r.status_code, message="unexpected HTTP status")
-        actual = json_path_get(r.json(), a.json_path)
+        try:
+            actual = json_path_get(r.json(), a.json_path)
+        except (KeyError, IndexError) as exc:
+            raise InconclusiveAssertion(f"{a.json_path} not present in response: {exc}") from exc
         expected = render(a.expected, v)
         return AssertionResult(assertion_id=a.id, type="api", passed=compare(a.op, actual, expected),
                                expected=expected, actual=actual, message=f"{a.json_path} {a.op}")
@@ -214,7 +224,11 @@ class AssertionEngine:
             vis = loc.count() > 0 and loc.first.is_visible()
             ok = vis if a.op == "visible" else not vis
             return AssertionResult(assertion_id=a.id, type="ui", passed=ok, expected=a.op, actual=vis)
-        text = loc.first.inner_text(timeout=5000).strip()
+        try:
+            loc.first.wait_for(state="visible", timeout=5000)
+        except Exception as exc:
+            raise InconclusiveAssertion(f"UI target {a.target.selector!r} ({a.target.intent}) not visible") from exc
+        text = loc.first.inner_text().strip()
         expected = render(a.expected, v)
         ok = text == expected if a.op == "text_eq" else expected in text
         return AssertionResult(assertion_id=a.id, type="ui", passed=ok, expected=expected, actual=text)

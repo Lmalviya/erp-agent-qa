@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Order #{{ order.id }}{% endblock %}
 {% block content %}
+{% set delayed = fault("ui.order_render_delay") %}
+{% if delayed %}<p id="loading-indicator" aria-busy="true">Loading order…</p><div id="order-root"></div><template id="order-template">{% endif %}
 <h1 id="page-title">Sales Order <span id="order-id" data-testid="order-id">{{ order.id }}</span></h1>
 {% if error %}<p id="action-error" class="error" role="alert">{{ error }}</p>{% endif %}
 <div class="card">
@@ -21,8 +23,21 @@
   </table>
 </div>
 {% if order.status == "DRAFT" %}
+{% if fault("ui.confirm_moved_to_tab") %}
+<details id="more-actions" class="card"><summary id="more-actions-tab" data-testid="more-actions">More actions</summary>
+{% endif %}
 <form id="confirm-form" method="post" action="/orders/{{ order.id }}/confirm">
   <button id="confirm-order-btn" type="submit" data-testid="confirm-order-btn" aria-label="Confirm Order">Confirm Order</button>
 </form>
+{% if fault("ui.confirm_moved_to_tab") %}</details>{% endif %}
+{% endif %}
+{% if delayed %}</template>
+<script>
+  setTimeout(function () {
+    var t = document.getElementById("order-template");
+    document.getElementById("order-root").appendChild(t.content.cloneNode(true));
+    document.getElementById("loading-indicator").remove();
+  }, {{ render_delay_ms }});
+</script>
 {% endif %}
 {% endblock %}

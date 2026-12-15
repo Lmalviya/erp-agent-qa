@@ -15,7 +15,7 @@ class ShipmentRequest(BaseModel):
     order_id: int
     invoice_id: int
     customer_id: str
-    customer_email: str
+    customer_email: str | None = None  # optional in the contract -> silent data loss if a caller drops it
 
 
 def _dispatch_notification(conn, order_id: int, recipient: str) -> int:
@@ -26,10 +26,12 @@ def _dispatch_notification(conn, order_id: int, recipient: str) -> int:
         with _tracer.start_as_current_span("event.consume order_confirmed", kind=SpanKind.CONSUMER,
                                            attributes={"messaging.destination.name": "order_events",
                                                        "notification.channel": "email"}):
+            if ctx.faults.active("infra.fulfillment_event_500"):
+                raise RuntimeError("order_confirmed consumer crashed: notification template store unavailable")
             cur = conn.execute(
                 "INSERT INTO notifications (order_id, channel, template, recipient, status) "
                 "VALUES (?, 'email', 'order_confirmed', ?, 'SENT')",
-                (order_id, recipient),
+                (order_id, recipient or ""),
             )
             return cur.lastrowid
 
@@ -43,6 +45,8 @@ def create_shipment(req: ShipmentRequest):
         )
         shipment_id = cur.lastrowid
         notification_id = _dispatch_notification(conn, req.order_id, req.customer_email)
+        if not req.customer_email:
+            ctx.log.warning("notification sent without recipient", extra={"fields": {"order_id": req.order_id}})
     ctx.log.info("shipment created", extra={"fields": {"order_id": req.order_id, "shipment_id": shipment_id}})
     return {"shipment_id": shipment_id, "order_id": req.order_id, "status": "READY_TO_SHIP",
             "notification_id": notification_id}

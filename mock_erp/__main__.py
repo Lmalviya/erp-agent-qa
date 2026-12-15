@@ -160,12 +160,32 @@ def status() -> int:
 
 
 def reset() -> int:
+    """Restore every DB to baseline and clear every mutation flag (UI included)."""
     s = Settings.from_env()
-    for name in DB_SERVICES:
+    for name in ("ui", *DB_SERVICES):
         r = httpx.post(f"{s.url(name)}/admin/reset", timeout=5)
         r.raise_for_status()
         print(f"  reset {name:<12} {r.json()['elapsed_ms']} ms")
     return 0
+
+
+def mutate(action: str, mutation_id: str | None) -> int:
+    from mock_erp.mutations.registry import CATALOG, get_mutation
+
+    s = Settings.from_env()
+    if action == "list":
+        for m in CATALOG:
+            print(f"  {m.id:<36} {m.group:<16} {m.rca_label:<12} root={m.root_service:<12} preserving={m.behavior_preserving}")
+        return 0
+    if action == "active":
+        for svc in ("ui", *DB_SERVICES):
+            print(f"  {svc:<12} {httpx.get(f'{s.url(svc)}/admin/mutations', timeout=5).json()['active']}")
+        return 0
+    m = get_mutation(mutation_id)
+    url = f"{s.url(m.root_service)}/admin/mutations/{m.id}"
+    r = httpx.post(url, timeout=10) if action == "apply" else httpx.delete(url, timeout=10)
+    print(f"  {action} {m.id} on {m.root_service}: HTTP {r.status_code} {r.json()}")
+    return 0 if r.status_code == 200 else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -176,7 +196,14 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("down")
     sub.add_parser("status")
     sub.add_parser("reset")
+    p_mut = sub.add_parser("mutate", help="fault injectors: list | active | apply ID | revert ID")
+    p_mut.add_argument("action", choices=["list", "active", "apply", "revert"])
+    p_mut.add_argument("mutation_id", nargs="?")
     args = ap.parse_args(argv)
+    if args.cmd == "mutate":
+        if args.action in ("apply", "revert") and not args.mutation_id:
+            ap.error("mutation_id required")
+        return mutate(args.action, args.mutation_id)
     if args.cmd == "up":
         return up(args.detach)
     return {"down": down, "status": status, "reset": reset}[args.cmd]()

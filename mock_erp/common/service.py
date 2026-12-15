@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
 from mock_erp.common.db import ServiceDB
+from mock_erp.common.faults import FaultState
 from mock_erp.common.settings import DB_SERVICES, Settings
 from mock_erp.common.telemetry import fastapi_app_kwargs, get_logger, init_tracing, install_server_middleware
 
@@ -20,6 +21,7 @@ class ServiceContext:
     settings: Settings
     db: ServiceDB | None
     log: logging.Logger
+    faults: FaultState
 
     def peer_url(self, service: str) -> str:
         return self.settings.url(service)
@@ -34,7 +36,7 @@ def create_service(name: str, title: str) -> tuple[FastAPI, ServiceContext]:
         else None
     )
     log = get_logger(name, settings.log_path(name))
-    ctx = ServiceContext(name=name, settings=settings, db=db, log=log)
+    ctx = ServiceContext(name=name, settings=settings, db=db, log=log, faults=FaultState(name))
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
@@ -56,9 +58,36 @@ def create_service(name: str, title: str) -> tuple[FastAPI, ServiceContext]:
     def admin_reset():
         """Restore the baseline snapshot. Instant, deterministic, id-counters included."""
         t0 = time.perf_counter()
+        ctx.faults.clear()
         if db is not None:
             db.restore_baseline()
         return {"service": name, "reset": True, "elapsed_ms": round((time.perf_counter() - t0) * 1000, 3)}
+
+    @app.get("/admin/mutations")
+    def list_active_mutations():
+        return {"service": name, "active": ctx.faults.ids()}
+
+    @app.post("/admin/mutations/{mutation_id}")
+    def activate_mutation(mutation_id: str):
+        try:
+            ctx.faults.activate(mutation_id, db)
+        except (KeyError, ValueError) as exc:
+            return JSONResponse(status_code=400, content={"error": str(exc)})
+        log.warning("mutation activated", extra={"fields": {"mutation_id": mutation_id}})
+        return {"service": name, "active": ctx.faults.ids()}
+
+    @app.delete("/admin/mutations/{mutation_id}")
+    def deactivate_mutation(mutation_id: str):
+        try:
+            ctx.faults.deactivate(mutation_id, db)
+        except KeyError as exc:
+            return JSONResponse(status_code=400, content={"error": str(exc)})
+        return {"service": name, "active": ctx.faults.ids()}
+
+    @app.exception_handler(Exception)
+    async def _unhandled(_req, exc: Exception):
+        log.error("unhandled exception", extra={"fields": {"exc_type": type(exc).__name__, "exc": str(exc)[:500]}})
+        return JSONResponse(status_code=500, content={"error": "internal_error", "detail": f"{type(exc).__name__}: {exc}"})
 
     @app.exception_handler(LookupError)
     async def _not_found(_req, exc: LookupError):

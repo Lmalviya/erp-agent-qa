@@ -115,10 +115,15 @@ def confirm_order(order_id: int):
         raise HTTPException(status_code=502, detail=f"billing: {_detail(b)}")
     invoice = b.json()
 
+    # Tolerant reader: billing's tax key was renamed in a coordinated release (api.billing_tax_field_renamed).
+    tax_cents = invoice["tax_amt"] if "tax_amt" in invoice else invoice["gst_total"]
+
     # 3) Fulfillment: shipment + notification event
-    f = traced_request("fulfillment", "POST", f"{ctx.peer_url('fulfillment')}/shipments",
-                       json_body={"order_id": order_id, "invoice_id": invoice["invoice_id"],
-                                  "customer_id": customer["id"], "customer_email": customer["email"]})
+    shipment_req = {"order_id": order_id, "invoice_id": invoice["invoice_id"],
+                    "customer_id": customer["id"], "customer_email": customer["email"]}
+    if ctx.faults.active("logic.crm_drops_customer_email"):
+        shipment_req.pop("customer_email")  # BUG (injected): field dropped from payload
+    f = traced_request("fulfillment", "POST", f"{ctx.peer_url('fulfillment')}/shipments", json_body=shipment_req)
     if f.status_code != 201:
         _fail(order_id, f"fulfillment:{f.status_code}:{_detail(f)}", reservation_id)
         raise HTTPException(status_code=502, detail=f"fulfillment: {_detail(f)}")
@@ -128,7 +133,7 @@ def confirm_order(order_id: int):
         conn.execute(
             "UPDATE orders SET status = 'CONFIRMED', subtotal_cents = ?, tax_cents = ?, total_cents = ?, "
             "invoice_id = ?, reservation_id = ?, shipment_id = ? WHERE id = ?",
-            (invoice["subtotal"], invoice["tax_amt"], invoice["total"], invoice["invoice_id"],
+            (invoice["subtotal"], tax_cents, invoice["total"], invoice["invoice_id"],
              reservation_id, shipment["shipment_id"], order_id),
         )
     ctx.log.info("order confirmed", extra={"fields": {"order_id": order_id, "invoice_id": invoice["invoice_id"]}})
