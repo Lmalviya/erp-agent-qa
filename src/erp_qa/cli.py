@@ -30,6 +30,10 @@ def _print_run(res) -> None:
     for s in res.steps:
         mark = {"passed": "ok", "failed": "FAIL", "error": "ERR", "skipped": "skip"}[s.status.value]
         print(f"    [{mark:4}] {s.step_id:<20} {s.latency_ms:7.1f} ms {s.error or ''}")
+        for g in s.grounding:
+            if g.method != "exact":
+                print(f"           ground {g.purpose:9} {g.method:<15} tier={g.tier} conf={g.confidence} "
+                      f"-> {g.chosen} (tier2={g.tier2}, {g.latency_ms:.0f} ms)")
     for a in res.failed_assertions:
         print(f"    assertion {a.assertion_id} FAILED: expected={a.expected!r} actual={a.actual!r} {a.message}")
 
@@ -46,12 +50,20 @@ def cmd_validate(args) -> int:
 def cmd_run(args) -> int:
     sb = Sandbox.load(args.manifest)
     journey = load_journey(args.journey)
-    ex = JourneyExecutor(sb, headless=not args.headed)
+    from erp_qa.execution.runner import make_executor
+    ex = make_executor(sb, args.config, contracts_path=Path(args.contracts) if args.contracts else None,
+                       threshold=args.threshold, headless=not args.headed)
+    if args.learn_contracts:
+        if ex.contracts is None:
+            raise SystemExit("--learn-contracts needs --config dom_only|hybrid")
+        ex.contracts.learning = True
     results = []
     for _ in range(args.repeat):
         res = ex.run(journey, reset=not args.no_reset)
         _print_run(res)
         results.append(res)
+    if args.learn_contracts:
+        ex.contracts.save()
     if args.json_out:
         Path(args.json_out).write_text(json.dumps([r.model_dump(mode="json") for r in results], indent=2))
     return 0 if all(r.status == Verdict.PASSED for r in results) else 1
@@ -120,7 +132,13 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("validate"); p.add_argument("path"); p.set_defaults(fn=cmd_validate)
     p = sub.add_parser("run"); p.add_argument("journey"); p.add_argument("--repeat", type=int, default=1)
     p.add_argument("--no-reset", action="store_true"); p.add_argument("--headed", action="store_true")
-    p.add_argument("--json-out"); p.set_defaults(fn=cmd_run)
+    p.add_argument("--json-out")
+    p.add_argument("--config", choices=["static", "dom_only", "hybrid"], default="static",
+                   help="static = literal selectors (M2 baseline); dom_only = Tier-1 grounder; hybrid = + Tier-2 VLM")
+    p.add_argument("--threshold", type=float, default=0.5, help="Tier-1 confidence below which Tier 2 is used")
+    p.add_argument("--contracts", help="API contract store (JSON) for schema-drift healing")
+    p.add_argument("--learn-contracts", action="store_true", help="record API contracts from this (clean) run")
+    p.set_defaults(fn=cmd_run)
     p = sub.add_parser("trace-check"); p.add_argument("run_id"); p.add_argument("--tree", action="store_true")
     p.set_defaults(fn=cmd_trace_check)
     p = sub.add_parser("gate"); p.add_argument("milestone", choices=["m1"]); p.add_argument("--runs", type=int, default=5)
