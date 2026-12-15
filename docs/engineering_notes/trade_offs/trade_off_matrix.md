@@ -44,3 +44,21 @@ Revisit when M3 measures step latencies: the overhead is constant across compare
 | **YAML validated by Pydantic (`extra="forbid"`)** | **Yes** | **Yes, at load time** | Typos in field names fail fast |
 | Python test functions | No | Partly | Harder to mutate or rank programmatically in M3 |
 | Gherkin | Yes | No | Needs a step-definition layer that duplicates the action schema |
+
+## 6. Fault-injection mechanism (M2)
+
+| Option | Reversible | Realism | Isolation of ground truth | Outcome |
+|---|---|---|---|---|
+| **In-process flags at named hooks + registered data SQL** | **Yes, plus reset clears everything** | **Medium-high: exercises real code paths, spans and logs** | **High: registry routed to `root_service`** | Chosen |
+| Patching source files / restarting services | Slow (process restart) | High | Medium | Too slow for ~1k runs |
+| Proxy-level response rewriting (e.g. toxiproxy-style) | Yes | Good for infra/latency, poor for business logic | Medium | Deferred: useful for infra faults only |
+| Monkeypatching from the test harness | Yes | Low: the harness would need to share a process with the service | Low | Breaks process isolation |
+
+## 7. Dataset ingestion (M2)
+
+| Option | Disk | Reproducibility | Outcome |
+|---|---|---|---|
+| **Read RCAEval cases straight from the zip; pinned SHA-256; data gitignored** | **~360 MB for 3 archives** | **Checksums in `benchmarks/datasets/fetch.py`** | Chosen |
+| Extract everything | Several GB for RE2 | Same | Wasteful; RE2-TT alone is 2.8 GB zipped |
+| Commit small subsets to the repo | Small | High | Avoided: third-party data, licences vary |
+| pandas for CSV | — | — | Not added as a dependency; stdlib `csv` streams rows |

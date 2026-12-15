@@ -4,11 +4,11 @@ A **self-healing QA and root-cause-analysis (RCA) agent** for multi-service ERP 
 **Order-to-Cash (O2C)** sandbox. The system is a hybrid: deterministic code decides pass/fail, and LLM/VLM components
 (added from Milestone 3 on) only help with *how to interact* with a drifting UI and *where to look* when something breaks.
 
-> **Project status: Milestone 1 of 5 complete.** The mock ERP, telemetry and the deterministic happy-path journey work and are
-> tested. Self-healing, impact analysis, the RCA agent and the benchmark suite **do not exist yet**. No agent or benchmark
-> numbers are reported anywhere in this repo, because none have been measured.
+> **Project status: Milestone 2 of 5 complete.** The mock ERP, telemetry, 15 fault injectors, dataset adapters, a 31-journey golden
+> suite and the measured **static baseline** exist. Self-healing (M3), the RCA agent (M4) and the full benchmark suite (M5) **do not
+> exist yet**. The only numbers below are the static baseline's, produced by `benchmarks/run_baseline.py`.
 
-## What exists today (M1)
+## What exists today (M1 + M2)
 
 | Component | Path | Notes |
 |---|---|---|
@@ -18,7 +18,10 @@ A **self-healing QA and root-cause-analysis (RCA) agent** for multi-service ERP 
 | Deterministic journey executor (static baseline) | `src/erp_qa/execution/journey_executor.py` | Playwright with literal selectors; no healing |
 | Deterministic assertion engine + invariants | `src/erp_qa/verification/assertions.py` | Read-only DB checks, API checks, independent tax oracle |
 | Trace-connectivity checker | `src/erp_qa/telemetry/trace_check.py` | One trace per run, no orphans or duplicates, required service hops present |
-| Golden happy-path journey | `journeys/golden/o2c_happy_001.yaml` | 7 steps, 18 assertions, expected values derived by hand from seed data |
+| Golden journey suite | `journeys/golden/` | 31 journeys (UI, API, mixed; happy paths + negative paths); expected values from seed + independent oracle |
+| Fault injectors | `mock_erp/mutations/` | 15 reversible mutations: UI/schema drift, logic bugs, infra error, data faults |
+| Dataset adapters | `benchmarks/datasets/` | OCEL 2.0 (JSON), ScreenSpot-Pro, RCAEval; pinned + SHA-256-verified fetcher |
+| Static baseline harness | `benchmarks/harness.py`, `benchmarks/run_baseline.py` | Ground-truth exposure per (fault, journey); writes `benchmarks/results/` |
 
 ## Quickstart
 
@@ -30,6 +33,10 @@ python -m mock_erp up            # one command: collector + 4 services + UI  (ht
 python -m erp_qa.cli run journeys/golden/o2c_happy_001.yaml
 python -m erp_qa.cli gate m1 --tree     # M1 exit criteria; writes var/reports/m1_gate.json
 python -m pytest tests -q               # unit + e2e (e2e boots its own stack on ports 18100-18104/14318)
+
+python -m mock_erp mutate list          # fault injectors; `mutate apply <id>`, `mutate revert <id>`, `reset`
+python -m benchmarks.datasets.fetch     # optional: pinned OCEL 2.0 / RCAEval / ScreenSpot-Pro subsets (~360 MB)
+python -m benchmarks.run_baseline       # static baseline on clean + every fault (stack up; ~23 min)
 ```
 
 Ports can be changed with `ERP_BASE_PORT` (default 8100) and `ERP_COLLECTOR_PORT` (default 4318). Runtime state goes in `ERP_VAR_DIR`
@@ -54,12 +61,21 @@ More detail: [`docs/engineering_notes/00_system_overview_and_architecture.md`](d
 
 ## Measured results
 
-Only the Milestone 1 gate has been measured so far. See
-[`docs/engineering_notes/milestones/M1_foundation_report.md`](docs/engineering_notes/milestones/M1_foundation_report.md) for the
-actual output and the environment it ran in. Benchmark tables (heal rate, false-pass rate, RCA accuracy, and so on) will appear here
-only once `benchmarks/run_eval.py` exists and has produced them (Milestone 5).
+**Static baseline (M2)**: literal selectors, no healing. Code at commit `68bb85b`; 1,023 runs; full table in
+[`benchmarks/results/m2_static_baseline.md`](benchmarks/results/m2_static_baseline.md).
+
+| Metric | Static baseline |
+|---|---|
+| Clean ERP pass rate | 100.0% (93/93), deterministic across 3 repeats |
+| Behaviour-preserving drift that breaks selectors/contracts (5 mutations): exposed runs broken | 100% (180/180) |
+| Non-breaking drift (2 mutations): exposed runs broken | 0% (0/78) |
+| Real faults (logic/infra/data, 8 mutations): false-pass rate on exposed runs | 0.0% (0/198) |
+
+The healing agent (M3) has to beat 0/180 healed runs while keeping false passes at 0/198. Agent, RCA and cost/latency tables will
+appear here only once `benchmarks/run_eval.py` (M5) has produced them. M1 gate details:
+[`M1_foundation_report.md`](docs/engineering_notes/milestones/M1_foundation_report.md).
 
 ## Roadmap
 
-M1 foundation ✅ · M2 fault injectors, dataset adapters, 30+ journeys, static baseline ⏳ · M3 impact analysis and hybrid
-self-healing · M4 trace/log RCA agent · M5 benchmark suite, ablations, final docs.
+M1 foundation ✅ · M2 fault injectors, dataset adapters, 30+ journeys, static baseline ✅ · M3 impact analysis and hybrid
+self-healing ⏳ · M4 trace/log RCA agent · M5 benchmark suite, ablations, final docs.

@@ -30,7 +30,9 @@ RESULTS = REPO / "benchmarks" / "results"
 def _git_rev() -> str:
     try:
         rev = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, text=True).strip()
-        dirty = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=REPO, text=True)
+        # Only code/data changes make a result irreproducible; doc edits during a run do not.
+        dirty = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no", "--", ".",
+                                         ":!docs", ":!*.md", ":!benchmarks/results"], cwd=REPO, text=True)
         return rev + ("-dirty" if dirty.strip() else "")
     except Exception:
         return "unknown"

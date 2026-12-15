@@ -1,6 +1,6 @@
 # 00 · System Overview & Architecture
 
-*Living document. Last updated: end of Milestone 1 (2026-12-15).*
+*Living document. Last updated: end of Milestone 2 (2026-12-15).*
 
 ## 1. Purpose and the one hard rule
 
@@ -12,7 +12,7 @@ from traces and logs.
 look). **Only deterministic code produces an `AssertionResult`.** The type system enforces this layering: `AssertionResult` is
 built only inside `erp_qa.verification.assertions.AssertionEngine`.
 
-## 2. Components (status at end of M1)
+## 2. Components (status at end of M2)
 
 | Layer | Module | Status | Contract |
 |---|---|---|---|
@@ -23,8 +23,10 @@ built only inside `erp_qa.verification.assertions.AssertionEngine`.
 | Trace check | `erp_qa.telemetry.trace_check` | ✅ M1 | `check_run_trace(collector, run_id) -> TraceCheckResult` |
 | Mock ERP | `mock_erp.services.*`, `mock_erp.ui` | ✅ M1 | REST + HTML, SQLite per service, `/admin/reset` |
 | Collector | `mock_erp.collector` | ✅ M1 | OTLP/HTTP protobuf in; `/api/spans?run_id=`, `/api/traces/{id}` out |
-| Fault injectors | `mock_erp.mutations` | ⏳ M2 | — |
-| Dataset adapters | `benchmarks.datasets` | ⏳ M2 | — |
+| Fault injectors | `mock_erp.mutations`, `mock_erp.common.faults` | ✅ M2 | 15 mutations; `POST/DELETE /admin/mutations/{id}` on the root service; `/admin/reset` clears all |
+| Dataset adapters | `benchmarks.datasets.{ocel,screenspot_pro,rcaeval,fetch}` | ✅ M2 | OCEL 2.0 JSON → `OcelLog` (+ object-centric DFG); ScreenSpot-Pro → `GroundingSample`; RCAEval zip → `RCACase`/`RCASpan`/`RCALog` |
+| Golden suite | `journeys/golden/` (+ `generate_golden.py`) | ✅ M2 | 31 journeys: 15 UI, 13 API, 1 mixed, 2 UI read/draft |
+| Eval harness + baseline | `benchmarks.harness`, `benchmarks.run_baseline` | ✅ M2 | Exposure ground truth per (mutation, journey); results in `benchmarks/results/` |
 | Impact agent | `impact_agent.py` | ⏳ M3 | — |
 | Grounder (Tier 1 DOM/AX, Tier 2 VLM) | `grounder.py` | ⏳ M3 | Plugs in as an `ElementResolver` |
 | RCA agent | `otel_client.py`, `rca_agent.py` | ⏳ M4 | Emits `RCAVerdict`; evidence validated against real span ids |
@@ -73,22 +75,38 @@ Example tree (real output of `erp-qa gate m1 --tree`, abridged):
                                                   -> event.publish order_confirmed -> event.consume order_confirmed
 ```
 
-## 5. Outcome semantics (needed for false-pass accounting)
+## 5. Fault injection (M2)
+
+```
+benchmarks harness ──reset──► every service /admin/reset   (restore DB snapshot + clear flags)
+        └──apply(id)──► root_service /admin/mutations/{id}  ─► code flag (hook point)  or  registered apply_sql
+```
+
+Hook points: UI templates (`fault("ui.*")`), billing tax computation and invoice view, CRM shipment payload, inventory decrement and
+the fulfillment event consumer. Ground truth (`root_service`, `rca_label`, `behavior_preserving`, `exposed()`) is visible only to
+`benchmarks/`. See [ADR-004](decisions/ADR-004_fault_injection_and_ground_truth.md).
+
+## 6. Outcome semantics (needed for false-pass accounting)
 
 * `ERROR`: the journey could not be **executed** (an element was not found, a timeout, an unexpected HTTP status). The remaining steps are
   `SKIPPED` and the final assertions are not evaluated. UI drift against the static baseline produces this.
-* `FAILED`: the journey executed, but a deterministic assertion was false. Logic and data bugs should produce this.
+* `FAILED`: the journey executed and a deterministic assertion was **conclusively** false. A conclusive failure dominates
+  every other outcome.
+* **Inconclusive** checks (the UI target was not visible, or the JSON key was absent) are `passed=False, inconclusive=True` and make the run
+  `ERROR`, not `FAILED` (see FAIL-002). ERROR is *not* drift-exclusive: a real fault that blocks an action (a 502, or a missing option)
+  is also ERROR.
 * `PASSED`: every step executed and every assertion held.
 
 A **false pass** (from M3 on) is a run that reports `PASSED` while a logic or data fault is injected.
 
-## 6. Decision index
+## 7. Decision index
 
 | ADR | Title | Status |
 |---|---|---|
 | [ADR-001](decisions/ADR-001_mock_erp_and_state_reset.md) | Mock ERP topology, telemetry wiring and state reset | Accepted (M1) |
 | ADR-002 | Hybrid grounding routing | To be written in M3 |
 | ADR-003 | RCA trace indexing | To be written in M4 |
+| [ADR-004](decisions/ADR-004_fault_injection_and_ground_truth.md) | Fault injection design and evaluation ground truth | Accepted (M2) |
 
 See also: [trade-off matrix](trade_offs/trade_off_matrix.md) · [failure catalog](failures_and_postmortems/failure_catalog.md) ·
-[M1 report](milestones/M1_foundation_report.md) · [deferred work](04_deferred_and_future_work.md)
+[M1 report](milestones/M1_foundation_report.md) · [M2 report](milestones/M2_mutations_and_datasets_report.md) · [deferred work](04_deferred_and_future_work.md)
