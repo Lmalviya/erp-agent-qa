@@ -62,3 +62,39 @@ Revisit when M3 measures step latencies: the overhead is constant across compare
 | Extract everything | Several GB for RE2 | Same | Wasteful; RE2-TT alone is 2.8 GB zipped |
 | Commit small subsets to the repo | Small | High | Avoided: third-party data, licences vary |
 | pandas for CSV | — | — | Not added as a dependency; stdlib `csv` streams rows |
+
+## 8. Element grounding strategy (M3)
+
+| Option | Determinism | Cost per step | Failure mode | Outcome |
+|---|---|---|---|---|
+| **Tiered: exact → reveal/wait → DOM+a11y scoring → VLM below τ** | **Tier 1 fully deterministic; Tier 2 only below τ** | **~5 ms exact; ~0.85 s semantic (settle wait); VLM call only when routed** | Ties route to Tier 2 or ERROR rather than a guess | Chosen ([ADR-002](../decisions/ADR-002_hybrid_grounding_routing.md)) |
+| VLM on every step | Non-deterministic | Model latency + tokens on every step | Pixel clicks not checkable against DOM | Rejected |
+| Self-healing locators by attribute similarity only (id/class edit distance) | Deterministic | Low | `#create-order-btn → #submit-order-btn` is close, `#customer-select → #client-picker` is not; no semantics | Subsumed: identifier words are one of four Tier-1 signals |
+| Accessibility tree via CDP `Accessibility.getFullAXTree` | Deterministic | Higher, browser-specific | Same scoring problem; more plumbing | Deferred: labels/roles computed in-page cover the console |
+
+## 9. Confidence threshold selection (M3)
+
+| Option | Leakage risk | Outcome |
+|---|---|---|
+| **Clean-page shadow calibration (literal selector = ground truth), τ in the zero-wrong-accept plateau** | **None: no drift data seen** | Chosen: τ = 0.5 (plateau 0.30–0.55) |
+| Tune τ on the drift mutations being reported | High: the reported heal rate would be fitted | Rejected |
+| Hand-picked τ | Unjustified | Rejected |
+
+## 10. API schema-drift healing (M3)
+
+| Option | False-heal risk | Outcome |
+|---|---|---|
+| **Learned last-known-good contract; remap only to a unique new key of the same JSON type; strict comparison after** | **Low: ambiguity stays inconclusive** | Chosen |
+| Fuzzy key-name similarity | `tax_amt → gst_total` is not similar; `total → subtotal` is (wrong) | Rejected |
+| Ask an LLM which field "means" tax | Moves a correctness-adjacent decision to an LLM | Rejected (rule 2) |
+
+## 11. Impact-analysis signals (M3)
+
+| Signal | Source | Cost | Outcome |
+|---|---|---|---|
+| **Changed function → routes (static call graph) ∩ routes hit in clean traces** | **AST of SUT source + collector spans** | **One clean suite run** | Chosen (main signal) |
+| **Changed template → rendering routes; changed element ids ∩ journey selectors** | **AST (TemplateResponse) + render diff** | Negligible | Chosen |
+| **Changed data keys ∩ keys the journey references (one hop of enrichment)** | **Clean baseline snapshots (read-only)** | Negligible | Chosen |
+| OCEL directly-follows propagation | Real OCEL 2.0 order-management log | One-time DFG build | Kept as an ablation: measured separately (`impact` vs `impact_no_process`) |
+| Keyword overlap manifest ↔ journey text | — | — | Baseline only |
+| Coverage from code instrumentation (line coverage per journey) | coverage.py in every service | Restart services under coverage; slower runs | Deferred: route-level traces were enough for this SUT |

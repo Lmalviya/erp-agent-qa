@@ -29,7 +29,7 @@ test:               ## unit + e2e (e2e boots its own isolated stack on ports 181
 gate-m1:            ## Milestone-1 exit criteria against a running stack (make up-detach first)
 	$(PY) -m erp_qa.cli gate m1 --runs 5 --tree
 
-.PHONY: journeys fetch-data baseline-m2
+.PHONY: journeys fetch-data baseline-m2 calibrate-m3 eval-m3 impact-m3
 journeys:           ## regenerate the generated golden journeys
 	$(PY) journeys/generate_golden.py
 
@@ -38,3 +38,12 @@ fetch-data:         ## download pinned OCEL 2.0 / RCAEval / ScreenSpot-Pro subse
 
 baseline-m2:        ## static baseline on clean + every fault injector (stack must be up; ~25 min)
 	$(PY) -m benchmarks.run_baseline --clean-repeats 3 --mutation-repeats 2
+
+calibrate-m3:       ## Tier-1 shadow calibration on the clean system (stack must be up)
+	$(PY) -m benchmarks.grounding_calibration
+
+eval-m3:            ## static vs dom_only vs hybrid on clean + every mutation (stack must be up; ~45 min)
+	$(PY) -m benchmarks.run_m3_eval
+
+impact-m3:          ## impact agent vs keyword vs random (stack must be up; ~1 min)
+	$(PY) -m benchmarks.run_impact_eval

@@ -12,7 +12,7 @@ from traces and logs.
 look). **Only deterministic code produces an `AssertionResult`.** The type system enforces this layering: `AssertionResult` is
 built only inside `erp_qa.verification.assertions.AssertionEngine`.
 
-## 2. Components (status at end of M2)
+## 2. Components (status at end of M3)
 
 | Layer | Module | Status | Contract |
 |---|---|---|---|
@@ -23,12 +23,14 @@ built only inside `erp_qa.verification.assertions.AssertionEngine`.
 | Trace check | `erp_qa.telemetry.trace_check` | ✅ M1 | `check_run_trace(collector, run_id) -> TraceCheckResult` |
 | Mock ERP | `mock_erp.services.*`, `mock_erp.ui` | ✅ M1 | REST + HTML, SQLite per service, `/admin/reset` |
 | Collector | `mock_erp.collector` | ✅ M1 | OTLP/HTTP protobuf in; `/api/spans?run_id=`, `/api/traces/{id}` out |
-| Fault injectors | `mock_erp.mutations`, `mock_erp.common.faults` | ✅ M2 | 15 mutations; `POST/DELETE /admin/mutations/{id}` on the root service; `/admin/reset` clears all |
+| Fault injectors | `mock_erp.mutations`, `mock_erp.common.faults` | ✅ M2 (+4 held-out drift in M3) | 19 mutations; `POST/DELETE /admin/mutations/{id}` on the root service; `/admin/reset` clears all |
 | Dataset adapters | `benchmarks.datasets.{ocel,screenspot_pro,rcaeval,fetch}` | ✅ M2 | OCEL 2.0 JSON → `OcelLog` (+ object-centric DFG); ScreenSpot-Pro → `GroundingSample`; RCAEval zip → `RCACase`/`RCASpan`/`RCALog` |
 | Golden suite | `journeys/golden/` (+ `generate_golden.py`) | ✅ M2 | 31 journeys: 15 UI, 13 API, 1 mixed, 2 UI read/draft |
 | Eval harness + baseline | `benchmarks.harness`, `benchmarks.run_baseline` | ✅ M2 | Exposure ground truth per (mutation, journey); results in `benchmarks/results/` |
-| Impact agent | `impact_agent.py` | ⏳ M3 | — |
-| Grounder (Tier 1 DOM/AX, Tier 2 VLM) | `grounder.py` | ⏳ M3 | Plugs in as an `ElementResolver` |
+| Grounder (Tier 1 DOM/AX, Tier 2 VLM) | `erp_qa.grounding.{grounder,scoring,dom,tier2}` | ✅ M3 (Tier 2 not measured: no credentials) | `HybridGrounder` is an `ElementResolver`; emits `GroundingRecord`s |
+| API drift healing | `erp_qa.grounding.schema_heal` | ✅ M3 | `ContractStore.lookup(service, url, json_path, body) -> (value, healed)` |
+| Runner configs | `erp_qa.execution.runner`, `erp-qa run --config` | ✅ M3 | `static` / `dom_only` / `hybrid` |
+| Impact agent | `erp_qa.impact.{impact_agent,static_map,coverage,process_graph,manifest}` | ✅ M3 | `ImpactAgent.rank(ChangeManifest) -> [Impact]`; `select()` = non-zero score |
 | RCA agent | `otel_client.py`, `rca_agent.py` | ⏳ M4 | Emits `RCAVerdict`; evidence validated against real span ids |
 | Benchmarks | `benchmarks/run_eval.py`, `report.py` | ⏳ M5 | — |
 
@@ -99,14 +101,32 @@ the fulfillment event consumer. Ground truth (`root_service`, `rca_label`, `beha
 
 A **false pass** (from M3 on) is a run that reports `PASSED` while a logic or data fault is injected.
 
-## 7. Decision index
+## 7. Self-healing and impact analysis (M3)
+
+```
+journey step ──► HybridGrounder.resolve(target, kind)
+                   1 exact selector (visible)                     ──► act
+                   2 exact but hidden → click revealer (details/tab)
+                   3 page busy (aria-busy/progressbar) → wait, never guess
+                   4 DOM+a11y candidates → score(role, name, ids, intent) → conf ≥ τ ──► act
+                   5 conf < τ → Tier 2 VLM picks one of the numbered candidates, or none
+                   6 nothing → ERROR (unresolved), GroundingRecord(tier=None)
+AssertionEngine (unchanged comparisons) ◄── may *locate* UI text / remap JSON key; never judges
+```
+
+* Grounding never sees expected values. `visible`/`hidden` checks are never healed. DB/API-status/invariant checks are never grounded.
+* The impact agent maps a `ChangeManifest` (code hunks, template diff, migration rows) onto journeys. Signals: static call graph ∩
+  runtime routes from clean traces, changed element ids ∩ selectors, changed row keys ∩ referenced keys, plus OCEL DFG propagation.
+
+## 8. Decision index
 
 | ADR | Title | Status |
 |---|---|---|
 | [ADR-001](decisions/ADR-001_mock_erp_and_state_reset.md) | Mock ERP topology, telemetry wiring and state reset | Accepted (M1) |
-| ADR-002 | Hybrid grounding routing | To be written in M3 |
+| [ADR-002](decisions/ADR-002_hybrid_grounding_routing.md) | Hybrid grounding: routing, healing scope, false-pass bounding | Accepted (M3) |
 | ADR-003 | RCA trace indexing | To be written in M4 |
 | [ADR-004](decisions/ADR-004_fault_injection_and_ground_truth.md) | Fault injection design and evaluation ground truth | Accepted (M2) |
 
 See also: [trade-off matrix](trade_offs/trade_off_matrix.md) · [failure catalog](failures_and_postmortems/failure_catalog.md) ·
-[M1 report](milestones/M1_foundation_report.md) · [M2 report](milestones/M2_mutations_and_datasets_report.md) · [deferred work](04_deferred_and_future_work.md)
+[M1 report](milestones/M1_foundation_report.md) · [M2 report](milestones/M2_mutations_and_datasets_report.md) ·
+[M3 report](milestones/M3_impact_and_self_healing_report.md) · [deferred work](04_deferred_and_future_work.md)

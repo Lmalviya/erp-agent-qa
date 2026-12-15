@@ -18,3 +18,9 @@ noticed and a trigger condition for picking it up.
 | M2 | Export sandbox runs as OCEL 2.0 (orders/invoices/shipments as objects; spans as events) | Needs event timestamps from traces; it belongs with impact analysis | M3 impact agent (planned input) |
 | M2 | Proxy-level infra faults (latency, packet loss, timeouts) | Code-flag faults cover the M2 categories; latency faults need a proxy layer | M4 shows the RCA agent needs timing-based faults |
 | M2 | Make the 6 s render delay configurable per run | Fixed value: it exceeds the 5 s static timeout by design | M3 adaptive waits need a sweep of delays |
+| M3 | Measure Tier-2 (VLM) grounding accuracy, latency and cost: on the routed drift cases and on ScreenSpot-Pro via the existing adapter | No Anthropic credentials in the session; Tier 2 is implemented and logged as `unavailable`, never simulated | Credentials are configured (`ant auth login` or `ANTHROPIC_API_KEY` on the environment) |
+| M3 | Container read targets (e.g. `#orders-table` with `text_contains`) are not grounding candidates | Healing a whole region by similarity is how a check silently starts reading the wrong text | A drift mutation hits a container target |
+| M3 | Per-step `settle_ms` (0.8 s) before trusting a semantic match | A fixed, conservative value; it dominates healed-step latency | Healed-step latency becomes a headline metric (M5) |
+| M3 | Line-level code coverage per journey for impact analysis | Route-level traces plus a static call graph were sufficient for this SUT | Changes land in shared helpers that every route reaches |
+| M3 | Export sandbox runs as OCEL 2.0 and learn the process graph from the SUT itself instead of the reference log | The reference order-management log plus an explicit route→activity map was enough for the ablation | The process signal shows a benefit worth refining |
+

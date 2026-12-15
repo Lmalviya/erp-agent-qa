@@ -1,0 +1,2349 @@
+{
+ "summary": {
+  "generated_at": "2026-12-15T11:09:03+0000",
+  "git_rev": "9137ddb",
+  "journeys": 31,
+  "mutations": 19,
+  "seeds": 1000,
+  "clean_coverage_runs": {
+   "o2c-api-016": "passed",
+   "o2c-api-017": "passed",
+   "o2c-api-018": "passed",
+   "o2c-api-019": "passed",
+   "o2c-api-020": "passed",
+   "o2c-api-021": "passed",
+   "o2c-api-022": "passed",
+   "o2c-api-edge-023": "passed",
+   "o2c-api-edge-024": "passed",
+   "o2c-api-edge-025": "passed",
+   "o2c-api-edge-026": "passed",
+   "o2c-api-edge-027": "passed",
+   "o2c-api-edge-028": "passed",
+   "o2c-happy-001": "passed",
+   "o2c-mixed-029": "passed",
+   "o2c-ui-002": "passed",
+   "o2c-ui-003": "passed",
+   "o2c-ui-004": "passed",
+   "o2c-ui-005": "passed",
+   "o2c-ui-006": "passed",
+   "o2c-ui-007": "passed",
+   "o2c-ui-008": "passed",
+   "o2c-ui-009": "passed",
+   "o2c-ui-010": "passed",
+   "o2c-ui-011": "passed",
+   "o2c-ui-012": "passed",
+   "o2c-ui-030": "passed",
+   "o2c-ui-031": "passed",
+   "o2c-ui-edge-013": "passed",
+   "o2c-ui-edge-014": "passed",
+   "o2c-ui-edge-015": "passed"
+  },
+  "process_graph": true,
+  "wall_clock_s": 28.1,
+  "aggregate": {
+   "impact": {
+    "recall@5": 0.3795,
+    "recall@10": 0.6312,
+    "precision@5": 0.9477,
+    "precision@10": 0.8846,
+    "selection_recall": 1.0,
+    "skipped_ratio": 0.3175,
+    "missed_relevant_total": 0,
+    "mutations_with_full_selection_recall": 19
+   },
+   "impact_no_process": {
+    "recall@5": 0.3755,
+    "recall@10": 0.6231,
+    "precision@5": 0.9299,
+    "precision@10": 0.8667,
+    "selection_recall": 1.0,
+    "skipped_ratio": 0.3175,
+    "missed_relevant_total": 0,
+    "mutations_with_full_selection_recall": 19
+   },
+   "keyword": {
+    "recall@5": 0.2951,
+    "recall@10": 0.5341,
+    "precision@5": 0.8138,
+    "precision@10": 0.788,
+    "selection_recall": 1.0,
+    "skipped_ratio": 0.0255,
+    "missed_relevant_total": 0,
+    "mutations_with_full_selection_recall": 19
+   },
+   "random": {
+    "recall@5": 0.1596,
+    "recall@10": 0.3225,
+    "precision@5": 0.4948,
+    "precision@10": 0.4996,
+    "selection_recall": 0.6825,
+    "skipped_ratio": 0.3175,
+    "missed_relevant_total": null,
+    "mutations_with_full_selection_recall": 1
+   }
+  }
+ },
+ "per_mutation": [
+  {
+   "id": "ui.create_button_renamed",
+   "rca_label": "ui_drift",
+   "heldout": false,
+   "relevant": 17,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 17,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.4516,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 17,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.4516,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.5484,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1586,
+     "recall@10": 0.3215,
+     "precision@5": 0.5392,
+     "precision@10": 0.5466,
+     "selected": 17,
+     "selection_recall": 0.5484,
+     "skipped_ratio": 0.4516,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-happy-001",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)",
+      "targets #create-order-btn"
+     ]
+    },
+    {
+     "journey": "o2c-ui-002",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)",
+      "targets #create-order-btn"
+     ]
+    },
+    {
+     "journey": "o2c-ui-003",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)",
+      "targets #create-order-btn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ui.qty_field_renamed",
+   "rca_label": "ui_drift",
+   "heldout": false,
+   "relevant": 17,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 17,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.4516,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 17,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.4516,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.5484,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1586,
+     "recall@10": 0.3215,
+     "precision@5": 0.5392,
+     "precision@10": 0.5466,
+     "selected": 17,
+     "selection_recall": 0.5484,
+     "skipped_ratio": 0.4516,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-happy-001",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)",
+      "targets #qty-input"
+     ]
+    },
+    {
+     "journey": "o2c-ui-002",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)",
+      "targets #qty-input"
+     ]
+    },
+    {
+     "journey": "o2c-ui-003",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)",
+      "targets #qty-input"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ui.confirm_moved_to_tab",
+   "rca_label": "ui_drift",
+   "heldout": false,
+   "relevant": 16,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2778,
+     "recall@10": 0.5556,
+     "precision@5": 0.8889,
+     "precision@10": 0.8889,
+     "selected": 18,
+     "selection_recall": 1.0,
+     "selection_precision": 0.8889,
+     "skipped_ratio": 0.4194,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.2778,
+     "recall@10": 0.5556,
+     "precision@5": 0.8889,
+     "precision@10": 0.8889,
+     "selected": 18,
+     "selection_recall": 1.0,
+     "selection_precision": 0.8889,
+     "skipped_ratio": 0.4194,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.1667,
+     "recall@10": 0.3403,
+     "precision@5": 0.5333,
+     "precision@10": 0.5444,
+     "selected": 29,
+     "selection_recall": 1.0,
+     "selection_precision": 0.5517,
+     "skipped_ratio": 0.0645,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1593,
+     "recall@10": 0.3216,
+     "precision@5": 0.5098,
+     "precision@10": 0.5146,
+     "selected": 18,
+     "selection_recall": 0.5806,
+     "skipped_ratio": 0.4194,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-happy-001",
+     "score": 0.4,
+     "why": [
+      "visits ui GET /orders/{order_id} (order_detail.html)"
+     ]
+    },
+    {
+     "journey": "o2c-mixed-029",
+     "score": 0.4,
+     "why": [
+      "visits ui GET /orders/{order_id} (order_detail.html)"
+     ]
+    },
+    {
+     "journey": "o2c-ui-002",
+     "score": 0.4,
+     "why": [
+      "visits ui GET /orders/{order_id} (order_detail.html)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ui.optional_po_field_added",
+   "rca_label": "ui_drift",
+   "heldout": false,
+   "relevant": 17,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 17,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.4516,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 17,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.4516,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 29,
+     "selection_recall": 1.0,
+     "selection_precision": 0.5862,
+     "skipped_ratio": 0.0645,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1586,
+     "recall@10": 0.3215,
+     "precision@5": 0.5392,
+     "precision@10": 0.5466,
+     "selected": 17,
+     "selection_recall": 0.5484,
+     "skipped_ratio": 0.4516,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-happy-001",
+     "score": 0.4,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)"
+     ]
+    },
+    {
+     "journey": "o2c-ui-002",
+     "score": 0.4,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)"
+     ]
+    },
+    {
+     "journey": "o2c-ui-003",
+     "score": 0.4,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ui.order_render_delay",
+   "rca_label": "ui_drift",
+   "heldout": false,
+   "relevant": 18,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2778,
+     "recall@10": 0.5556,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 18,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.4194,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.2778,
+     "recall@10": 0.5556,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 18,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.4194,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.2111,
+     "recall@10": 0.3778,
+     "precision@5": 0.76,
+     "precision@10": 0.68,
+     "selected": 29,
+     "selection_recall": 1.0,
+     "selection_precision": 0.6207,
+     "skipped_ratio": 0.0645,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1598,
+     "recall@10": 0.3233,
+     "precision@5": 0.5753,
+     "precision@10": 0.5819,
+     "selected": 18,
+     "selection_recall": 0.5806,
+     "skipped_ratio": 0.4194,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-happy-001",
+     "score": 0.4,
+     "why": [
+      "visits ui GET /orders/{order_id} (order_detail.html)"
+     ]
+    },
+    {
+     "journey": "o2c-mixed-029",
+     "score": 0.4,
+     "why": [
+      "visits ui GET /orders/{order_id} (order_detail.html)"
+     ]
+    },
+    {
+     "journey": "o2c-ui-002",
+     "score": 0.4,
+     "why": [
+      "visits ui GET /orders/{order_id} (order_detail.html)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "api.billing_tax_field_renamed",
+   "rca_label": "ui_drift",
+   "heldout": false,
+   "relevant": 22,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 22,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.2903,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 22,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.2903,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.7097,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1592,
+     "recall@10": 0.3206,
+     "precision@5": 0.7005,
+     "precision@10": 0.7053,
+     "selected": 22,
+     "selection_recall": 0.7097,
+     "skipped_ratio": 0.2903,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-api-016",
+     "score": 0.94,
+     "why": [
+      "route billing GET /invoices reaches _invoice_view()",
+      "reaches downstream ['confirm order', 'create package', 'pick item', 'place order']",
+      "uses ['tax_amt']"
+     ]
+    },
+    {
+     "journey": "o2c-api-017",
+     "score": 0.94,
+     "why": [
+      "route billing GET /invoices reaches _invoice_view()",
+      "reaches downstream ['confirm order', 'create package', 'pick item', 'place order']",
+      "uses ['tax_amt']"
+     ]
+    },
+    {
+     "journey": "o2c-api-018",
+     "score": 0.94,
+     "why": [
+      "route billing GET /invoices reaches _invoice_view()",
+      "reaches downstream ['confirm order', 'create package', 'pick item', 'place order']",
+      "uses ['tax_amt']"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "api.billing_currency_field_added",
+   "rca_label": "ui_drift",
+   "heldout": false,
+   "relevant": 22,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 22,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.2903,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 22,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.2903,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.7097,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1592,
+     "recall@10": 0.3206,
+     "precision@5": 0.7005,
+     "precision@10": 0.7053,
+     "selected": 22,
+     "selection_recall": 0.7097,
+     "skipped_ratio": 0.2903,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-api-016",
+     "score": 0.94,
+     "why": [
+      "route billing GET /invoices reaches _invoice_view()",
+      "reaches downstream ['confirm order', 'create package', 'pick item', 'place order']",
+      "uses ['region']"
+     ]
+    },
+    {
+     "journey": "o2c-api-017",
+     "score": 0.94,
+     "why": [
+      "route billing GET /invoices reaches _invoice_view()",
+      "reaches downstream ['confirm order', 'create package', 'pick item', 'place order']",
+      "uses ['DE', 'region']"
+     ]
+    },
+    {
+     "journey": "o2c-api-018",
+     "score": 0.94,
+     "why": [
+      "route billing GET /invoices reaches _invoice_view()",
+      "reaches downstream ['confirm order', 'create package', 'pick item', 'place order']",
+      "uses ['region']"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ui.customer_select_relabelled",
+   "rca_label": "ui_drift",
+   "heldout": true,
+   "relevant": 17,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 17,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.4516,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 17,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.4516,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.5484,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1586,
+     "recall@10": 0.3215,
+     "precision@5": 0.5392,
+     "precision@10": 0.5466,
+     "selected": 17,
+     "selection_recall": 0.5484,
+     "skipped_ratio": 0.4516,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-happy-001",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)",
+      "targets #customer-select"
+     ]
+    },
+    {
+     "journey": "o2c-ui-002",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)",
+      "targets #customer-select"
+     ]
+    },
+    {
+     "journey": "o2c-ui-003",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)",
+      "targets #customer-select"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ui.confirm_icon_button",
+   "rca_label": "ui_drift",
+   "heldout": true,
+   "relevant": 16,
+   "methods": {
+    "impact": {
+     "recall@5": 0.3125,
+     "recall@10": 0.625,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 18,
+     "selection_recall": 1.0,
+     "selection_precision": 0.8889,
+     "skipped_ratio": 0.4194,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.3125,
+     "recall@10": 0.625,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 18,
+     "selection_recall": 1.0,
+     "selection_precision": 0.8889,
+     "skipped_ratio": 0.4194,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.3125,
+     "recall@10": 0.625,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 29,
+     "selection_recall": 1.0,
+     "selection_precision": 0.5517,
+     "skipped_ratio": 0.0645,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1593,
+     "recall@10": 0.3216,
+     "precision@5": 0.5098,
+     "precision@10": 0.5146,
+     "selected": 18,
+     "selection_recall": 0.5806,
+     "skipped_ratio": 0.4194,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-happy-001",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/{order_id} (order_detail.html)",
+      "targets #confirm-order-btn"
+     ]
+    },
+    {
+     "journey": "o2c-ui-002",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/{order_id} (order_detail.html)",
+      "targets #confirm-order-btn"
+     ]
+    },
+    {
+     "journey": "o2c-ui-003",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/{order_id} (order_detail.html)",
+      "targets #confirm-order-btn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ui.status_badge_restyled",
+   "rca_label": "ui_drift",
+   "heldout": true,
+   "relevant": 17,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 18,
+     "selection_recall": 1.0,
+     "selection_precision": 0.9444,
+     "skipped_ratio": 0.4194,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 18,
+     "selection_recall": 1.0,
+     "selection_precision": 0.9444,
+     "skipped_ratio": 0.4194,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.5484,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1586,
+     "recall@10": 0.3215,
+     "precision@5": 0.5392,
+     "precision@10": 0.5466,
+     "selected": 18,
+     "selection_recall": 0.5806,
+     "skipped_ratio": 0.4194,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-happy-001",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/{order_id} (order_detail.html)",
+      "targets #order-status"
+     ]
+    },
+    {
+     "journey": "o2c-ui-002",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/{order_id} (order_detail.html)",
+      "targets #order-status"
+     ]
+    },
+    {
+     "journey": "o2c-ui-003",
+     "score": 0.9,
+     "why": [
+      "visits ui GET /orders/{order_id} (order_detail.html)",
+      "targets #order-status"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ui.form_split_into_tabs",
+   "rca_label": "ui_drift",
+   "heldout": true,
+   "relevant": 17,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 17,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.4516,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 17,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.4516,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.2941,
+     "recall@10": 0.5882,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 29,
+     "selection_recall": 1.0,
+     "selection_precision": 0.5862,
+     "skipped_ratio": 0.0645,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1586,
+     "recall@10": 0.3215,
+     "precision@5": 0.5392,
+     "precision@10": 0.5466,
+     "selected": 17,
+     "selection_recall": 0.5484,
+     "skipped_ratio": 0.4516,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-happy-001",
+     "score": 0.4,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)"
+     ]
+    },
+    {
+     "journey": "o2c-ui-002",
+     "score": 0.4,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)"
+     ]
+    },
+    {
+     "journey": "o2c-ui-003",
+     "score": 0.4,
+     "why": [
+      "visits ui GET /orders/new (new_order.html)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logic.billing_wrong_gst_rate",
+   "rca_label": "logic_bug",
+   "heldout": false,
+   "relevant": 10,
+   "methods": {
+    "impact": {
+     "recall@5": 0.5,
+     "recall@10": 1.0,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 22,
+     "selection_recall": 1.0,
+     "selection_precision": 0.4545,
+     "skipped_ratio": 0.2903,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.5,
+     "recall@10": 1.0,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 22,
+     "selection_recall": 1.0,
+     "selection_precision": 0.4545,
+     "skipped_ratio": 0.2903,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.5,
+     "recall@10": 0.9077,
+     "precision@5": 1.0,
+     "precision@10": 0.9077,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.3226,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1616,
+     "recall@10": 0.3262,
+     "precision@5": 0.3232,
+     "precision@10": 0.3262,
+     "selected": 22,
+     "selection_recall": 0.7097,
+     "skipped_ratio": 0.2903,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-api-016",
+     "score": 0.94,
+     "why": [
+      "route billing POST /invoices reaches _effective_tax_cents()",
+      "reaches downstream ['confirm order', 'create package', 'pick item', 'place order']",
+      "uses ['GST']"
+     ]
+    },
+    {
+     "journey": "o2c-api-020",
+     "score": 0.94,
+     "why": [
+      "route billing POST /invoices reaches _effective_tax_cents()",
+      "reaches downstream ['confirm order', 'create package', 'pick item', 'place order']",
+      "uses ['GST']"
+     ]
+    },
+    {
+     "journey": "o2c-api-022",
+     "score": 0.94,
+     "why": [
+      "route billing POST /invoices reaches _effective_tax_cents()",
+      "reaches downstream ['confirm order', 'create package', 'pick item', 'place order']",
+      "uses ['GST']"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logic.billing_tax_truncation",
+   "rca_label": "logic_bug",
+   "heldout": false,
+   "relevant": 7,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 0.3182,
+     "precision@10": 0.3182,
+     "selected": 22,
+     "selection_recall": 1.0,
+     "selection_precision": 0.3182,
+     "skipped_ratio": 0.2903,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 0.3182,
+     "precision@10": 0.3182,
+     "selected": 22,
+     "selection_recall": 1.0,
+     "selection_precision": 0.3182,
+     "skipped_ratio": 0.2903,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.1905,
+     "recall@10": 0.4286,
+     "precision@5": 0.2667,
+     "precision@10": 0.3,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.2258,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1639,
+     "recall@10": 0.326,
+     "precision@5": 0.2295,
+     "precision@10": 0.2282,
+     "selected": 22,
+     "selection_recall": 0.7097,
+     "skipped_ratio": 0.2903,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-api-016",
+     "score": 0.94,
+     "why": [
+      "route billing POST /invoices reaches _effective_tax_cents()",
+      "reaches downstream ['confirm order', 'create package', 'pick item', 'place order']",
+      "uses ['subtotal_cents']"
+     ]
+    },
+    {
+     "journey": "o2c-api-017",
+     "score": 0.94,
+     "why": [
+      "route billing POST /invoices reaches _effective_tax_cents()",
+      "reaches downstream ['confirm order', 'create package', 'pick item', 'place order']",
+      "uses ['subtotal_cents']"
+     ]
+    },
+    {
+     "journey": "o2c-api-018",
+     "score": 0.94,
+     "why": [
+      "route billing POST /invoices reaches _effective_tax_cents()",
+      "reaches downstream ['confirm order', 'create package', 'pick item', 'place order']",
+      "uses ['subtotal_cents']"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logic.crm_drops_customer_email",
+   "rca_label": "logic_bug",
+   "heldout": false,
+   "relevant": 22,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 27,
+     "selection_recall": 1.0,
+     "selection_precision": 0.8148,
+     "skipped_ratio": 0.129,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.1852,
+     "recall@10": 0.3704,
+     "precision@5": 0.8148,
+     "precision@10": 0.8148,
+     "selected": 27,
+     "selection_recall": 1.0,
+     "selection_precision": 0.8148,
+     "skipped_ratio": 0.129,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.7097,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1592,
+     "recall@10": 0.3206,
+     "precision@5": 0.7005,
+     "precision@10": 0.7053,
+     "selected": 27,
+     "selection_recall": 0.871,
+     "skipped_ratio": 0.129,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-api-016",
+     "score": 0.64,
+     "why": [
+      "route crm POST /orders/{order_id}/confirm reaches confirm_order()",
+      "reaches downstream ['create package', 'pay order', 'pick item', 'place order']"
+     ]
+    },
+    {
+     "journey": "o2c-api-017",
+     "score": 0.64,
+     "why": [
+      "route crm POST /orders/{order_id}/confirm reaches confirm_order()",
+      "reaches downstream ['create package', 'pay order', 'pick item', 'place order']"
+     ]
+    },
+    {
+     "journey": "o2c-api-018",
+     "score": 0.64,
+     "why": [
+      "route crm POST /orders/{order_id}/confirm reaches confirm_order()",
+      "reaches downstream ['create package', 'pay order', 'pick item', 'place order']"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logic.inventory_stock_not_decremented",
+   "rca_label": "logic_bug",
+   "heldout": false,
+   "relevant": 22,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 27,
+     "selection_recall": 1.0,
+     "selection_precision": 0.8148,
+     "skipped_ratio": 0.129,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.1923,
+     "recall@10": 0.3846,
+     "precision@5": 0.8462,
+     "precision@10": 0.8462,
+     "selected": 27,
+     "selection_recall": 1.0,
+     "selection_precision": 0.8148,
+     "skipped_ratio": 0.129,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.1399,
+     "recall@10": 0.2972,
+     "precision@5": 0.6154,
+     "precision@10": 0.6538,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.7097,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1592,
+     "recall@10": 0.3206,
+     "precision@5": 0.7005,
+     "precision@10": 0.7053,
+     "selected": 27,
+     "selection_recall": 0.871,
+     "skipped_ratio": 0.129,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-api-016",
+     "score": 0.94,
+     "why": [
+      "route inventory POST /reservations reaches create_reservation()",
+      "reaches downstream ['confirm order', 'create package', 'pay order', 'place order']",
+      "uses ['products', 'qty', 'sku', 'stock_on_hand']"
+     ]
+    },
+    {
+     "journey": "o2c-api-017",
+     "score": 0.94,
+     "why": [
+      "route inventory POST /reservations reaches create_reservation()",
+      "reaches downstream ['confirm order', 'create package', 'pay order', 'place order']",
+      "uses ['products', 'qty', 'sku', 'stock_on_hand']"
+     ]
+    },
+    {
+     "journey": "o2c-api-018",
+     "score": 0.94,
+     "why": [
+      "route inventory POST /reservations reaches create_reservation()",
+      "reaches downstream ['confirm order', 'create package', 'pay order', 'place order']",
+      "uses ['products', 'qty', 'sku', 'stock_on_hand']"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "infra.fulfillment_event_500",
+   "rca_label": "infra_error",
+   "heldout": false,
+   "relevant": 22,
+   "methods": {
+    "impact": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 22,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.2903,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 22,
+     "selection_recall": 1.0,
+     "selection_precision": 1.0,
+     "skipped_ratio": 0.2903,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 1.0,
+     "precision@10": 1.0,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.7097,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1592,
+     "recall@10": 0.3206,
+     "precision@5": 0.7005,
+     "precision@10": 0.7053,
+     "selected": 22,
+     "selection_recall": 0.7097,
+     "skipped_ratio": 0.2903,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-api-016",
+     "score": 0.94,
+     "why": [
+      "route fulfillment POST /shipments reaches _dispatch_notification()",
+      "reaches downstream ['confirm order', 'pay order', 'pick item', 'place order']",
+      "uses ['template']"
+     ]
+    },
+    {
+     "journey": "o2c-api-017",
+     "score": 0.94,
+     "why": [
+      "route fulfillment POST /shipments reaches _dispatch_notification()",
+      "reaches downstream ['confirm order', 'pay order', 'pick item', 'place order']",
+      "uses ['template']"
+     ]
+    },
+    {
+     "journey": "o2c-api-018",
+     "score": 0.94,
+     "why": [
+      "route fulfillment POST /shipments reaches _dispatch_notification()",
+      "reaches downstream ['confirm order', 'pay order', 'pick item', 'place order']",
+      "uses ['template']"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data.crm_invalid_tax_region",
+   "rca_label": "data_fault",
+   "heldout": false,
+   "relevant": 4,
+   "methods": {
+    "impact": {
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "precision@5": 0.8,
+     "precision@10": 0.4,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.129,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "precision@5": 0.8,
+     "precision@10": 0.4,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.129,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "precision@5": 0.8,
+     "precision@10": 0.4,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "selection_precision": 0.129,
+     "skipped_ratio": 0.0,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1555,
+     "recall@10": 0.3235,
+     "precision@5": 0.1244,
+     "precision@10": 0.1294,
+     "selected": 31,
+     "selection_recall": 1.0,
+     "skipped_ratio": 0.0,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-api-020",
+     "score": 0.9,
+     "why": [
+      "references customers row C002"
+     ]
+    },
+    {
+     "journey": "o2c-ui-002",
+     "score": 0.9,
+     "why": [
+      "references customers row C002"
+     ]
+    },
+    {
+     "journey": "o2c-ui-009",
+     "score": 0.9,
+     "why": [
+      "references customers row C002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data.inventory_missing_sku",
+   "rca_label": "data_fault",
+   "heldout": false,
+   "relevant": 7,
+   "methods": {
+    "impact": {
+     "recall@5": 0.7143,
+     "recall@10": 1.0,
+     "precision@5": 1.0,
+     "precision@10": 0.7,
+     "selected": 28,
+     "selection_recall": 1.0,
+     "selection_precision": 0.25,
+     "skipped_ratio": 0.0968,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 0.7143,
+     "recall@10": 1.0,
+     "precision@5": 1.0,
+     "precision@10": 0.7,
+     "selected": 28,
+     "selection_recall": 1.0,
+     "selection_precision": 0.25,
+     "skipped_ratio": 0.0968,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.1852,
+     "recall@10": 0.3704,
+     "precision@5": 0.2593,
+     "precision@10": 0.2593,
+     "selected": 30,
+     "selection_recall": 1.0,
+     "selection_precision": 0.2333,
+     "skipped_ratio": 0.0323,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.1639,
+     "recall@10": 0.326,
+     "precision@5": 0.2295,
+     "precision@10": 0.2282,
+     "selected": 28,
+     "selection_recall": 0.9032,
+     "skipped_ratio": 0.0968,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-api-016",
+     "score": 0.9,
+     "why": [
+      "references products row SKU-1002"
+     ]
+    },
+    {
+     "journey": "o2c-api-018",
+     "score": 0.9,
+     "why": [
+      "references products row SKU-1002"
+     ]
+    },
+    {
+     "journey": "o2c-api-020",
+     "score": 0.9,
+     "why": [
+      "references products row SKU-1002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data.billing_missing_tax_rate",
+   "rca_label": "data_fault",
+   "heldout": false,
+   "relevant": 5,
+   "methods": {
+    "impact": {
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "precision@5": 1.0,
+     "precision@10": 0.5,
+     "selected": 22,
+     "selection_recall": 1.0,
+     "selection_precision": 0.2273,
+     "skipped_ratio": 0.2903,
+     "missed": []
+    },
+    "impact_no_process": {
+     "recall@5": 1.0,
+     "recall@10": 1.0,
+     "precision@5": 1.0,
+     "precision@10": 0.5,
+     "selected": 22,
+     "selection_recall": 1.0,
+     "selection_precision": 0.2273,
+     "skipped_ratio": 0.2903,
+     "missed": []
+    },
+    "keyword": {
+     "recall@5": 0.2273,
+     "recall@10": 0.4545,
+     "precision@5": 0.2273,
+     "precision@10": 0.2273,
+     "selected": 27,
+     "selection_recall": 1.0,
+     "selection_precision": 0.1852,
+     "skipped_ratio": 0.129,
+     "missed": []
+    },
+    "random": {
+     "recall@5": 0.162,
+     "recall@10": 0.3282,
+     "precision@5": 0.162,
+     "precision@10": 0.1641,
+     "selected": 22,
+     "selection_recall": 0.7097,
+     "skipped_ratio": 0.2903,
+     "note": "random subset of the impact agent's selection size: expected recall = size/N"
+    }
+   },
+   "top_reasons": [
+    {
+     "journey": "o2c-api-017",
+     "score": 0.9,
+     "why": [
+      "references tax_rates row DE"
+     ]
+    },
+    {
+     "journey": "o2c-api-021",
+     "score": 0.9,
+     "why": [
+      "references tax_rates row DE"
+     ]
+    },
+    {
+     "journey": "o2c-ui-004",
+     "score": 0.9,
+     "why": [
+      "references tax_rates row DE"
+     ]
+    }
+   ]
+  }
+ ],
+ "coverage": {
+  "o2c-api-016": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations"
+   ],
+   "row_keys": [
+    "C001",
+    "IN-KA",
+    "SKU-1001",
+    "SKU-1002"
+   ],
+   "selector_ids": []
+  },
+  "o2c-api-017": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations"
+   ],
+   "row_keys": [
+    "C004",
+    "DE",
+    "SKU-1001",
+    "SKU-1003"
+   ],
+   "selector_ids": []
+  },
+  "o2c-api-018": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations"
+   ],
+   "row_keys": [
+    "C003",
+    "SKU-1002",
+    "SKU-1004",
+    "US-CA"
+   ],
+   "selector_ids": []
+  },
+  "o2c-api-019": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations"
+   ],
+   "row_keys": [
+    "C005",
+    "SKU-1001",
+    "US-OR"
+   ],
+   "selector_ids": []
+  },
+  "o2c-api-020": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations"
+   ],
+   "row_keys": [
+    "C002",
+    "IN-MH",
+    "SKU-1001",
+    "SKU-1002",
+    "SKU-1003"
+   ],
+   "selector_ids": []
+  },
+  "o2c-api-021": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations"
+   ],
+   "row_keys": [
+    "C004",
+    "DE",
+    "SKU-1001"
+   ],
+   "selector_ids": []
+  },
+  "o2c-api-022": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations"
+   ],
+   "row_keys": [
+    "C001",
+    "IN-KA",
+    "SKU-1002"
+   ],
+   "selector_ids": []
+  },
+  "o2c-api-edge-023": {
+   "routes": [
+    "crm POST /orders",
+    "inventory GET /products/{sku}"
+   ],
+   "row_keys": [
+    "C001",
+    "IN-KA"
+   ],
+   "selector_ids": []
+  },
+  "o2c-api-edge-024": {
+   "routes": [
+    "crm POST /orders"
+   ],
+   "row_keys": [
+    "SKU-1001"
+   ],
+   "selector_ids": []
+  },
+  "o2c-api-edge-025": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations"
+   ],
+   "row_keys": [
+    "C001",
+    "IN-KA",
+    "SKU-1001"
+   ],
+   "selector_ids": []
+  },
+  "o2c-api-edge-026": {
+   "routes": [
+    "crm POST /orders"
+   ],
+   "row_keys": [
+    "C001",
+    "IN-KA",
+    "SKU-1001"
+   ],
+   "selector_ids": []
+  },
+  "o2c-api-edge-027": {
+   "routes": [
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations"
+   ],
+   "row_keys": [
+    "C001",
+    "IN-KA",
+    "SKU-1001",
+    "SKU-1005"
+   ],
+   "selector_ids": []
+  },
+  "o2c-api-edge-028": {
+   "routes": [
+    "crm POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [],
+   "selector_ids": []
+  },
+  "o2c-happy-001": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C001",
+    "IN-KA",
+    "SKU-1001"
+   ],
+   "selector_ids": [
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "order-tax",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-mixed-029": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /orders",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /",
+    "ui GET /orders/{order_id}"
+   ],
+   "row_keys": [
+    "C003",
+    "SKU-1003",
+    "US-CA"
+   ],
+   "selector_ids": [
+    "order-tax",
+    "orders-table"
+   ]
+  },
+  "o2c-ui-002": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C002",
+    "IN-MH",
+    "SKU-1002"
+   ],
+   "selector_ids": [
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "order-tax",
+    "order-total",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-003": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C003",
+    "SKU-1003",
+    "US-CA"
+   ],
+   "selector_ids": [
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "order-tax",
+    "order-total",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-004": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C004",
+    "DE",
+    "SKU-1001"
+   ],
+   "selector_ids": [
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "order-tax",
+    "order-total",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-005": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C005",
+    "SKU-1004",
+    "US-OR"
+   ],
+   "selector_ids": [
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "order-tax",
+    "order-total",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-006": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C001",
+    "IN-KA",
+    "SKU-1004"
+   ],
+   "selector_ids": [
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "order-tax",
+    "order-total",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-007": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C004",
+    "DE",
+    "SKU-1001"
+   ],
+   "selector_ids": [
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "order-tax",
+    "order-total",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-008": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C003",
+    "SKU-1001",
+    "US-CA"
+   ],
+   "selector_ids": [
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "order-tax",
+    "order-total",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-009": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C002",
+    "IN-MH",
+    "SKU-1003"
+   ],
+   "selector_ids": [
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "order-tax",
+    "order-total",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-010": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C001",
+    "IN-KA",
+    "SKU-1002"
+   ],
+   "selector_ids": [
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "order-tax",
+    "order-total",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-011": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C004",
+    "DE",
+    "SKU-1003"
+   ],
+   "selector_ids": [
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "order-tax",
+    "order-total",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-012": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C003",
+    "SKU-1002",
+    "US-CA"
+   ],
+   "selector_ids": [
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "order-tax",
+    "order-total",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-030": {
+   "routes": [
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders"
+   ],
+   "row_keys": [
+    "C001",
+    "IN-KA",
+    "SKU-1003"
+   ],
+   "selector_ids": [
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-031": {
+   "routes": [
+    "billing GET /invoices",
+    "billing POST /invoices",
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "fulfillment POST /shipments",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C002",
+    "IN-MH",
+    "SKU-1001"
+   ],
+   "selector_ids": [
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "order-tax",
+    "order-total",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-edge-013": {
+   "routes": [
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C001",
+    "IN-KA",
+    "SKU-1005"
+   ],
+   "selector_ids": [
+    "action-error",
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-edge-014": {
+   "routes": [
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C002",
+    "IN-MH",
+    "SKU-1004"
+   ],
+   "selector_ids": [
+    "action-error",
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  },
+  "o2c-ui-edge-015": {
+   "routes": [
+    "crm GET /customers",
+    "crm GET /orders/{order_id}",
+    "crm POST /orders",
+    "crm POST /orders/{order_id}/confirm",
+    "inventory GET /products",
+    "inventory GET /products/{sku}",
+    "inventory POST /reservations",
+    "ui GET /orders/new",
+    "ui GET /orders/{order_id}",
+    "ui POST /orders",
+    "ui POST /orders/{order_id}/confirm"
+   ],
+   "row_keys": [
+    "C005",
+    "SKU-1003",
+    "US-OR"
+   ],
+   "selector_ids": [
+    "action-error",
+    "confirm-order-btn",
+    "create-order-btn",
+    "customer-select",
+    "order-id",
+    "order-status",
+    "page-title",
+    "qty-input",
+    "sku-select"
+   ]
+  }
+ }
+}
